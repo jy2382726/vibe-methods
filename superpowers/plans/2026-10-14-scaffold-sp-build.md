@@ -1,4 +1,4 @@
-# scaffold-sp 桥接层实施计划（v2）
+# scaffold-sp 桥接层实施计划（v2.1）
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -18,7 +18,7 @@ R2 非局部修改（跨文件、数据、schema、接口）动工前列影响�
 R3 禁止静默失败：吞异常返回伪成功、零产出标成功、fallback 不留痕、未登记的 mock，一律禁止（mock 登记于项目根 mock台账.md，标记词 MOCK-PENDING:）。失败必须对调用方有明确语义。【防：静默失败/脏数据】
 R4 超出当前授权或非目标的范围（新依赖、新数据源、扩大写入、花钱的调用），先报告并确认，不默认顺手做；文档与旧会话中的历史批准不构成本次授权。【防：范围失控】
 
-- 语言：全部新文件简体中文。**内容唯一来源＝设计稿 v1.2（含勘误）**——设计稿已给全文的块逐字复制；**复制进库文件的正文一律不得含 §N 章节号引用**（引用替换为本文件节名或整文件路径；设计稿原文中的 §N 括注按各任务给出的替换清单处理）；对折行文本的断言只用不跨折行的子串。
+- 语言：全部新文件简体中文。**内容唯一来源＝设计稿 v1.2（含勘误）**——设计稿已给全文的块逐字复制；**复制进库文件的正文一律不得含 §N 章节号引用**（引用替换为本文件节名或整文件路径；设计稿原文中的 §N 括注按各任务给出的替换清单处理）；对折行文本的断言只用不跨折行的子串，必须跨行匹配时用 `grep -z`＋`[[:space:]]+` 形态（Task 10 Step 4 为范例）；**反向断言一律写 `if grep …; then echo FAIL; exit 1; fi` 形态，禁止 `! grep`**（bash 对 `!` 反转的命令豁免 `set -e`，`! grep` 在违规存在时不会中断——假绿灯）。
 - **仓库根＝当前执行环境的仓库根**：`ROOT=$(git rev-parse --show-toplevel)`——SDD 在 worktree 中执行，Task 1-8 产物只存在于 worktree 分支，主工作区绝对路径 `E:/编成教程/赋范大模型教程/【专题课】Pi Agent 快速入门实战/Part 4. 交付 Pi 应用——从双端 Spec 到业务迁移/vibe-methods` 仅供人工参考，**取文件一律用 $ROOT，不得用主工作区绝对路径**（未合并前主工作区没有 scaffold-sp/）。
 - 宪法块零改动：scaffold-sp/AGENTS.md 第一块逐字节＝库根 `AGENTS.md` 当前宪法（含版本行）；参数卡块＝`scaffold/AGENTS.md` 参数卡块逐字节。**全程不得修改库根 AGENTS.md、CLAUDE.md、scaffold/、PROMOTION.md、LEDGER.md**；CHANGELOG.md 仅按既有表列追加一行。
 - 五卡同源：`scaffold-sp/templates/` 五卡逐字节＝`scaffold/templates/` 同名文件（Task 6 复制＋diff 断言）。
@@ -135,7 +135,7 @@ git add scaffold-sp/00-项目入口.md && git commit -m "feat: scaffold-sp 入�
 - [ ] **Step 1: 写流程契约全文**
 
 按以下结构落文。一~九节标题固定。**§N 替换清单（复制设计稿内容时逐点执行，替换后正文不得残留任何 §N）**：
-- §4 座位表内"（§9 推导表：…）"→"（推导表，见本文件三节）"；"经 §5 声明替代执行"→"经流程偏好声明替代执行"；"内嵌（§6）"→"内嵌于计划模板"；"自备提示词（§12）"→"（自备提示词，见本文件六节）"；"（§13）"→"（见本文件七节）"；"（§14）"→"（见本文件八节）"；"（§2.2 扩展点）"→"（官方扩展点）"。
+- §4 座位表内"（§9 推导表：…）"→"（推导表，见本文件三节）"；"经 §5 声明替代执行"→"经流程偏好声明替代执行"；"内嵌（§6）"→"内嵌于计划模板"；"自备提示词（§12）"→"（自备提示词，见本文件六节）"；"（§13）"→"（见本文件七节）"；"（§14）"→"（见本文件八节）"；"（§2.2 扩展点）"→"（官方扩展点）"；座位表"四边界更新（§5/§8）"→"（四边界见流程偏好声明）"。
 - §9 信号定义末条"见 §16"→"见本文件九节"。
 - 各节"按设计稿 §10/§11/§12/§13/§14/§16 落文"是**给执行者的指示**，不得写入成品文件。
 
@@ -277,7 +277,12 @@ bad=$(grep -nE '§[0-9]' scaffold-sp/兼容性契约.md | grep -v '来源：' ||
 C=$(mktemp); cp scaffold-sp/兼容性契约.md "$C" && printf '测试：见 §15\n' >> "$C"
 grep -nE '§[0-9]' "$C" | grep -qv '来源：' && { echo "DETECTOR_OK"; rm -f "$C"; } || { echo "FAIL: 检测器不报警"; rm -f "$C"; exit 1; }
 ```
-基线行"预写结论"检测的负向自测：副本上把基线行改为 `首验基线：superpowers 6.3.0（2099-01-01 V1-V7 首验通过）`，第四条检测应报 FAIL；删除副本。
+基线行"预写结论"检测的负向自测（完整命令）：
+
+```bash
+C=$(mktemp); sed 's/^首验基线：.*/首验基线：superpowers 6.3.0（2099-01-01 V1-V7 首验通过）/' scaffold-sp/兼容性契约.md > "$C"
+grep '首验基线' "$C" | grep -q '首验通过' && { echo "DETECTOR_OK"; rm -f "$C"; } || { echo "FAIL: 检测器不报警"; rm -f "$C"; exit 1; }
+```
 
 - [ ] **Step 4: 提交**
 
@@ -398,7 +403,7 @@ SP 模式的语义裁决见实例化后的 流程契约.md；插件升级比对�
 
 - [ ] **Step 3: CHANGELOG 追加行＋类型标口径**
 
-先读 `CHANGELOG.md` 表头列名，按既有列格式追加一行，字段：日期＝2026-10-14；版本＝现最高版本之次版本号提升（如现最高为 v1.0.x 则记 v1.1.0）；类型＝新增；变更＝"scaffold-sp 桥接层：流程契约/兼容性契约/计划模板/设计稿检查单/入口指针版/五卡同源复制"；防的具名风险＝"双方法体系管辖权未定义导致的状态双源与停车请示"；不加宪法级修复标（宪法未动）。类型词汇表自本行起增加"契约级修复"备选值（首条契约级修复行启用，口径见设计稿 §15/§19）。
+先读 `CHANGELOG.md` 表头列名，按既有列格式追加一行，字段：日期＝2026-10-14；版本＝现最高版本之次版本号提升，**沿用表内既有段式**（实测现为两段式 v1.0，则记 v1.1；若未来表内已是三段式则按三段式提升）；类型＝新增；变更＝"scaffold-sp 桥接层：流程契约/兼容性契约/计划模板/设计稿检查单/入口指针版/五卡同源复制"；防的具名风险＝"双方法体系管辖权未定义导致的状态双源与停车请示"；不加宪法级修复标（宪法未动）。类型词汇表自本行起增加"契约级修复"备选值（首条契约级修复行启用，口径见设计稿 §15/§19）。
 
 - [ ] **Step 4: 断言（含版本行一致性）**
 
@@ -406,7 +411,7 @@ SP 模式的语义裁决见实例化后的 流程契约.md；插件升级比对�
 grep -q '两种流程模式' README.md || { echo "FAIL: 新节缺失"; exit 1; }
 grep -q '是显式声明的 superpowers 流程适配层' README.md || { echo "FAIL: 定位行未改写"; exit 1; }
 grep -q 'scaffold-sp' CHANGELOG.md || { echo "FAIL: CHANGELOG 未记行"; exit 1; }
-V=$(grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md | tail -1)
+V=$(grep -oE 'v[0-9]+(\.[0-9]+)+' CHANGELOG.md | tail -1); [ -n "$V" ] || { echo "FAIL: 版本号未提取到"; exit 1; }
 grep -q "^版本：.*$V" scaffold-sp/流程契约.md || { echo "FAIL: 流程契约版本行≠$V"; exit 1; }
 grep -q "^版本：.*$V" scaffold-sp/兼容性契约.md || { echo "FAIL: 兼容性契约版本行≠$V"; exit 1; }
 ```
@@ -476,36 +481,50 @@ grep -rhoE 'docs/[^\`|)（）　；""，。 ]*\.md' scaffold-sp/*.md scaffold-sp
 grep -rhoE 'templates/[^\`|)（）　；""，。 ]*\.md' scaffold-sp/*.md | sort -u | while read -r p; do [ -f "scaffold-sp/$p" ] || { echo "FAIL: 悬空指针 $p"; exit 1; }; done && echo TPL_PTR_OK
 ```
 
-- [ ] **Step 2: 断言电池（前序全部断言的完整重放）**
+- [ ] **Step 2: 断言电池（核心断言重放，带组标签定位）**
 
 ```bash
 set -e
-# Task 1
+echo "[1/7] Task 1 三块结构"
 n=$(grep -c '^## ' scaffold-sp/AGENTS.md); [ "$n" -ge 5 ]
 diff scaffold-sp/AGENTS.md scaffold-sp/CLAUDE.md >/dev/null
 N=$(wc -l < AGENTS.md); head -n "$N" scaffold-sp/AGENTS.md | diff - AGENTS.md >/dev/null
-grep -q '由收尾任务追加于计划文件末尾' scaffold-sp/AGENTS.md
-# Task 2
-! grep -qE '状态：(AWAITING_REQUIREMENTS|PLANNING|IMPLEMENTING|DELIVERED|PAUSED)' scaffold-sp/00-项目入口.md
-grep -q '唯一写入者＝主会话' scaffold-sp/00-项目入口.md
-# Task 3/4
+grep -q '^# 项目宪法（常驻）' scaffold-sp/AGENTS.md
+grep -q '^## 参数卡（12 字段）' scaffold-sp/AGENTS.md
+grep -q '^## 流程偏好声明（superpowers 流程引擎适配）' scaffold-sp/AGENTS.md
+for k in '宪法元规则二与开工范式"入口状态机"节的状态判定机制一律以' '唯一写入者＝主会话' '由收尾任务追加于计划文件末尾' 'V1-V7' '有插件会话开工时比对当前插件版本'; do grep -q "$k" scaffold-sp/AGENTS.md; done
+echo "[2/7] Task 2 入口"
+if grep -qE '状态：(AWAITING_REQUIREMENTS|PLANNING|IMPLEMENTING|DELIVERED|PAUSED)' scaffold-sp/00-项目入口.md; then echo "FAIL: 入口含状态字段"; exit 1; fi
+for k in '由 流程契约.md 推导表从持久信号推导' '唯一写入者＝主会话'; do grep -q "$k" scaffold-sp/00-项目入口.md; done
+grep -q '^## 下一步' scaffold-sp/00-项目入口.md
+echo "[3/7] Task 3 流程契约"
+for s in '^## 一、定位与优先级' '^## 二、座位分配表' '^## 三、替代执行条款与阶段推导表' '^## 四、自治语义与停机映射' '^## 五、裁剪与例外通道' '^## 六、审查与异源加座' '^## 七、交接' '^## 八、经验回流单一化' '^## 九、降级'; do grep -q "$s" scaffold-sp/流程契约.md; done
+[ "$(grep -c '^| ' scaffold-sp/流程契约.md)" -ge 16 ]
+for k in '自上而下取首个成立的行' '你是独立审查者' 'git log＋交接卡为进度源'; do grep -q "$k" scaffold-sp/流程契约.md; done
+grep -q '^版本：' scaffold-sp/流程契约.md
+echo "[4/7] Task 4 兼容性契约"
 [ "$(grep -c '^| I[0-9]' scaffold-sp/兼容性契约.md)" -eq 9 ]
 [ "$(grep -cE '^- V[0-9] ' scaffold-sp/兼容性契约.md)" -eq 7 ]
 grep '首验基线' scaffold-sp/兼容性契约.md | grep -q '待实填'
-[ -z "$(grep -nE '§[0-9]' scaffold-sp/流程契约.md scaffold-sp/兼容性契约.md | grep -v '来源：' || true)" ]
-grep -q '自上而下取首个成立的行' scaffold-sp/流程契约.md
-grep -q '你是独立审查者' scaffold-sp/流程契约.md
-# Task 5
-grep -q '收尾固定步骤（编号续接' scaffold-sp/templates/计划模板.md
-! grep -qE '\.md[0-9①-⑳]' scaffold-sp/templates/计划模板.md
-# Task 6
+if grep '首验基线' scaffold-sp/兼容性契约.md | grep -q '首验通过'; then echo "FAIL: 基线行预写结论"; exit 1; fi
+grep -q '^## 首验记录' scaffold-sp/兼容性契约.md
+grep -q '^版本：' scaffold-sp/兼容性契约.md
+grep -q '契约级修复' scaffold-sp/兼容性契约.md
+echo "[5/7] 章节号（两契约＋模板）"
+if [ -n "$(grep -nE '§[0-9]' scaffold-sp/流程契约.md scaffold-sp/兼容性契约.md | grep -v '来源：' || true)" ]; then echo "FAIL: 正文章节号引用"; exit 1; fi
+if grep -qE '\.md[0-9①-⑳]' scaffold-sp/templates/计划模板.md; then echo "FAIL: 章节号指针残留"; exit 1; fi
+echo "[6/7] Task 5/6 模板与五卡"
+grep -q 'REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development' scaffold-sp/templates/计划模板.md
+grep -q '^\*\*Spec:\*\* superpowers/design/' scaffold-sp/templates/计划模板.md
+for k in '【宪法反射，逐字】' '【路由命中】' '【档位与裁剪】' '【授权边界】' '【停机类】' '【登记纪律】' '立项检查（DoR 五问' '影响面与回滚（R2 落点）' '完成声明（本任务收尾填）' '环境四层' '收尾固定步骤（编号续接' '在 finish 边界于主工作区更新入口'; do grep -q "$k" scaffold-sp/templates/计划模板.md; done
+[ "$(grep -c '^## ' scaffold-sp/templates/设计稿检查单.md)" -ge 12 ]
 for f in 决策卡 任务卡 mock台账 交接卡 问题登记卡; do diff "scaffold/templates/$f.md" "scaffold-sp/templates/$f.md" >/dev/null; done
 [ "$(ls scaffold-sp/templates/*.md | wc -l)" -eq 7 ]
-# Task 8
+echo "[7/7] Task 8 术语"
 for t in 流程契约 流程偏好声明 座位分配 活动计划 推导状态 兼容性重验 异源加座 计划模板 设计稿检查单 接口面不变量 同源纪律 首验基线; do grep -q "^| $t |" docs/00-术语表.md; done
 echo BATTERY_ALL_GREEN
 ```
-（`set -e` 下任一条非零即中断并显示失败行；Git Bash 中 `! grep -q …` 的写法依赖 bash 的 `!` 保留字，勿用 sh。）
+（组标签定位失败组——中断时最后打印的 `[N/7]` 即失败组，回对应任务重跑该 Step 逐步缩小。**反向断言一律 `if grep …; then echo FAIL; exit 1; fi` 形态**：bash 对 `!` 反转的命令豁免 `set -e`，`! grep` 在违规存在时不会中断——这是 v2.1 修复的假绿灯缺陷，禁止回退到该写法。Task 7 的 README/CHANGELOG 断言依赖本任务执行时位于库/worktree 根，未纳入电池。）
 
 - [ ] **Step 3: 术语覆盖抽查**
 
@@ -533,21 +552,21 @@ T=$(mktemp -d)/sp-smoke && mkdir -p "$T" && cd "$T" && git init -q
 cp -r "$ROOT/scaffold-sp/." . && cp -r "$ROOT/docs" .
 git add -A && git commit -q -m "chore: 实例化冒烟基线"
 [ -f AGENTS.md ] && [ -f 00-项目入口.md ] && [ -f 流程契约.md ] && [ -f 兼容性契约.md ] && [ "$(ls templates/*.md | wc -l)" -eq 7 ] && [ -d docs/10-开工 ] || { echo "FAIL: 落位不符"; exit 1; }
-printf '%s\n' "$T" > /tmp/sp-smoke-path.txt && echo "SMOKE_DIR_RECORDED: $T"
+printf '%s\n' "$T" "$ROOT" > /tmp/sp-smoke-path.txt && echo "SMOKE_DIR_RECORDED: $T (root: $ROOT)"
 ```
 
 - [ ] **Step 2: 静态断言（§17.1）**
 
-在 `$T` 内（`cd "$(cat /tmp/sp-smoke-path.txt)"`）：宪法块前 N 行逐字节＝`$ROOT/AGENTS.md`（Task 1 Step 4 同法）；AGENTS.md 三块关键句（Task 1 Step 5 同款 grep，对象换 `$T/AGENTS.md`）；全部 `docs/…`、`templates/…` 指针可解析。
+在冒烟项目内（`T=$(sed -n 1p /tmp/sp-smoke-path.txt) && cd "$T"`；库根一律取 `ROOT=$(sed -n 2p /tmp/sp-smoke-path.txt)`，下同）：宪法块前 N 行逐字节＝`$ROOT/AGENTS.md`（Task 1 Step 4 同法）；AGENTS.md 三块关键句（Task 1 Step 5 同款 grep，对象换 `$T/AGENTS.md`）；全部 `docs/…`、`templates/…` 指针可解析。
 
 - [ ] **Step 3: 推导场景文件级断言（八场景，§17.3）**
 
-在 `$T` 内构造场景目录（每场景一组入口/计划/卡片文件副本），按 流程契约.md 推导表逐场核对：①全新（AWAITING）②旧计划带完成记录行＋新未结设计稿（PLANNING——行序在 DELIVERED 之上）③入口列计划且无完成记录行（IMPLEMENTING，路由行＝计划路由清单并集）④bounded 任务卡在工（IMPLEMENTING，非计划通道路由行＝便携口径）⑤卡内四元组填毕且无其他在工信号（回落 AWAITING/DELIVERED）⑥计划带完成记录行（DELIVERED）⑦交接卡残留首行标暂停（PAUSED 置顶压过③）⑧清除暂停标记后（回落③）。核对一律只读文件、不调技能——本身就是无插件降级会话的模拟，同时核对宪法元规则二经 AGENTS.md 声明替代句在各场景可执行、不误报冲突。结论逐场记入任务报告。
+在冒烟项目内（`T=$(sed -n 1p /tmp/sp-smoke-path.txt) && cd "$T"`）构造场景目录（每场景一组入口/计划/卡片文件副本），按 流程契约.md 推导表逐场核对：①全新（AWAITING）②旧计划带完成记录行＋新未结设计稿（PLANNING——行序在 DELIVERED 之上）③入口列计划且无完成记录行（IMPLEMENTING，路由行＝计划路由清单并集）④bounded 任务卡在工（IMPLEMENTING，非计划通道路由行＝便携口径）⑤卡内四元组填毕且无其他在工信号（回落 AWAITING/DELIVERED）⑥计划带完成记录行（DELIVERED）⑦交接卡残留首行标暂停（PAUSED 置顶压过③）⑧清除暂停标记后（回落③）。核对一律只读文件、不调技能——本身就是无插件降级会话的模拟，同时核对宪法元规则二经 AGENTS.md 声明替代句在各场景可执行、不误报冲突。结论逐场记入任务报告。
 
 - [ ] **Step 4: V1-V4/V6/V7 文本核对（断言跨折行安全）**
 
 ```bash
-cd "$(cat /tmp/sp-smoke-path.txt)" >/dev/null 2>&1 || true
+T=$(sed -n 1p /tmp/sp-smoke-path.txt) && ROOT=$(sed -n 2p /tmp/sp-smoke-path.txt) && cd "$T"
 SP=$(ls -d "$HOME"/.claude/plugins/cache/claude-plugins-official/superpowers/*/ | sort -V | tail -1)
 for s in brainstorming writing-plans executing-plans subagent-driven-development test-driven-development systematic-debugging requesting-code-review receiving-code-review verification-before-completion using-git-worktrees finishing-a-development-branch; do [ -d "$SP/skills/$s" ] || { echo "FAIL: V1 技能缺 $s"; exit 1; }; done && echo V1_OK
 grep -zqE 'implicitly[[:space:]]+include' "$SP/skills/writing-plans/SKILL.md" || { echo "FAIL: V2"; exit 1; }
@@ -563,8 +582,8 @@ echo V_TEXT_OK
 - [ ] **Step 5: 冒烟目录处置（守卫式删除）**
 
 ```bash
-cd "$(git rev-parse --show-toplevel)"
-[ -s /tmp/sp-smoke-path.txt ] && P="$(cat /tmp/sp-smoke-path.txt)" || P=""
+cd "$(sed -n 2p /tmp/sp-smoke-path.txt)"
+[ -s /tmp/sp-smoke-path.txt ] && P="$(sed -n 1p /tmp/sp-smoke-path.txt)" || P=""
 [ -n "$P" ] && [ -d "$P" ] && rm -rf -- "$(dirname "$P")" && rm -f /tmp/sp-smoke-path.txt && echo SMOKE_CLEANED || echo "WARN: 冒烟路径缺失，按任务报告中的字面量路径手工清理"
 ```
 （`dirname ""`＝"."，故必须先判非空；$P 同时要求目录存在。）
