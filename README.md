@@ -5,8 +5,25 @@
 一句话：维护一次、每个新项目实例化、随项目经验演进的长期个人方法论库。
 
 - 定位：长期个人方法论库（方法库 + 脚手架模板 + 晋升回路），不是单个项目的宪法。
-- 工具栈：Claude Code、Pi Agent 与其他 CLI Agent 混用；一切机制以可移植为先（AGENTS.md 文件约定、任务模板），不依赖任何一家专属的 hooks/skills。
+- 工具栈：Claude Code、Pi Agent 与其他 CLI Agent 混用；标准层（宪法＋docs＋卡片）一切机制以
+  可移植为先（AGENTS.md 文件约定、任务模板），不依赖任何一家专属的 hooks/skills；scaffold-sp/
+  是显式声明的 superpowers 流程适配层，依赖面收敛于其兼容性契约的九条不变量。
 - 项目类型：AI/Agent 应用、Web 前后端工具、数据/脚本/自动化。
+
+## 两种流程模式（实例化前二选一）
+
+| 模式 | 复制面 | 适用 |
+|---|---|---|
+| 便携流程 | scaffold/ 全部（五卡）＋库 docs/ 整棵 | Pi 及其他未用 superpowers 的工具 |
+| superpowers 流程 | scaffold-sp/ 整目录（含七件模板与两契约）＋库 docs/ 整棵 | 以 superpowers 为流程引擎的会话 |
+
+两模式共享同一宪法（逐字节相同，版本钉子一致）与同一 docs/ 知识层；宪法与知识规则不因模式而异。
+SP 模式的语义裁决见实例化后的 流程契约.md；插件升级比对见 兼容性契约.md。
+工程纪律：实例化即 git init＋全量首次提交；一切方法层落盘工件（设计稿/计划/卡片/台账/入口）保存后立即提交。
+
+维护（五卡同源纪律）：五张卡片在 scaffold/templates/ 与 scaffold-sp/templates/ 双份逐字节相同，
+修改任一处必须同步另一处。校验命令（库根执行）：
+`for f in 决策卡 任务卡 mock台账 交接卡 问题登记卡; do diff "scaffold/templates/$f.md" "scaffold-sp/templates/$f.md" || exit 1; done`
 
 ## 二、实例化步骤：复制面与落位表
 
@@ -20,6 +37,8 @@
 宪法全文复制进项目 AGENTS.md，并同源复制一份 CLAUDE.md（内容相同，覆盖不自动读 AGENTS.md 的工具）；宪法头部版本行即钉子。项目自包含、可归档；库升级不自动回流老项目——但宪法级修复例外，版本规则见库 CHANGELOG.md。
 
 **库根的 `PROMOTION.md`、`LEDGER.md`、`CHANGELOG.md` 三个文件不进项目**，它们是库级治理文件：LEDGER 是跨项目复发计数的唯一账本（复制进项目会分叉计数，判据失效）；CHANGELOG 是钉版本比对的另一半（项目内副本会冻结在实例化时刻，比对失效）；PROMOTION 是库治理协议。项目侧的经验载体是 `templates/问题登记卡.md`——完整的回流与项目升级流程见第三节。
+
+superpowers 流程模式的复制面与落位见上表；其余实例化规则（钉版本、自包含、回流）两模式相同。
 
 ## 三、经验回流：从项目教训到库升级，再升级当前项目
 
