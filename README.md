@@ -25,6 +25,10 @@ SP 模式的语义裁决见实例化后的 流程契约.md；插件升级比对�
 修改任一处必须同步另一处。校验命令（库根执行）：
 `for f in 决策卡 任务卡 mock台账 交接卡 问题登记卡; do diff "scaffold/templates/$f.md" "scaffold-sp/templates/$f.md" || exit 1; done`
 
+库自身以 SP 模式自实例化运行（根级三块 AGENTS.md、流程契约.md、兼容性契约.md 与 templates/ 两模板
+为 scaffold-sp/ 同源副本，宪法块真相源仍在根 AGENTS.md 前块）。同源校验（库根执行）：
+`for f in 流程契约.md 兼容性契约.md; do diff "$f" "scaffold-sp/$f" || exit 1; done; for f in 计划模板.md 设计稿检查单.md; do diff "templates/$f" "scaffold-sp/templates/$f" || exit 1; done`
+
 ## 二、实例化步骤：复制面与落位表
 
 复制面 = scaffold/ 全部 + 库 docs/ 整棵平移进项目（保持 `docs/…` 相对路径在项目内可解析）。落位表：

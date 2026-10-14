@@ -43,3 +43,44 @@ R4 超出当前授权或非目标的范围（新依赖、新数据源、扩大�
   规则 / 理由 / 风险 / 补偿。
 - 开工时比对：库 CHANGELOG 若存在晚于本项目宪法版本的"宪法级修复"，
   报告并请示是否合并。
+
+---
+
+## 参数卡（12 字段）
+
+```yaml
+project:
+  name: vibe-methods 个人方法库（库自身维护，SP 模式）
+  users_and_core_task: 用户与 AI 会话共同维护方法论库；核心任务＝宪法/知识层/模板/契约的演进与晋升治理
+  goals_and_acceptance: 库变更全程可追溯（CHANGELOG/LEDGER）；两模式模板与契约同源不漂移；验收＝同源 diff 断言与指针对账全绿
+  non_goals: 不含运行时代码；不为单一工具改宪法；不内置跨 harness 自动化；不承诺对 superpowers 任意未来版本免疫
+engineering:
+  stack_and_versions: Markdown＋git＋Git Bash；superpowers 6.3.0（流程引擎，基线见 兼容性契约.md）
+  contracts_and_invariants: 宪法块逐字节稳定（版本钉子 v1.0）；五卡双处同源；根↔scaffold-sp 契约与模板同源；阶段推导以 流程契约.md 推导表为准
+  real_dependencies_and_allowed_stubs: 无外部依赖；无 mock 需求
+quality:
+  input_sizes_and_growth: 文档库，单文件百行级
+  data_sensitivity_and_permission_boundaries: 无敏感数据；写入范围限库内文件
+  autonomous_cost_limits: 零成本（本地文档工程）
+delivery:
+  allowed_write_scope: 库根与 scaffold/、scaffold-sp/、docs/、superpowers/ 内文件＋根级卡片与入口
+  prohibited_and_approval_boundaries: 宪法块（AGENTS/CLAUDE 前块）改动须用户明示批准；不改 git 历史；无远程不推送
+```
+
+## 流程偏好声明（superpowers 流程引擎适配）
+- 本项目以 superpowers 为流程引擎：宪法管标准，技能管流程，冲突时宪法优先。
+- 入口无状态字段：宪法元规则二与开工范式"入口状态机"节的状态判定机制一律以
+  流程契约.md 推导表替代执行。
+- 设计稿存于 superpowers/design/，实施计划存于 superpowers/plans/（用户偏好，覆盖默认路径）；
+  worktree 用项目 .worktrees/（已声明偏好，无需逐次询问）。
+- 计划按 templates/计划模板.md 起草：Global Constraints 首项预置四条反射与本计划路由命中的
+  docs/ 文件清单；每 Task 含影响面与验证计划节；收尾任务按 "Task N: 收尾固定步骤" 编号。
+- 特性级设计稿必答节按 templates/设计稿检查单.md；bounded/spike 走非计划通道
+  （任务卡/会话短设计落盘为卡附件，见 流程契约.md）。
+- 项目立项首会话先填参数卡与决策卡初版，再进 brainstorming。
+- 方法层工件（设计稿/计划/卡片/台账/入口）保存后立即 git 提交。入口在四个边界更新
+  （设计稿完成/计划生成/计划收尾 finish/交接），唯一写入者＝主会话；完成记录行仅在
+  finish 时由收尾任务追加于计划文件末尾，交接只更新入口指针、不追加完成记录行。
+- 有插件会话开工时比对当前插件版本与 兼容性契约.md 基线行，不一致先跑其 V1-V7 重验；
+  无插件会话按基线行版本执行知识层并在入口标记待重验；开工比对库 CHANGELOG 时，
+  宪法级修复与契约级修复行均在必报范围。
