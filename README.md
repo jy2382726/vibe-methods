@@ -24,8 +24,8 @@ BMAD 模式的语义裁决见实例化后的 流程契约-BMAD.md；BMad 版本�
 SP 模式的语义裁决见实例化后的 流程契约.md；插件升级比对见 兼容性契约.md。
 工程纪律：实例化即 git init＋全量首次提交；一切方法层落盘工件（设计稿/计划/卡片/台账/入口）保存后立即提交。
 
-维护（五卡同源纪律）：五张卡片在 scaffold/templates/ 与 scaffold-sp/templates/ 双份逐字节相同，
-修改任一处必须同步另一处。校验命令（库根执行）：
+维护（五卡同源纪律）：五张卡片在 scaffold/templates/、scaffold-sp/templates/ 与 scaffold-bmad/templates/ 三处逐字节相同，
+修改任一处必须同步其余两处。校验命令（库根执行）：
 `for f in 决策卡 任务卡 mock台账 交接卡 问题登记卡; do diff "scaffold/templates/$f.md" "scaffold-sp/templates/$f.md" && diff "scaffold/templates/$f.md" "scaffold-bmad/templates/$f.md" || exit 1; done`
 
 库自身以 SP 模式自实例化运行（根级三块 AGENTS.md、流程契约.md、兼容性契约.md 与 templates/ 两模板
@@ -46,7 +46,7 @@ SP 模式的语义裁决见实例化后的 流程契约.md；插件升级比对�
 
 **库根的 `PROMOTION.md`、`LEDGER.md`、`CHANGELOG.md` 三个文件不进项目**，它们是库级治理文件：LEDGER 是跨项目复发计数的唯一账本（复制进项目会分叉计数，判据失效）；CHANGELOG 是钉版本比对的另一半（项目内副本会冻结在实例化时刻，比对失效）；PROMOTION 是库治理协议。项目侧的经验载体是 `templates/问题登记卡.md`——完整的回流与项目升级流程见第三节。
 
-superpowers 流程模式的复制面与落位见上表；其余实例化规则（钉版本、自包含、回流）两模式相同。
+superpowers 流程模式的复制面与落位见上表；其余实例化规则（钉版本、自包含、回流）三模式相同。
 
 ## 三、经验回流：从项目教训到库升级，再升级当前项目
 
