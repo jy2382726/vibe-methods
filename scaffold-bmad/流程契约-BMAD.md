@@ -4,7 +4,7 @@
 > 宪法管标准，技能管流程，冲突时宪法优先并报告。本文件不放宽任何宪法义务；对宪法条文的 BMAD
 > 解释仅限第三节"替代执行条款"。实例化自方法库 scaffold-bmad/。
 
-版本：v1.3.0
+版本：v1.3.2
 
 ## 一、定位与优先级
 
@@ -17,6 +17,8 @@
   `skills/bmad/scripts/`（render_skill.py／resolve_customization.py），安装位为项目
   `{project-root}/_bmad/scripts/`（tickets.py 另装于 `_bmad/method/scripts/`）；stdout 单行契约
   （`read and follow <file>` 或 `HALT: <reason>`）。
+
+- BMAD 流程偏好声明（AGENTS.md 第三块）可加严宪法义务，不可放宽；加严不构成宪法改动。
 
 ## 二、座位分配表
 
@@ -76,6 +78,7 @@
 - 例外＝有记录的裁剪（同裁剪指南与 SP 契约五节口径）：对默认流程的任何偏离记入任务卡例外节，例外四要素＝规则／理由／风险／补偿；不留静默省略。
 - oneshot/full 路由：plan-template 对 Boundaries／I/O & Edge-Case Matrix／Tasks 各节标注 "Delete this section if route is oneshot"；默认 auto 下 ≤100 行走 oneshot，oneshot 时 DoR 五问／影响面／验证计划通道退化至 AGENTS.md 常驻＋Verification 节。
 - 裁定：R2 触发的非局部修改钉 `route = "full"`（full 专属通道，Boundaries(Always/Never) 节承载授权边界口径）。
+- 提交分工：方法层工件（卡片/契约/入口）保存后立即 git 提交（提交到当前分支）；代码与 BMad 工件的提交时机遵 plan Boundaries；两类规则各自适用、互不豁免。
 
 ## 六、审查与异源
 

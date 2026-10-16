@@ -2,7 +2,7 @@
 
 > vibe 侧术语以 docs/00-术语表.md 为准；BMAD 侧术语见本文名词表（以 BMad 官方文档为准）。
 > 来源：2026-10-15 brainstorming 会话（调查报告＋方法论对比＋两轮设计，用户已认可方案一与两轮设计）。
-> 状态：v1.2——三轮修正：异源双审（A：BMAD 事实 6 项；B：库内自洽 17 项）＋基线核实（v7 未发布且无 preview tag，兜底改钉 master commit SHA）＋回归核对（2 阻塞＋6 建议）；待用户文件级审查 → writing-plans。基线依赖 BMAD v7 正式 tag（未落地，兜底见兼容性契约节；待证假设②）。
+> 状态：v1.3——在 v1.2（三轮修正：异源双审＋基线核实＋回归核对）之上增补 2026-10-16 ②③合并批四裁定（加严条款镜像／提交分工／契约版本行联动／worktree→v2 存档，见决策与失败分支表两行与契约影响面注）。基线依赖 BMAD v7 正式 tag（未落地，兜底见兼容性契约节；待证假设②）。
 > 证据基准：BMAD-METHOD master 分支（2026-10-15 经 zread 核读，文件级引用见各节）。
 
 ## 目标与非目标
@@ -150,6 +150,8 @@ vibe 映射：`built≠done` 对齐"完成判定权在人"——**built 属 IMPL
 | 计划模板 | 映射制非复制制 | plan 由 bmad-build／bmad-build-auto 渲染，复制即双轨 | — |
 | 宪法遵守度保障 | 双通道冗余（AGENTS.md 常驻＋persistent_facts file: 注入） | BMAD 无 superpowers 式显式"用户指令＞技能"条款（调查确认） | 遵守度不足则 activation_steps_prepend 显式加载宪法节 |
 | Windows/中文路径 | 冒烟本地真实验证；失败→WSL 或便携降级 | 本机 win32＋Git Bash；BMAD 工具链（uv/Python）在 Windows 的表现为未知项 | WSL（beacon-agent 项目已验证 WSL 可用）/便携 |
+| 提交分工 | 方法层工件保存即提交（当前分支）；代码与 BMad 工件遵 plan Boundaries；两类各自适用、互不豁免 | 冒烟偏差⑩暴露的冲突需显式裁定；镜像 SP"保存即提交"偏好同时不越 BMad plan 边界 | 若实例执行仍冲突，记例外卡并回流本表 |
+| 工作区隔离 | v1 不引入 worktree/branch 规程（座位表"无座"维持），列入 v2 增厚首位候选 | 用户工作形态＝单人可并行＋未来多会话协作（2026-10-16 确认），价值成立但属厚度增量（"厚接入逐项经不变量清单后再加"）；v2 形态预研＝initiative 级生命周期＋merge 先于 mark done＋I10/V10＋worktree 冒烟 | v1 期间需要隔离时用户自备 git worktree（座位表现行） |
 
 ## 契约影响面
 
@@ -158,6 +160,8 @@ vibe 映射：`built≠done` 对齐"完成判定权在人"——**built 属 IMPL
 - 实例化项目面：`_bmad/`＋`.claude/skills/`（安装产物）＋AGENTS.md（宪法块＋管理块）＋docs/＋项目根卡片＋`_bmad/custom/` 启动集。
 - 下游消费点：无既有消费者受影响（两既有 scaffold 与知识层零改动；宪法块不动）。
 - 回滚：目录级新增→git revert 单提交即净；上述库内小改随同一提交回滚。
+
+> 2026-10-16 v1.3 增补：流程契约-BMAD 一节补加严条款镜像（可加严宪法义务、不可放宽；加严不构成宪法改动）；契约文件版本行联动规则＝版本行随最近一次修改该契约的库版本前进，未改不升（v1.3.2 批示范：流程契约-BMAD 升、兼容性契约-BMAD 未改不升）。
 
 ## 切片与恢复
 
