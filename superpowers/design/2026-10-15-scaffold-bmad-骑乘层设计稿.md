@@ -112,7 +112,7 @@ vibe 映射：`built≠done` 对齐"完成判定权在人"——**built 属 IMPL
 | I8 | memlog 派生语义：`spec-{slug}.md` 由 `.memlog.md` 派生、bmad-spec 单写者 | 手改 spec 成合法操作 | V8 |
 | I9 | 审查纪律：step-04 verify-before-verdict（finding 先验证再定 verdict）＋step-03 Matrix Test Audit（覆盖测试"存在但没跑＝缺失"） | 验证义务删除 | V9 |
 
-**基线行**：v7 正式 release tag（落地即钉；若延期，钉当时最新 preview tag 并在契约页标注）。首验 V1-V9 对 tag 跑，各步命中行摘录落"首验记录"节（格式同 SP 契约）。触发＝会话开工比对 BMad 版本（`bmad status`）与基线行不一致；无 BMad 会话按基线行版本执行知识层并在入口标记待重验。
+**基线行**：v7 正式 release tag（落地即钉）。**已核实（2026-10-16，git ls-remote 全量 tag 扫描＋GitHub Releases API 双查）：v7 未发布**——最新正式版 v6.12.4（2026-10-14），且 v7 线无任何 preview tag；故兜底改为：若 tag 延期，**钉 master 具体 commit SHA**（`git ls-remote` 可核）并在契约页标注"待 tag 落地替换"。首验 V1-V9 对基线版本跑，各步命中行摘录落"首验记录"节（格式同 SP 契约）。触发＝会话开工比对 BMad 版本（`bmad status`）与基线行不一致；无 BMad 会话按基线行版本执行知识层并在入口标记待重验。
 
 **V1-V9 重验步骤（草案，落契约文件时定稿）**：
 
