@@ -154,7 +154,7 @@ vibe 映射：`built≠done` 对齐"完成判定权在人"——**built 属 IMPL
 ## 契约影响面
 
 - 库内新增：`scaffold-bmad/`（AGENTS.md／CLAUDE.md 镜像／00-项目入口.md／流程契约-BMAD.md／兼容性契约-BMAD.md／templates/ 五卡／`_bmad-custom-启动集/` 待复制文件）。AGENTS.md **三块结构**镜像 SP 先例：①宪法块逐字节；②参数卡 BMAD 版（real_dependencies 登记 uv/Python/Node，写入域按实例项目自填）；③**BMAD 流程偏好声明**——元规则二替代执行句（推导表-BMAD）、入口四边界 BMAD 映射触发句、开工版本比对句（比对 `bmad status` 与兼容契约基线行，不一致先跑 V1-V9）、方法层工件保存即提交句。纯新增目录。
-- 库内小改（既有文件改动，含表格改写非纯追加）：README（"两种流程模式"表扩第三模式行并改措辞、工具栈定位行加 scaffold-bmad、落位表补 BMAD 模式、五卡 diff 循环与库根同源校验命令扩展）；AGENTS.md 参数卡（contracts_and_invariants 三模式口径＋**allowed_write_scope 增列 scaffold-bmad/**）；决策卡（已决事项＋待证假设追加）；docs/00-术语表.md（新词条：骑乘模式／启动集／推导表-BMAD／流程契约-BMAD／兼容性契约-BMAD／映射表核对；修订"同源纪律"词条——双份改三处且 BMAD 契约为映射不复制）；CHANGELOG（minor v1.3.0）；00-项目入口.md（四边界照走）。
+- 库内小改（既有文件改动，含表格改写非纯追加）：README（"两种流程模式"表扩第三模式行并改措辞、工具栈定位行加 scaffold-bmad、落位表补 BMAD 模式、五卡 diff 循环与库根同源校验命令扩展）；AGENTS.md 参数卡（contracts_and_invariants 三模式口径＋**allowed_write_scope 增列 scaffold-bmad/**＋goals_and_acceptance 三模式口径）；决策卡（已决事项＋待证假设追加）；docs/00-术语表.md（新词条：骑乘模式／启动集／推导表-BMAD／流程契约-BMAD／兼容性契约-BMAD／映射表核对；修订"同源纪律"词条——双份改三处且 BMAD 契约为映射不复制）；CHANGELOG（minor v1.3.0）；00-项目入口.md（四边界照走）。
 - 实例化项目面：`_bmad/`＋`.claude/skills/`（安装产物）＋AGENTS.md（宪法块＋管理块）＋docs/＋项目根卡片＋`_bmad/custom/` 启动集。
 - 下游消费点：无既有消费者受影响（两既有 scaffold 与知识层零改动；宪法块不动）。
 - 回滚：目录级新增→git revert 单提交即净；上述库内小改随同一提交回滚。
@@ -163,7 +163,7 @@ vibe 映射：`built≠done` 对齐"完成判定权在人"——**built 属 IMPL
 
 实施切片预告（writing-plans 展开）：
 
-1. scaffold-bmad 六文件＋启动集（含宪法块逐字节复制、五卡同源复制）；
+1. scaffold-bmad 五根级文件＋五卡＋启动集（含宪法块逐字节复制、五卡同源复制）；
 2. README 同源断言扩展＋参数卡/决策卡/术语表/CHANGELOG 同批（入口按四边界照走）；
 3. 冒烟（临时项目：实例化→skills add→bmad setup→oneshot＋full 两路由六断言＋降级冒烟）；
 4. 兼容契约首验 V1-V9＋证据落档（tag 落地即钉 tag；延期则钉 master SHA，见基线行兜底）；
@@ -181,7 +181,7 @@ vibe 映射：`built≠done` 对齐"完成判定权在人"——**built 属 IMPL
 
 ## 待证假设
 
-1. **宪法遵守度**：BMAD skill 对 AGENTS.md 标记外宪法的实际遵守度（BMAD 无显式优先级条款）。审查侧已有正向证据——bmad-build 的 quick lens 指令明文 "Read the agent instruction files (`AGENTS.md`, `CLAUDE.md`, or equivalents) at the repository root …those are the rules"；实施侧尚无对应条款，仍待证。验证＝冒烟第⑤断言（step-05 摘要含四元组即间接证据）；最迟验证点＝冒烟；失败替代＝activation_steps_prepend 显式加载宪法节。
+1. **宪法遵守度**：BMAD skill 对 AGENTS.md 标记外宪法的实际遵守度（BMAD 无显式优先级条款）。审查侧已有正向证据——bmad-build 的 quick lens 指令明文 "Read the agent instruction files (`AGENTS.md`, `CLAUDE.md`, or equivalents) at the repository root …those are the rules"；实施侧尚无对应条款，仍待证。验证＝冒烟第⑤断言（step-05 摘要含四元组即间接证据；会话摘录落兼容性契约-BMAD 冒烟记录节）；最迟验证点＝冒烟；失败替代＝activation_steps_prepend 显式加载宪法节。
 2. **tag 漂移幅度**：v7 正式 tag vs 调查日 master 接口面。验证＝tag 落地跑 V1-V9；最迟验证点＝首验；失败替代＝按断裂处置修映射（契约级修复标）。
 3. **Windows 工具链**：uv＋render_skill.py 在 win32/Git Bash 可用性。验证＝冒烟本地真跑；最迟验证点＝冒烟；失败替代＝WSL 执行 BMad 或便携降级。
 4. **中文路径**：汉字 docs 文件名在 `persistent_facts file:` 引用的兼容性。验证＝冒烟（知识路由注入是否生效）；最迟验证点＝冒烟；失败替代＝ASCII 别名路由文件（项目根单页指向 docs/）。
