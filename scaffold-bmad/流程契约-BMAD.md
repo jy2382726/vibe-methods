@@ -1,0 +1,120 @@
+# 流程契约（BMad v7 流程引擎 × vibe-methods 标准层）
+
+> 术语以 docs/00-术语表.md 为准（BMAD 侧术语以 BMad 官方文档为准）。本文件是 BMAD 骑乘模式的语义条约：
+> 宪法管标准，技能管流程，冲突时宪法优先并报告。本文件不放宽任何宪法义务；对宪法条文的 BMAD
+> 解释仅限第三节"替代执行条款"。实例化自方法库 scaffold-bmad/。
+
+版本：v1.3.0
+
+## 一、定位与优先级
+
+- 本项目以 BMad v7 为流程引擎：宪法管标准，技能管流程，冲突时宪法优先并报告（BMad 无显式
+  优先级条款，宪法经 AGENTS.md `bmad:context` 标记外常驻＋customize persistent_facts 双通道注入落实）。
+- AGENTS.md 为共治面：宪法块在 `bmad:context` 标记外（vibe 拥有）；标记内块由 bmad-project-context
+  管理。标记内外分割＝写入者公约"安全分离"裁定的登记结论（宪法高危触发"第二个写入者"的对表
+  依据），两写者共守写前重读纪律。
+- render 层：按 customize 合并结果渲染 workflow 的运行时机制，依赖 `uv`；源码树位于
+  `skills/bmad/scripts/`（render_skill.py／resolve_customization.py），安装位为项目
+  `{project-root}/_bmad/scripts/`（tickets.py 另装于 `_bmad/method/scripts/`）；stdout 单行契约
+  （`read and follow <file>` 或 `HALT: <reason>`）。
+
+## 二、座位分配表
+
+| 真相源 | 属主 | 载体 | 另一方消费方式 |
+|---|---|---|---|
+| 特性级需求/契约 | BMAD | spec kernel＋companions（memlog 派生，单写者） | 检查单语义经 companion 约定注入（见数据流矩阵）；Spec Law 与可反驳需求互认 |
+| 任务定义 | BMAD | ticket entry＋plan | DoR 五问/影响面/验证计划经 AGENTS.md 常驻指令约束计划撰写（`context:` 载 docs 路由清单；Boundaries 通道 full 路由专属，见数据流矩阵） |
+| 任务级执行进度 | BMAD | plan frontmatter `status`（权威）；board 派生 | 推导表读 status／tickets.toml（纯文件事实） |
+| 项目生命周期阶段 | 推导 | 推导表-BMAD（下文） | 宪法元规则二替代执行（同 SP 先例） |
+| 完成证据 | 共治 | BMAD 门（Matrix Test Audit／Verification 节／step-04 verify-before-verdict）＋vibe 格式 | mark done 前置四元组核验（主张/证据/覆盖/未验证）＋环境四层；三态口径叠加于 Verification |
+| 审查 | BMAD | lenses＋triage | 异源自备提示词仍可选（流程契约-BMAD 六节照搬 SP 契约提示词全文）；宪法 lens 属 v2 |
+| 项目级决策 | vibe | 决策卡 | BMAD 无对应物 |
+| mock 登记 | vibe | mock台账 | BMAD 无对应物（R3 落点） |
+| 经验回流 | vibe | 登记卡→LEDGER→PROMOTION | retrospective／record 产出物进登记卡通道单流入库 |
+| 跨会话交接 | vibe | 交接卡 | 指向 initiative／plan／tickets；"最后可信版本"＝baseline_revision 或 commit |
+| 知识规则 | vibe | docs/ 路由 | 双通道：`persistent_facts file:`（每 build）＋plan `context:`（每计划） |
+| 常驻指令 | 共治 | AGENTS.md：宪法块在标记外（vibe 拥有）；标记内块由 bmad-project-context 管理 | 冲突处置＝宪法"报告冲突"义务＋双通道冗余；标记内外分割＝**写入者公约"安全分离"裁定的登记结论**（宪法高危触发"第二个写入者"的对表依据），两写者共守写前重读纪律 |
+| 工作区隔离 | 无座（双方皆无） | — | BMAD v7 无 worktree 机制，恢复锚点＝baseline_revision＋revert；需要隔离时用户自备 git worktree，宪法无对应物（不设座即裁撤说明） |
+
+判据：每行唯一写入者，另一方只读或经官方扩展点注入。
+
+## 三、替代执行条款与推导表（含已知限制）
+
+替代执行条款（流程契约必载，声明前置）：BMAD 项目中，宪法元规则二的"00-项目入口.md 当前状态"读作本表推导状态；开工范式.md"入口状态机"节的**状态判定机制（状态表）**由本表取代（同 SP 先例），该节的**节奏约束**（一次只产出一个文档、产完即更新入口）与**本阶段产出**列继续适用，产出按 BMAD 通道映射（入口四边界见下）。00-项目入口.md 为瘦入口：现行文档指针＋写入者约定，状态不入文件。
+
+入口四边界的 BMAD 映射：设计稿完成＝spec 定稿（`spec-{slug}.md` 落盘）；计划生成＝plan status 转 `ready-for-dev`；finish＝mark done（四元组核验后）；交接＝交接卡创建。唯一写入者＝当值会话（BMAD 无 SDD 控制者概念），与 SP 模式先例同。
+
+判定规则：**自上而下取首个成立的行**（信号全部文件化，工具中立）；接手会话照交接卡核验现场后清除"残留"首行的暂停标记，状态即离开 PAUSED。
+
+| 现场事实 | 推导状态 | 主要路由行 |
+|---|---|---|
+| 交接卡存在且"残留"首行标暂停 | PAUSED | 交接卡说明 |
+| （存在未结 spec，或存在 `status: draft` 的 plan）**且无活动 plan**。未结 spec＝`spec-*/` 目录存在（其内 `spec-{slug}.md` 为核），且其父目录子树内无 status ∈ {ready-for-dev, in-progress, in-review, built, blocked, done} 的 `*-plan.md`——draft／dropped 不算开工，覆盖"已切片未开工"与"全部叶被弃"情形 | PLANNING | 开工范式、裁剪指南 |
+| 活动计划：任一 `*-plan.md` status ∈ {ready-for-dev, in-progress, in-review, built, blocked}（blocked＝叶级挂起仍属实施；项目级 PAUSED 由交接卡独占） | IMPLEMENTING | ＝各活动 plan `context:` 清单**并集** ∪ 在工任务卡命中 |
+| 在工任务卡（非计划通道：spike／bounded／三行最小卡，照便携口径） | IMPLEMENTING | ＝便携口径主要路由行（代码规则/数据正确性/AI应用规则） |
+| 存在 `status: done` 的 plan，且无活动 plan、无 draft plan、无未结 spec | DELIVERED | 防假通过 |
+| 无 spec-\*、无任何 plan、无在工任务卡 | AWAITING_REQUIREMENTS | 开工范式、裁剪指南 |
+
+辅助信号（uv 可用会话；镜像 SP"台账存在＝运行期辅助信号"先例）：`tickets.py status` 报未完结叶（backlog／in-progress／review／planned）→ 不落 DELIVERED，按叶状态归 IMPLEMENTING／PLANNING，**优于文件口径**。文件口径（无 uv 降级）下，多叶部分交付（一叶 done、余叶未建 plan）会落 DELIVERED——已知粗粒度，续作主通道为 BMAD hub（`bmad` 技能按 initiative 推荐下一步）。
+
+封闭性自查（迁移链）：全新实例→AWAITING；spec 落盘→PLANNING；切片出 tickets.toml 而无 plan→仍 PLANNING；全部叶 dropped→spec 复归未结→PLANNING；plan 经 ready-for-dev→IMPLEMENTING；blocked 挂起→仍 IMPLEMENTING（叶级）；活动期间立新 spec 或他叶 draft→仍 IMPLEMENTING（**活动优先**，镜像 SP"未结设计稿行带无活动计划限定"的机制，路由取并集——新立 spec 的路由在其自身 plan 激活时生效）；mark done 且无余信号→DELIVERED；下一特性新 spec（无活动 plan 时）→PLANNING（行序在 DELIVERED 之上）；中途交接→PAUSED（置顶）；照卡核验清除标记→回原态；bounded 卡四元组填毕→按其余信号回落。
+
+已知限制（设计稿已知边界①②）：①同一 initiative 根下并列第二个 initiative 级 spec 时，其父目录子树含前一特性 done plan，PLANNING 不触发——规范走"每 epic 一 spec"（choose-a-planning-path 常规路径）即避开；②无 uv 会话的部分交付粗粒度（见辅助信号注）。
+
+## 四、停机映射
+
+- 完成证据为共治座位（座位表）：BMAD 门（Matrix Test Audit／Verification 节／step-04 verify-before-verdict）＋vibe 格式——mark done 前置四元组核验（主张/证据/覆盖/未验证）＋环境四层；三态口径叠加于 Verification 节。
+- 停机类（不可 ruling 消化）：越权动工、未列影响面动工、未登记 mock、无四元组标完成＝停机类——反射是底线，不是可裁定事项。SP 契约四节的 SDD 四类停机（不可逆／安全敏感／worktree 外副作用／计划全坏）并入同一停机类口径。
+- BLOCKED 用 plan frontmatter `status: blocked` 表达（blocked＝叶级挂起仍属实施；项目级 PAUSED 由交接卡独占）。
+- ruling 记 Plan Change Log／Review Triage Log（BMad 自带机制，不引入 SDD 词汇）——SP 契约"ruling 全部记 SDD 台账"条款的 BMAD 去向。
+- 关键依赖不可用→BLOCKED；关键验证无法完成→完成声明记 INCONCLUSIVE（不得标 PASS）。
+- SP 契约"SDD 不可用降级"条款的 BMAD 去向：bmad-build 无子代理时直接实现（SKILL 自带 fallback）。
+- SP 契约 SDD Finish 复核（"Rulings I made"交用户复核）的 BMAD 去向：由 mark done 四元组核验承接。
+
+## 五、裁剪与例外
+
+- 例外＝有记录的裁剪（同裁剪指南与 SP 契约五节口径）：对默认流程的任何偏离记入任务卡例外节，例外四要素＝规则／理由／风险／补偿；不留静默省略。
+- oneshot/full 路由（数据流矩阵）：plan-template 对 Boundaries／I/O & Edge-Case Matrix／Tasks 各节标注 "Delete this section if route is oneshot"；默认 auto 下 ≤100 行走 oneshot，oneshot 时 DoR 五问／影响面／验证计划通道退化至 AGENTS.md 常驻＋Verification 节。
+- 裁定：R2 触发的非局部修改钉 `route = "full"`（full 专属通道，Boundaries(Always/Never) 节承载授权边界口径）。
+
+## 六、审查与异源
+
+- 任务审查与终审照 BMad（lenses＋triage；座位表"审查"行）。
+- 异源加座为按条件启用项：档位＝企业级或涉单向门变更，终审跨 harness 独立跑一遍，用下方
+  自备提示词；无法安排时在任务卡例外节记录"异源不可得"。
+- 宪法 lens 属 v2（v7 alpha 期不加 customize lens；届时每项覆盖先进不变量清单再落）。
+- 审查建议采纳前反向三验：事实可验／与既有约束一致／代价评估。
+
+自备异源审查提示词（发起方复制给异厂 CLI，材料由发起方填充）：
+
+  你是独立审查者，与实现方无共享上下文，只依据下列材料审查：
+  【目标】<一句话：本次变更要达成什么>
+  【契约与验收】<设计稿路径或关键内容：状态机/所有权/不变量/验收样例>
+  【变更范围】<git diff BASE..HEAD 的文件路径或粘贴>
+  审查规则：
+  1. 只报有证据的问题：每条给 文件:行、问题、为什么重要、建议修法；
+  2. 分级：严重（错误/数据风险/安全）/一般（架构、缺失、测试缺口）/轻微；
+  3. 实现方的自我评价不作为证据；不重述实现方结论；
+  4. 结论三选一：可合并／修后可合并／阻断（附阻断条目）。
+  边界：只读审查；不运行有副作用的命令；不修改任何文件。
+
+## 七、交接
+
+- 计划内恢复：plan frontmatter `status` 为叶状态权威（board 是派生物），配合 git log 与 plan 文件恢复进度（进度源条款见本文件九节）。
+- 跨会话／跨工具／上下文污染 → 交接卡六字段照旧（字段不增不改）："最后可信版本"＝baseline_revision 或 commit，"精确下一步"指 plan 未完任务；交接卡指向 initiative／plan／tickets（座位表"跨会话交接"行）。
+- 交接卡须随保存即提交（工程约束）；PAUSED 时它是唯一持久交接物；spec／plan／git 是持久记录。
+
+## 八、经验回流
+
+- 一切教训走问题登记卡→LEDGER→PROMOTION（不变）；防膨胀门照常把关。
+- BMad 的 retrospective／record 产出物不直接入库：单流入登记卡通道（座位表"经验回流"行）。
+- "库不收藏技能"公约照旧：BMad 启动集是实例化项目的配置文件（TOML 覆盖），非库知识层技能，不触发该公约（设计稿约束与授权节）。
+
+## 九、降级
+
+- 宪法＋路由＋推导表照常工作（推导输入为文件存在性与文件内容，工具中立）。
+- 执行恢复以 git log＋plan status＋交接卡为进度源；board 为派生物，不作权威进度源。
+- 新工作走任务卡通道（非计划通道）。
+- BMad 版本不可知（无 BMad 会话）时按 兼容性契约-BMAD.md 基线行版本执行知识层，并在入口标记待重验。
+
+来源：scaffold-bmad 骑乘层设计稿 v1.2（库 superpowers/design/2026-10-15-scaffold-bmad-骑乘层设计稿.md）
