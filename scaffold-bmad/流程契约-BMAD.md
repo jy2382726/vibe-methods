@@ -120,4 +120,4 @@
 - 新工作走任务卡通道（非计划通道）。
 - BMad 版本不可知（无 BMad 会话）时按 兼容性契约-BMAD.md 基线行版本执行知识层，并在入口标记待重验。
 
-来源：scaffold-bmad 骑乘层设计稿 v1.2（库 superpowers/design/2026-10-15-scaffold-bmad-骑乘层设计稿.md）
+来源：scaffold-bmad 骑乘层设计稿 v1.3（库 superpowers/design/2026-10-15-scaffold-bmad-骑乘层设计稿.md）
