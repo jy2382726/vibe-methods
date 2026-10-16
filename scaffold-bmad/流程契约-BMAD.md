@@ -22,8 +22,8 @@
 
 | 真相源 | 属主 | 载体 | 另一方消费方式 |
 |---|---|---|---|
-| 特性级需求/契约 | BMAD | spec kernel＋companions（memlog 派生，单写者） | 检查单语义经 companion 约定注入（见数据流矩阵）；Spec Law 与可反驳需求互认 |
-| 任务定义 | BMAD | ticket entry＋plan | DoR 五问/影响面/验证计划经 AGENTS.md 常驻指令约束计划撰写（`context:` 载 docs 路由清单；Boundaries 通道 full 路由专属，见数据流矩阵） |
+| 特性级需求/契约 | BMAD | spec kernel＋companions（memlog 派生，单写者） | 检查单语义经 companion 约定注入（名词表→glossary.md、状态机→state-machines.md、失败模式→failure-modes.md，余并入同类或架构 companion）；Spec Law 与可反驳需求互认 |
+| 任务定义 | BMAD | ticket entry＋plan | DoR 五问/影响面/验证计划经 AGENTS.md 常驻指令约束计划撰写（`context:` 载 docs 路由清单；Boundaries 通道 full 路由专属，见本契约五节路由条） |
 | 任务级执行进度 | BMAD | plan frontmatter `status`（权威）；board 派生 | 推导表读 status／tickets.toml（纯文件事实） |
 | 项目生命周期阶段 | 推导 | 推导表-BMAD（下文） | 宪法元规则二替代执行（同 SP 先例） |
 | 完成证据 | 共治 | BMAD 门（Matrix Test Audit／Verification 节／step-04 verify-before-verdict）＋vibe 格式 | mark done 前置四元组核验（主张/证据/覆盖/未验证）＋环境四层；三态口径叠加于 Verification |
@@ -74,7 +74,7 @@
 ## 五、裁剪与例外
 
 - 例外＝有记录的裁剪（同裁剪指南与 SP 契约五节口径）：对默认流程的任何偏离记入任务卡例外节，例外四要素＝规则／理由／风险／补偿；不留静默省略。
-- oneshot/full 路由（数据流矩阵）：plan-template 对 Boundaries／I/O & Edge-Case Matrix／Tasks 各节标注 "Delete this section if route is oneshot"；默认 auto 下 ≤100 行走 oneshot，oneshot 时 DoR 五问／影响面／验证计划通道退化至 AGENTS.md 常驻＋Verification 节。
+- oneshot/full 路由：plan-template 对 Boundaries／I/O & Edge-Case Matrix／Tasks 各节标注 "Delete this section if route is oneshot"；默认 auto 下 ≤100 行走 oneshot，oneshot 时 DoR 五问／影响面／验证计划通道退化至 AGENTS.md 常驻＋Verification 节。
 - 裁定：R2 触发的非局部修改钉 `route = "full"`（full 专属通道，Boundaries(Always/Never) 节承载授权边界口径）。
 
 ## 六、审查与异源
