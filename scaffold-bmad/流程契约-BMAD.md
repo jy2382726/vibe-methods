@@ -27,7 +27,7 @@
 | 任务级执行进度 | BMAD | plan frontmatter `status`（权威）；board 派生 | 推导表读 status／tickets.toml（纯文件事实） |
 | 项目生命周期阶段 | 推导 | 推导表-BMAD（下文） | 宪法元规则二替代执行（同 SP 先例） |
 | 完成证据 | 共治 | BMAD 门（Matrix Test Audit／Verification 节／step-04 verify-before-verdict）＋vibe 格式 | mark done 前置四元组核验（主张/证据/覆盖/未验证）＋环境四层；三态口径叠加于 Verification |
-| 审查 | BMAD | lenses＋triage | 异源自备提示词仍可选（流程契约-BMAD 六节照搬 SP 契约提示词全文）；宪法 lens 属 v2 |
+| 审查 | BMAD | lenses＋triage | 异源自备提示词仍可选（六节照搬 SP 契约提示词全文）；宪法 lens 属 v2 |
 | 项目级决策 | vibe | 决策卡 | BMAD 无对应物 |
 | mock 登记 | vibe | mock台账 | BMAD 无对应物（R3 落点） |
 | 经验回流 | vibe | 登记卡→LEDGER→PROMOTION | retrospective／record 产出物进登记卡通道单流入库 |

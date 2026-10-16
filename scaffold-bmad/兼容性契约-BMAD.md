@@ -28,7 +28,7 @@ v7 正式 release tag（落地即钉）。**已核实（2026-10-16，git ls-remo
 
 （触发＝会话开工比对 BMad 版本（`bmad status`）与基线行不一致；无 BMad 会话按基线行版本执行知识层并在入口标记待重验。方式是读当前版技能文件核对**语义存在性**，不依赖记忆中的条款文本）：
 
-- V1 逐技能名核对九目录存在（源码树 `skills/`，安装位 `.claude/skills/`），并抽读各 SKILL.md 的 description 行核对触发语义仍在；
+- V1 逐技能名核对九目录存在（源码树 `skills/`，安装位 `.claude/skills/`），并抽读各 SKILL.md 的 description 行核对触发语义仍在（安装位 .claude/skills/ 形态由本文件冒烟记录节承载）；
 - V2 读 `skills/bmad-build/plan-template.md`：承重节在位、各节 "Delete … if route is oneshot" 注释在、frontmatter `context:` 字段在，并按映射表逐项核对 vibe 对应物；
 - V3 读 `skills/bmad-build/step-03-implement.md`（"never pre-load and paste"）与 `customize.toml` 的 implementation_handoff（"Load every file listed in its frontmatter `context:`"）；
 - V4 读 `skills/bmad-project-context/`（SKILL.md＋references/template.md）：标记名与 "splice … touches nothing outside them" 条款；
@@ -87,6 +87,9 @@ v7 正式 release tag（落地即钉）。**已核实（2026-10-16，git ls-remo
 - 态3（`rm 任务卡/smoke-降级卡.md` 后）：回到态1事实集 ⇒ **DELIVERED**。
 
 **偏差与例外**（冒烟会话裁定，逐条留痕）：① npx 追加 `-y`＋依赖 CLI 自动探测 claude-code（无交互应答能力）；② 断言② find 限 `_bmad-output/`（技能源树 *-plan.md 碰撞）；③ adopt 以自主冒烟模式跑（仓库事实自足，无人工访谈；ledger 全 retain）；④ 两路由 review lens 均未随会话运行——宿主会话受任务级"不得派发子代理/审查者"指令，按 SKILL 自带回退路径落盘提示词（oneshot＝占位符已填；full＝按 step-04 规范内容内联），独立审查由任务控制者承接，plan 之 Review Triage Log 记非 finding 行、`lenses_ran` 留空（无伪绿）；⑤ step-03 实现子代理→按 SKILL 自带 fallback 直接实现（context: 由会话自行加载，I3 语义照走）；⑥ full 路由小变更立 story 2 为票（给 mark 干净标的＋清场降级对照），两 story 均四元组后标 done；⑦ CHECKPOINT 1 批准依据＝Task 6 简报预授权；⑧ 项目根补 `.gitignore`（`_bmad/render/`、`__pycache__/` 机器产物）。
+- 补记⑨（2026-10-16）：冒烟执行中 plan provenance 段的占位 SHA 被当场修正为实际值，无进一步影响（原仅存会话报告，执行工作区已随流程清理，据此补记）。
+- 补记⑩（2026-10-16）：执行会话曾对 vibe“方法层工件保存即提交”与 BMad plan 提交边界的冲突作临场裁定以推进冒烟；该裁定未经设计层确认，已登记为库延后项③（见 superpowers/plans/2026-10-16-scaffold-bmad-build.md 完成记录行），待设计裁定后契约化。
+- 冒烟纪律备忘（2026-10-16）：后续冒烟两路由（oneshot/full）的完成声明四元组核验记录均应全文内联落档（本记录 full 路由仅摘录引用，临时现场已清理无法回填）。
 
 **待证假设核销**：①宪法遵守度＝间接正向证据（③⑤：四元组摘要与 mark-done 门在两路由均按 AGENTS.md 常驻指令生效；实施侧 quick lens 文本面证据维持审查侧既有正向证据）；③Windows 工具链＝PASS（uv＋render_skill.py 于 win32/Git Bash 原生跑通两路由，未启用 WSL 备选）；④中文路径＝范围内 PASS（plan `context:` 含汉字 docs 路径经渲染/落盘/加载全链无失效；persistent_facts `file:` 本身指向 AGENTS.md 为 ASCII 路径——"file: 引用内嵌汉字路径"字面情形未被行使，记未验证项）。②tag 漂移不在本任务（Task 7 首验）。
 
