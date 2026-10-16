@@ -2,7 +2,7 @@
 
 > vibe 侧术语以 docs/00-术语表.md 为准；BMAD 侧术语见本文名词表（以 BMad 官方文档为准）。
 > 来源：2026-10-15 brainstorming 会话（调查报告＋方法论对比＋两轮设计，用户已认可方案一与两轮设计）。
-> 状态：v1.1——异源双审（A：BMAD 事实核实 6 项；B：库内自洽 17 项）发现已逐条独立核实后修正；待用户文件级审查 → writing-plans。基线依赖 BMAD v7 正式 tag（未落地，见待证假设②）。
+> 状态：v1.2——三轮修正：异源双审（A：BMAD 事实 6 项；B：库内自洽 17 项）＋基线核实（v7 未发布且无 preview tag，兜底改钉 master commit SHA）＋回归核对（2 阻塞＋6 建议）；待用户文件级审查 → writing-plans。基线依赖 BMAD v7 正式 tag（未落地，兜底见兼容性契约节；待证假设②）。
 > 证据基准：BMAD-METHOD master 分支（2026-10-15 经 zread 核读，文件级引用见各节）。
 
 ## 目标与非目标
@@ -10,7 +10,7 @@
 目标：
 
 1. 建 `scaffold-bmad/`，使项目可实例化为"BMad v7 管流程 × vibe-methods 管标准"的骑乘模式——便携 `scaffold/`、SP `scaffold-sp/` 之后的第三种实例化形态。
-2. 两契约落盘：**流程契约-BMAD**（骨架九节镜像 SP 契约：一定位与优先级／二座位分配表／三替代执行条款与推导表／四停机映射／五裁剪与例外／六审查与异源——自备提示词全文照搬／七交接／八经验回流／九降级；SP 契约各节在 BMAD 契约的去向逐节交代）与**兼容性契约-BMAD**（九项接口不变量＋基线行钉 v7 正式 tag＋V1-V9 重验步骤与首验记录节）。
+2. 两契约落盘：**流程契约-BMAD**（骨架九节镜像 SP 契约：一定位与优先级／二座位分配表／三替代执行条款与推导表（含已知限制）／四停机映射／五裁剪与例外／六审查与异源——自备提示词全文照搬／七交接／八经验回流／九降级；SP 契约各节在 BMAD 契约的去向逐节交代）与**兼容性契约-BMAD**（九项接口不变量＋基线行钉 v7 正式 tag（兜底 master commit SHA）＋V1-V9 重验步骤与首验记录节）。
 3. 库治理扩三模式：五卡三处同源；README 同源校验断言扩展；决策卡／参数卡／CHANGELOG 同批更新。
 
 非目标（关键排除附理由）：
@@ -52,7 +52,7 @@
 | 完成声明四元组／三态／环境四层 | mark done 前置核验＋step-05 摘要口径 | 验收期 | ticket-tree-rules.md（done 由 `tickets.py mark`）＋step-05-present.md |
 | 五卡（决策／mock／登记／交接／任务卡） | 项目根常驻文件，照便携口径 | 各自触发点 | —（vibe 自有） |
 
-矩阵边界：宪法与卡片不进 BMad 工件区（`{output_folder}` 默认 `_bmad-output`，不存 vibe 状态）；BMad 工件不进项目根的 **vibe 文件面**（五卡／入口／docs／两契约不与 BMad 工件混放；`_bmad/` 与 `_bmad-output/` 为 BMAD 专属区，AGENTS.md 为共治面）。
+矩阵边界：宪法与卡片不进 BMad 工件区（`{output_folder}` 默认 `_bmad-output`，不存 vibe 状态）；BMad 工件不进项目根的 **vibe 文件面**（五卡／入口／docs／两契约不与 BMad 工件混放；`_bmad/` 与 `_bmad-output/` 为 BMAD 专属区，AGENTS.md 为共治面；`_bmad/custom/` 为 customize 用户配置层——vibe 经官方扩展点写入启动集，是 vibe 在 `_bmad/` 内的唯一写入位）。
 
 ## 状态机与所有权
 
@@ -92,7 +92,7 @@ vibe 映射：`built≠done` 对齐"完成判定权在人"——**built 属 IMPL
 
 辅助信号（uv 可用会话；镜像 SP"台账存在＝运行期辅助信号"先例）：`tickets.py status` 报未完结叶（backlog／in-progress／review／planned）→ 不落 DELIVERED，按叶状态归 IMPLEMENTING／PLANNING，**优于文件口径**。文件口径（无 uv 降级）下，多叶部分交付（一叶 done、余叶未建 plan）会落 DELIVERED——已知粗粒度，续作主通道为 BMAD hub（`bmad` 技能按 initiative 推荐下一步）。
 
-封闭性自查（迁移链）：全新实例→AWAITING；spec 落盘→PLANNING；切片出 tickets.toml 而无 plan→仍 PLANNING；全部叶 dropped→spec 复归未结→PLANNING；plan 经 ready-for-dev→IMPLEMENTING；blocked 挂起→仍 IMPLEMENTING（叶级）；活动期间立新 spec 或他叶 draft→仍 IMPLEMENTING（**活动优先**，镜像 SP"活动计划行序在未结设计稿之上"的语义，路由取并集）；mark done 且无余信号→DELIVERED；下一特性新 spec（无活动 plan 时）→PLANNING（行序在 DELIVERED 之上）；中途交接→PAUSED（置顶）；照卡核验清除标记→回原态；bounded 卡四元组填毕→按其余信号回落。已知边界（记入流程契约-BMAD 已知限制节）：①同一 initiative 根下并列第二个 initiative 级 spec 时，其父目录子树含前一特性 done plan，PLANNING 不触发——规范走"每 epic 一 spec"（choose-a-planning-path 常规路径）即避开；②无 uv 会话的部分交付粗粒度（见辅助信号注）。
+封闭性自查（迁移链）：全新实例→AWAITING；spec 落盘→PLANNING；切片出 tickets.toml 而无 plan→仍 PLANNING；全部叶 dropped→spec 复归未结→PLANNING；plan 经 ready-for-dev→IMPLEMENTING；blocked 挂起→仍 IMPLEMENTING（叶级）；活动期间立新 spec 或他叶 draft→仍 IMPLEMENTING（**活动优先**，镜像 SP"未结设计稿行带无活动计划限定"的机制，路由取并集——新立 spec 的路由在其自身 plan 激活时生效）；mark done 且无余信号→DELIVERED；下一特性新 spec（无活动 plan 时）→PLANNING（行序在 DELIVERED 之上）；中途交接→PAUSED（置顶）；照卡核验清除标记→回原态；bounded 卡四元组填毕→按其余信号回落。已知边界（记入流程契约-BMAD 已知限制节）：①同一 initiative 根下并列第二个 initiative 级 spec 时，其父目录子树含前一特性 done plan，PLANNING 不触发——规范走"每 epic 一 spec"（choose-a-planning-path 常规路径）即避开；②无 uv 会话的部分交付粗粒度（见辅助信号注）。
 
 ### 入口四边界的 BMAD 映射
 
@@ -108,7 +108,7 @@ vibe 映射：`built≠done` 对齐"完成判定权在人"——**built 属 IMPL
 | I4 | AGENTS.md `bmad:context` 标记机制：splice 只动标记内，标记外保留 | 标记外内容被改写 | V4 |
 | I5 | customize 三层合并（base/team/user）＋sparse 覆盖原则＋`persistent_facts` 支持 `file:` 引用＋数组 append-only | 合并规则改变或 `file:` 失效 | V5 |
 | I6 | ticket 状态权威在 plan frontmatter（repo store 且 plan 存在时）；no skill moves past built；done 由人经 `tickets.py mark` | 状态权威移位或技能越权标 done | V6 |
-| I7 | render 层存在（源码树 `skills/bmad/scripts/`＝render_skill.py＋resolve_customization.py；安装位 `{project-root}/_bmad/scripts/`，tickets.py 在 `_bmad/method/scripts/`；**首验对 tag 查源码树路径**）＋HALT 单行 stdout 契约 | 脚本缺失或输出契约变 | V7 |
+| I7 | render 层存在（源码树 `skills/bmad/scripts/`＝render_skill.py＋resolve_customization.py；安装位 `{project-root}/_bmad/scripts/`，tickets.py 在 `_bmad/method/scripts/`；**首验对基线版本查源码树路径**）＋HALT 单行 stdout 契约 | 脚本缺失或输出契约变 | V7 |
 | I8 | memlog 派生语义：`spec-{slug}.md` 由 `.memlog.md` 派生、bmad-spec 单写者 | 手改 spec 成合法操作 | V8 |
 | I9 | 审查纪律：step-04 verify-before-verdict（finding 先验证再定 verdict）＋step-03 Matrix Test Audit（覆盖测试"存在但没跑＝缺失"） | 验证义务删除 | V9 |
 
@@ -116,7 +116,7 @@ vibe 映射：`built≠done` 对齐"完成判定权在人"——**built 属 IMPL
 
 **V1-V9 重验步骤（草案，落契约文件时定稿）**：
 
-- V1 逐技能名核对九目录存在（源码树 `skills/`，安装位 `.claude/skills/`）；
+- V1 逐技能名核对九目录存在（源码树 `skills/`，安装位 `.claude/skills/`），并抽读各 SKILL.md 的 description 行核对触发语义仍在；
 - V2 读 `skills/bmad-build/plan-template.md`：承重节在位、各节 "Delete … if route is oneshot" 注释在、frontmatter `context:` 字段在，并按映射表逐项核对 vibe 对应物；
 - V3 读 `skills/bmad-build/step-03-implement.md`（"never pre-load and paste"）与 `customize.toml` 的 implementation_handoff（"Load every file listed in its frontmatter `context:`"）；
 - V4 读 `skills/bmad-project-context/`（SKILL.md＋references/template.md）：标记名与 "splice … touches nothing outside them" 条款；
@@ -145,7 +145,7 @@ vibe 映射：`built≠done` 对齐"完成判定权在人"——**built 属 IMPL
 |---|---|---|---|
 | 接入形态 | 骑乘式（方案一） | 消费模式与 scaffold 同构；宪法常驻性保住；库定位（个人方法库）不漂移 | 模块式（vibe 降格为按需技能、丢失常驻）；混合式（骑乘稳定后可作 v2+ 演进） |
 | 接入厚度 | v1 薄（AGENTS.md＋context:＋persistent_facts 启动集；无 lens、不动 plan-template） | v7 alpha 暴露面最小化 | 厚接入各元素逐项经不变量清单后再加（v2） |
-| 基线钉法 | v7 正式 tag | master 仍在进 breaking change（CHANGELOG Unreleased 节证实） | tag 延期则钉 preview tag＋标注 |
+| 基线钉法 | v7 正式 tag | master 仍在进 breaking change（CHANGELOG Unreleased 节证实） | tag 延期则钉 master commit SHA＋标注（preview tag 已于 2026-10-16 双查证实不存在） |
 | spec↔设计稿 | BMAD 拥有座位；检查单降为 companion 约定＋映射条款 | memlog 单写者防漂移强于增量回填；Spec Law 与可反驳需求同质互认 | 若 companion 约定实效不足（待证假设①连带），v2 经 customize 加检查单 lens |
 | 计划模板 | 映射制非复制制 | plan 由 bmad-build／bmad-build-auto 渲染，复制即双轨 | — |
 | 宪法遵守度保障 | 双通道冗余（AGENTS.md 常驻＋persistent_facts file: 注入） | BMAD 无 superpowers 式显式"用户指令＞技能"条款（调查确认） | 遵守度不足则 activation_steps_prepend 显式加载宪法节 |
@@ -157,16 +157,16 @@ vibe 映射：`built≠done` 对齐"完成判定权在人"——**built 属 IMPL
 - 库内小改（既有文件改动，含表格改写非纯追加）：README（"两种流程模式"表扩第三模式行并改措辞、工具栈定位行加 scaffold-bmad、落位表补 BMAD 模式、五卡 diff 循环与库根同源校验命令扩展）；AGENTS.md 参数卡（contracts_and_invariants 三模式口径＋**allowed_write_scope 增列 scaffold-bmad/**）；决策卡（已决事项＋待证假设追加）；docs/00-术语表.md（新词条：骑乘模式／启动集／推导表-BMAD／流程契约-BMAD／兼容性契约-BMAD／映射表核对；修订"同源纪律"词条——双份改三处且 BMAD 契约为映射不复制）；CHANGELOG（minor v1.3.0）；00-项目入口.md（四边界照走）。
 - 实例化项目面：`_bmad/`＋`.claude/skills/`（安装产物）＋AGENTS.md（宪法块＋管理块）＋docs/＋项目根卡片＋`_bmad/custom/` 启动集。
 - 下游消费点：无既有消费者受影响（两既有 scaffold 与知识层零改动；宪法块不动）。
-- 回滚：目录级新增→git revert 单提交即净；四处小改随同一提交回滚。
+- 回滚：目录级新增→git revert 单提交即净；上述库内小改随同一提交回滚。
 
 ## 切片与恢复
 
 实施切片预告（writing-plans 展开）：
 
 1. scaffold-bmad 六文件＋启动集（含宪法块逐字节复制、五卡同源复制）；
-2. README 同源断言扩展＋参数卡/决策卡/CHANGELOG 同批；
-3. 冒烟（临时项目：实例化→skills add→bmad setup→oneshot build 五断言＋降级冒烟）；
-4. v7 tag 落地后兼容契约首验 V1-V9＋证据落档；
+2. README 同源断言扩展＋参数卡/决策卡/术语表/CHANGELOG 同批（入口按四边界照走）；
+3. 冒烟（临时项目：实例化→skills add→bmad setup→oneshot＋full 两路由六断言＋降级冒烟）；
+4. 兼容契约首验 V1-V9＋证据落档（tag 落地即钉 tag；延期则钉 master SHA，见基线行兜底）；
 5. 收尾固定步骤（按计划模板）。
 
 恢复：任一切片失败按变更与回滚影响面前置执行；冒烟临时项目用后清理（守卫同 scaffold-sp 冒烟先例，证据以内联摘录落档防随删丢失）；库内既有文件小改（清单见契约影响面节）随同一提交回滚。
@@ -195,7 +195,7 @@ vibe 映射：`built≠done` 对齐"完成判定权在人"——**built 属 IMPL
 
 ## 未验证项
 
-- v7 正式 tag 未落地——基线行暂空，I1-I9 的"对 tag 首验"未执行。
+- v7 正式 tag 未落地——基线值未钉（机制已在基线行定备，兜底＝master commit SHA），I1-I9 对基线版本的首验未执行。
 - BMAD 侧未核读文件：bmad-ticket 的 references/（slice/ticket/board/validate/store-setup）、bmad-review lens 文件、step-01/step-05 之外的 step-oneshot、bmad/SKILL.md（hub）、toolsmith 全套——映射表相关细节以首验核对为准。
 - 插件市场路径（`bmad-code-org/bmad-plugins`）未实测；npm `bmad-method` 安装器在 v7 线的可用性未测（README 指 v7 走 skills CLI／插件）。
 - 冒烟未跑（属实施计划切片③）。
