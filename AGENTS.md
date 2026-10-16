@@ -52,18 +52,18 @@ R4 超出当前授权或非目标的范围（新依赖、新数据源、扩大�
 project:
   name: vibe-methods 个人方法库（库自身维护，SP 模式）
   users_and_core_task: 用户与 AI 会话共同维护方法论库；核心任务＝宪法/知识层/模板/契约的演进与晋升治理
-  goals_and_acceptance: 库变更全程可追溯（CHANGELOG/LEDGER）；两模式模板与契约同源不漂移；验收＝同源 diff 断言与指针对账全绿
+  goals_and_acceptance: 库变更全程可追溯（CHANGELOG/LEDGER）；三模式模板与契约同源不漂移（五卡三处；SP 两模板两处；BMAD 映射制）；验收＝同源 diff 断言与指针对账全绿
   non_goals: 不含运行时代码；不为单一工具改宪法；不内置跨 harness 自动化；不承诺对 superpowers 任意未来版本免疫
 engineering:
   stack_and_versions: Markdown＋git＋Git Bash；superpowers 6.3.0（流程引擎，基线见 兼容性契约.md）
-  contracts_and_invariants: 宪法块逐字节稳定（版本钉子 v1.0）；五卡双处同源；根↔scaffold-sp 契约与模板同源；阶段推导以 流程契约.md 推导表为准
+  contracts_and_invariants: 宪法块逐字节稳定（版本钉子 v1.0）；五卡三处同源；root↔scaffold-sp 契约与模板两处同源；BMAD 模式无模板副本、以映射表核对事件驱动承载；阶段推导以 流程契约.md 推导表为准（BMAD 实例以 流程契约-BMAD.md）
   real_dependencies_and_allowed_stubs: 无外部依赖；无 mock 需求
 quality:
   input_sizes_and_growth: 文档库，单文件百行级
   data_sensitivity_and_permission_boundaries: 无敏感数据；写入范围限库内文件
   autonomous_cost_limits: 零成本（本地文档工程）
 delivery:
-  allowed_write_scope: 库根与 scaffold/、scaffold-sp/、docs/、superpowers/ 内文件＋根级卡片与入口
+  allowed_write_scope: 库根与 scaffold/、scaffold-sp/、scaffold-bmad/、docs/、superpowers/ 内文件＋根级卡片与入口
   prohibited_and_approval_boundaries: 宪法块（AGENTS/CLAUDE 前块）改动须用户明示批准；不改 git 历史；无远程不推送
 ```
 

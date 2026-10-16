@@ -7,23 +7,26 @@
 - 定位：长期个人方法论库（方法库 + 脚手架模板 + 晋升回路），不是单个项目的宪法。
 - 工具栈：Claude Code、Pi Agent 与其他 CLI Agent 混用；标准层（宪法＋docs＋卡片）一切机制以
   可移植为先（AGENTS.md 文件约定、任务模板），不依赖任何一家专属的 hooks/skills；scaffold-sp/
-  是显式声明的 superpowers 流程适配层，依赖面收敛于其兼容性契约的九条不变量。
+  是显式声明的 superpowers 流程适配层，依赖面收敛于其兼容性契约的九条不变量。scaffold-bmad/
+  是 BMad v7 骑乘适配层，依赖面收敛于其兼容性契约的九条不变量。
 - 项目类型：AI/Agent 应用、Web 前后端工具、数据/脚本/自动化。
 
-## 两种流程模式（实例化前二选一）
+## 三种流程模式（实例化前选一）
 
 | 模式 | 复制面 | 适用 |
 |---|---|---|
 | 便携流程 | scaffold/ 全部（五卡）＋库 docs/ 整棵 | Pi 及其他未用 superpowers 的工具 |
 | superpowers 流程 | scaffold-sp/ 整目录（含七件模板与两契约）＋库 docs/ 整棵 | 以 superpowers 为流程引擎的会话 |
+| BMAD 骑乘流程 | scaffold-bmad/ 整目录（五根级文件＋五卡＋启动集）＋库 docs/ 整棵 | 以 BMad v7 为流程引擎的会话 |
 
-两模式共享同一宪法（逐字节相同，版本钉子一致）与同一 docs/ 知识层；宪法与知识规则不因模式而异。
+三模式共享同一宪法（逐字节相同，版本钉子一致）与同一 docs/ 知识层；宪法与知识规则不因模式而异。
+BMAD 模式的语义裁决见实例化后的 流程契约-BMAD.md；BMad 版本升级比对见 兼容性契约-BMAD.md。
 SP 模式的语义裁决见实例化后的 流程契约.md；插件升级比对见 兼容性契约.md。
 工程纪律：实例化即 git init＋全量首次提交；一切方法层落盘工件（设计稿/计划/卡片/台账/入口）保存后立即提交。
 
 维护（五卡同源纪律）：五张卡片在 scaffold/templates/ 与 scaffold-sp/templates/ 双份逐字节相同，
 修改任一处必须同步另一处。校验命令（库根执行）：
-`for f in 决策卡 任务卡 mock台账 交接卡 问题登记卡; do diff "scaffold/templates/$f.md" "scaffold-sp/templates/$f.md" || exit 1; done`
+`for f in 决策卡 任务卡 mock台账 交接卡 问题登记卡; do diff "scaffold/templates/$f.md" "scaffold-sp/templates/$f.md" && diff "scaffold/templates/$f.md" "scaffold-bmad/templates/$f.md" || exit 1; done`
 
 库自身以 SP 模式自实例化运行（根级三块 AGENTS.md、流程契约.md、兼容性契约.md 与 templates/ 两模板
 为 scaffold-sp/ 同源副本，宪法块真相源仍在根 AGENTS.md 前块）。同源校验（库根执行）：
@@ -37,6 +40,7 @@ SP 模式的语义裁决见实例化后的 流程契约.md；插件升级比对�
 - 00-项目入口.md → 项目根；
 - templates/ → 项目根 `templates/` 原样保留；
 - mock台账.md 首次登记 mock 前由模板复制到项目根。
+- BMAD 骑乘模式：scaffold-bmad/ 整目录 → 项目根；启动集 → 项目 _bmad/custom/；其余实例化规则（钉版本、自包含、回流）三模式相同。
 
 宪法全文复制进项目 AGENTS.md，并同源复制一份 CLAUDE.md（内容相同，覆盖不自动读 AGENTS.md 的工具）；宪法头部版本行即钉子。项目自包含、可归档；库升级不自动回流老项目——但宪法级修复例外，版本规则见库 CHANGELOG.md。
 
