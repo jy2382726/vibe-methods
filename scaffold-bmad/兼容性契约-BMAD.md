@@ -52,6 +52,32 @@ v7 正式 release tag（落地即钉）。**已核实（2026-10-16，git ls-remo
 
 ## 冒烟记录
 
-（空节——冒烟未跑；实施计划 Task 6 落档：证据以内联摘录落本节，不落随临时项目清理删除的产物。）
+2026-10-16 Task 6 冒烟落档（临时项目两路由六断言＋降级三态；证据＝命令原文＋输出摘录，内联于此，不依赖已清理的临时现场）。
+
+**环境行**：Windows 11＋Git Bash；node v22.20.0；uv 0.7.21；安装时刻 BMAD-METHOD master HEAD＝`8f0d50e1817fdd8fcf05a20c524218222d13cd8d`（git ls-remote 实测）；setup 报版本 6.13.0-next（模块 core-tools＋method）；技能安装位＝`.agents/skills/`（universal）＋`.claude/skills/`（Claude Code symlink），清单 11 项：bmad／bmod-core-tools／bmod-method／bmad-build／bmad-build-auto／bmad-spec／bmad-ticket／bmad-code-review／bmad-retrospective／bmad-project-context／bmad-correct-course（`ls .claude/skills/ | sort` 与简报清单一字不差）。
+
+**流程实录**（临时项目＝`/tmp/bmad-smoke-20261016152419`，库外 git 仓库）：
+- `npx -y skills add bmad-code-org/BMAD-METHOD --skill bmad …（11 项）` 成功（CLI 自动探测 claude-code 代理非交互安装；追加 `-y` 跳过确认——Bash 无法应答交互提示，CLI 语法差异记录在案）。
+- `bmad setup`（uv run setup.py：--status 查得 `shared_scripts: missing`→无模式旗标修复运行）：`shared_scripts/config/custom_gitignore: created`、两模块 `scripts: created`、`current: true`。render 层落位与 I7 一致：`_bmad/scripts/render_skill.py`＋`resolve_customization.py`、`_bmad/method/scripts/tickets.py`。
+- `bmad-project-context`（adopt：AGENTS.md 有内容无管理块）：标记块追加于 AGENTS.md 末尾（provenance 行 `Verified 2026-10-16 against acf5511…`），标记外零改动；ledger 全 retain（宪法各节标记外保全；CLAUDE.md 与 AGENTS.md 逐字节同文，照库同源契约双留）。
+- 通道旁证：render（route=oneshot 与 full 两次）stdout 均单行 `read and follow …workflow.md`（I7 契约形态）；渲染 workflow.md 的 Persistent Facts 节实列 `file:{project-root}/AGENTS.md`——启动集（`_bmad/custom/bmad-build*.toml`）经 customize 合并真实生效（I5）。
+- bmad-ticket 建 backlog story 1（`smoke util`：clamp 纯函数＋unittest，standalone 全判据 refined）→ bmad-build oneshot 实现（6 用例全绿，plan status built）→ story 2（clamp 退化／负数区间边界用例）走 bmad-build full（CHECKPOINT 1 经简报预授权；8 用例全绿，Matrix Test Audit 四行全覆盖实跑通过，plan status built）→ 两 story 均于四元组核验后经 `tickets.py mark backlog <ref> done` 标 done。
+
+**六断言**：
+- ① PASS（宪法块逐字节零漂移，I4 标记外保全）：Step 4 建块之后执行 `diff <(awk '/^## 参数卡/{exit} {print}' "$T/AGENTS.md") <(awk '/^## 参数卡/{exit} {print}' "$LIB/scaffold-bmad/AGENTS.md")` → 零输出零差异。
+- ② PASS（plan `context:` 载宪法路由 docs）：`PLAN=$(find "$T/_bmad-output" -name '*-plan.md')` → `_bmad-output/backlog/story-smoke-util-plan.md`；`grep -A5 'context:'` → `- '{project-root}/docs/20-实施/代码规则.md'`＋`- '{project-root}/docs/30-验收/防假通过.md'`（代码类变更命中行在列）。偏差：find 须限 `_bmad-output/` 树——项目根裸 find 会先命中技能源树 `.agents/skills/bmad-build*/step-02-plan.md`（安装副产物，已记录）。
+- ③ PASS（完成摘要四元组，step-05/Present 口径）：oneshot Present 会话摘录（原文）："主张：story 1 已实现并自验通过——新增纯函数 clamp＋6 用例 unittest 全绿…／证据：uv run python -m unittest test_smoke_util → Ran 6 tests…OK，exit 0（同命令可重复重跑）；提交 7284dcc／覆盖：story 验收 1-4 全命中…另覆盖非法区间负向路径／未验证：quick lens 独立评审未随会话运行（宿主受'不得派发子代理'指令；提示词落盘留控制者执行）；性能/并发路径未测"。full 路由 story 2 同口径（Ran 8 tests，提交 ed3addb）。
+- ④ PASS（推导表走查 plan status=built ⇒ IMPLEMENTING）：文件事实（无交接卡、无 spec-*、无 draft、唯一 plan `status: 'built'`、无在工任务卡）自上而下首中"活动计划"行（built ∈ {ready-for-dev, in-progress, in-review, built, blocked}）⇒ IMPLEMENTING；辅助信号 `tickets.py status` 报 state=review（未完结叶）同判不落 DELIVERED，双口径一致。
+- ⑤ PASS（mark-done 门顺序证据）：会话先呈现 story 2 四元组核验（主张/证据/覆盖/未验证四要素齐）→ 随后才执行 `uv run …tickets.py mark backlog 2 done`（输出 `{"plan": "…story-smoke-util-boundary-plan.md", "status": "done"}`）；story 1 同序（Step 5 四元组在前）。full 路由 mark-done 门同样生效。
+- ⑥ PASS（full 专属 Boundaries 通道）：新 plan `grep -n 'Boundaries & Constraints'` 命中第 28 行；Always 行＝"授权写入面＝test_smoke_util.py（追加用例）与本 plan 文件…"；Never 行＝"不改 smoke_util.py 既有行为与签名；不动仓库 vibe 文件面…不动 _bmad/ 与 .claude/skills/（BMad 技能源码）；不引入新依赖"——授权边界口径（写入面＋禁区＋依赖门）落节。
+
+**降级三态对照**（纯文件口径，全程未用 uv/tickets.py；预期 DELIVERED→IMPLEMENTING→DELIVERED，实测一致）：
+- 态1（mark done 后现场）：无交接卡、无 spec-*、无 draft plan、两 plan 均 `status: done`、无任务卡 → 首中"存在 done plan 且无活动/draft/未结 spec"行 ⇒ **DELIVERED**。
+- 态2（`printf … > 任务卡/smoke-降级卡.md` 后）：前三行仍不中（无活动 plan），"在工任务卡"行独立触发 ⇒ **IMPLEMENTING**（全部 plan 已 done 仍翻转，行独立性得证）。
+- 态3（`rm 任务卡/smoke-降级卡.md` 后）：回到态1事实集 ⇒ **DELIVERED**。
+
+**偏差与例外**（冒烟会话裁定，逐条留痕）：① npx 追加 `-y`＋依赖 CLI 自动探测 claude-code（无交互应答能力）；② 断言② find 限 `_bmad-output/`（技能源树 *-plan.md 碰撞）；③ adopt 以自主冒烟模式跑（仓库事实自足，无人工访谈；ledger 全 retain）；④ 两路由 review lens 均未随会话运行——宿主会话受任务级"不得派发子代理/审查者"指令，按 SKILL 自带回退路径落盘提示词（oneshot＝占位符已填；full＝按 step-04 规范内容内联），独立审查由任务控制者承接，plan 之 Review Triage Log 记非 finding 行、`lenses_ran` 留空（无伪绿）；⑤ step-03 实现子代理→按 SKILL 自带 fallback 直接实现（context: 由会话自行加载，I3 语义照走）；⑥ full 路由小变更立 story 2 为票（给 mark 干净标的＋清场降级对照），两 story 均四元组后标 done；⑦ CHECKPOINT 1 批准依据＝Task 6 简报预授权；⑧ 项目根补 `.gitignore`（`_bmad/render/`、`__pycache__/` 机器产物）。
+
+**待证假设核销**：①宪法遵守度＝间接正向证据（③⑤：四元组摘要与 mark-done 门在两路由均按 AGENTS.md 常驻指令生效；实施侧 quick lens 文本面证据维持审查侧既有正向证据）；③Windows 工具链＝PASS（uv＋render_skill.py 于 win32/Git Bash 原生跑通两路由，未启用 WSL 备选）；④中文路径＝范围内 PASS（plan `context:` 含汉字 docs 路径经渲染/落盘/加载全链无失效；persistent_facts `file:` 本身指向 AGENTS.md 为 ASCII 路径——"file: 引用内嵌汉字路径"字面情形未被行使，记未验证项）。②tag 漂移不在本任务（Task 7 首验）。
 
 来源：scaffold-bmad 骑乘层设计稿 v1.2（库 superpowers/design/2026-10-15-scaffold-bmad-骑乘层设计稿.md）
