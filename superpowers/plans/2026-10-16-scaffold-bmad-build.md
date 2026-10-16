@@ -266,7 +266,7 @@ git commit -m "feat: customize 启动集——[workflow] persistent_facts 指向
 
 ---
 
-### Task 4: 库内既有文件六处更新（三模式治理）
+### Task 4: 库内既有文件五处更新＋条件性任务卡（三模式治理）
 
 **Files:**
 - Modify: `README.md`（模式表/定位行/落位表/五卡校验循环/共享句）
@@ -294,12 +294,12 @@ git commit -m "feat: customize 启动集——[workflow] persistent_facts 指向
    `for f in 决策卡 任务卡 mock台账 交接卡 问题登记卡; do diff "scaffold/templates/$f.md" "scaffold-sp/templates/$f.md" && diff "scaffold/templates/$f.md" "scaffold-bmad/templates/$f.md" || exit 1; done`
 5. 落位表节补一行 BMAD 模式：`- BMAD 骑乘模式：scaffold-bmad/ 整目录 → 项目根；启动集 → 项目 _bmad/custom/；其余实例化规则（钉版本、自包含、回流）三模式相同。`
 
-- [ ] **Step 2: AGENTS.md 参数卡两字段＋CLAUDE.md 同步**
+- [ ] **Step 2: AGENTS.md 参数卡三字段＋CLAUDE.md 同步**
 
 改前先存证宪法块：`awk '/^## 参数卡/{exit} {print}' AGENTS.md > /tmp/vm-const-before.txt`
 - `contracts_and_invariants:` 值改为：`宪法块逐字节稳定（版本钉子 v1.0）；五卡三处同源；root↔scaffold-sp 契约与模板两处同源；BMAD 模式无模板副本、以映射表核对事件驱动承载；阶段推导以 流程契约.md 推导表为准（BMAD 实例以 流程契约-BMAD.md）`
 - `allowed_write_scope:` 值改为：`库根与 scaffold/、scaffold-sp/、scaffold-bmad/、docs/、superpowers/ 内文件＋根级卡片与入口`
-- `goals_and_acceptance:` 值改为：`三模式模板与契约同源不漂移（五卡三处；SP 两模板两处；BMAD 映射制）；验收＝同源 diff 断言与指针对账全绿`（不改此字段则与 contracts_and_acceptance 新值自相矛盾——原值仍写"两模式"）
+- `goals_and_acceptance:` 值改为：`三模式模板与契约同源不漂移（五卡三处；SP 两模板两处；BMAD 映射制）；验收＝同源 diff 断言与指针对账全绿`（不改此字段则与 contracts_and_invariants 新值自相矛盾——原值仍写"两模式"）
 然后 `cp AGENTS.md CLAUDE.md` 同步镜像。
 
 - [ ] **Step 3: 决策卡追加（已决事项节末＋待证假设节末）**
@@ -330,10 +330,10 @@ git commit -m "feat: customize 启动集——[workflow] persistent_facts 指向
 ```bash
 diff <(awk '/^## 参数卡/{exit} {print}' AGENTS.md) /tmp/vm-const-before.txt || exit 1   # 宪法块零改动
 diff AGENTS.md CLAUDE.md || exit 1                                                       # 镜像保持
-grep -m1 -q '^| 2026-10-16 | v1.3.0 |' CHANGELOG.md || exit 1                            # 新表行为首条
+awk '/^\|---\|/{f=1;next} f{print;exit}' CHANGELOG.md | grep -q '^| 2026-10-16 | v1.3.0 |' || exit 1   # 新表行为分隔行后首条
 grep -q '骑乘式' 决策卡.md || exit 1                                                      # 已决事项追加在
 grep -q '| 骑乘模式 |' docs/00-术语表.md || exit 1                                        # 术语表词条在
-[ "$(grep -c 'scaffold-bmad' README.md)" -ge 5 ] || exit 1                               # README 表行/定位/落位/校验命令多处命中
+[ "$(grep -c 'scaffold-bmad' README.md)" -ge 4 ] || exit 1                               # README 模式表行/定位行/校验循环/落位行＝4 行命中
 ```
 
 - [ ] **Step 7: 提交**
@@ -364,7 +364,7 @@ git commit -m "feat: 三模式治理口径——README 模式表/参数卡三字
 - [ ] **Step 1: 跑 README 两处校验命令（更新后版本），全部退出 0**
 
 ```bash
-cd "E:\AIProject\vibe-methods"
+# 在 worktree 根执行（见"执行位置"）
 for f in 决策卡 任务卡 mock台账 交接卡 问题登记卡; do diff "scaffold/templates/$f.md" "scaffold-sp/templates/$f.md" && diff "scaffold/templates/$f.md" "scaffold-bmad/templates/$f.md" || exit 1; done
 for f in 流程契约.md 兼容性契约.md; do diff "$f" "scaffold-sp/$f" || exit 1; done; for f in 计划模板.md 设计稿检查单.md; do diff "templates/$f" "scaffold-sp/templates/$f" || exit 1; done
 ```
@@ -459,7 +459,7 @@ mkdir -p 任务卡 && printf '# 三行最小卡\n目标：验证降级推导\n�
 
 - [ ] **Step 8: 证据落档并清理**
 
-把①-⑥＋降级三态＋安装版本摘录写入 `scaffold-bmad/兼容性契约-BMAD.md` 冒烟记录节（标注日期、安装时刻 master HEAD SHA、node/uv 版本、偏离记录：设计稿待证假设①原述"落首验记录节"，实落冒烟记录节分档，语义不变）；然后：
+把①-⑥＋降级三态＋安装版本摘录写入 `scaffold-bmad/兼容性契约-BMAD.md` 冒烟记录节（标注日期、安装时刻 master HEAD SHA、node/uv 版本）；然后：
 
 ```bash
 cd <worktree 根> && git add scaffold-bmad/兼容性契约-BMAD.md

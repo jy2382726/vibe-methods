@@ -190,7 +190,7 @@ vibe 映射：`built≠done` 对齐"完成判定权在人"——**built 属 IMPL
 
 冒烟（临时项目，两段）：
 
-- **主段**：实例化 scaffold-bmad → `npx skills add bmad-code-org/BMAD-METHOD`（选九技能＋两模块记录）→ `bmad setup` → 跑一条 oneshot `bmad-build` 小变更 → 断言五项：①AGENTS.md 宪法块与库 scaffold-bmad 逐字节 diff 绿；②plan `context:` 含宪法路由命中的 docs/ 文件；③step-05 摘要含四元组四要素；④推导表从 plan status 推出 IMPLEMENTING；⑤mark done 走四元组核验（观察物＝step-05 摘要四元组＋`tickets.py mark` 前的核验记录，会话摘录落首验记录节）。另跑一条 full 路由小变更，追加断言⑥plan 的 Boundaries(Always/Never) 节含授权边界口径（full 专属通道验证，R2 钉 full 裁定的落点）。
+- **主段**：实例化 scaffold-bmad → `npx skills add bmad-code-org/BMAD-METHOD`（选九技能＋两模块记录）→ `bmad setup` → 跑一条 oneshot `bmad-build` 小变更 → 断言五项：①AGENTS.md 宪法块与库 scaffold-bmad 逐字节 diff 绿；②plan `context:` 含宪法路由命中的 docs/ 文件；③step-05 摘要含四元组四要素；④推导表从 plan status 推出 IMPLEMENTING；⑤mark done 走四元组核验（观察物＝step-05 摘要四元组＋`tickets.py mark` 前的核验记录，会话摘录落冒烟记录节）。另跑一条 full 路由小变更，追加断言⑥plan 的 Boundaries(Always/Never) 节含授权边界口径（full 专属通道验证，R2 钉 full 裁定的落点）。
 - **降级段**：无 uv 会话走任务卡通道（三行最小卡），预期推导状态＝IMPLEMENTING（在工卡信号命中），无静默失败。
 
 ## 未验证项
