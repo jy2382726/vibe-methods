@@ -2732,6 +2732,47 @@ on_complete = ""
 - ⑤ PASS（mark-done 门顺序）：四元组在前（story 1 摘要 01:21、story 2 摘要 02:16，均在各自 build 会话 step-05 呈现）→ 控制者 02:21 执行 `uv run _bmad/method/scripts/tickets.py mark epic-textops 1 done`＋`… 2 done`，输出原文 `{"plan": "…story-textops-cap-1-cap-4-plan.md", "created": false, "status": "done", …}`（两件同形）；两 plan frontmatter 实读 `status: done`。
 - ⑥ PASS（full 专属 Boundaries）：story 2 plan（route: 'full'）第 28 行 `## Boundaries & Constraints`；**Always:** 摘录"CLI 与组合入口共用实现路径（读文件→UTF-8 解码→normalize→写 stdout）…仅标准库；unittest 框架"；**Never:** 摘录"不写任何输出文件…不改动 `textops/__init__.py` 与 `tests/test_textops.py`（story 1 已 built，本 story 纯增量）"——写入面＋禁区＋依赖门口径落节。来源：story-textops-cli-cap-5-plan.md。
 
+**补记（fix round 1，2026-10-18）：六旧③四元组全文内联回填（v1 冒烟纪律备忘达标）＋三处补注**——原记录两 build 四元组仅摘录（省略号形态，story 2 摘录且缺第三要素），未达 2026-10-16 批"冒烟纪律备忘"（两路由完成声明四元组核验记录均应全文内联落档）；本轮自存活回读源逐字回填。
+- 回填源（两清理路径之外、存活可回读）：宿主会话存储 `~/.claude/projects/C--Users-jy238-AppData-Local-Temp-bmad-smoke-v140/2957d8d5-c3f3-49af-a4eb-5556fb39d0a2.jsonl`（story 1，末条 assistant text）与 `…/6018b6bf-8998-468b-b557-47fa7a911199.jsonl`（story 2，同法提取）。
+- story 1（oneshot）四元组全文（原文逐字，2026-10-18 01:21 会话末消息）：
+
+```
+全部完成。按 step-05 四元组口径给出完成摘要：
+
+## 完成摘要 — story 1（textops 纯函数库 CAP-1..CAP-4）
+
+**主张**：entry 1 交付完成——`textops` 包含四个公共函数（`strip_lines`／`normalize_fullwidth_digits`／`dedup_adjacent_lines`／组合入口 `normalize`，固定顺序 CAP-1→CAP-2→CAP-3，不做换行归一），19 条 unittest 全绿，plan 状态 `built`，已提交 `3e10ec4`（`3e10ec48871af67d55e2505f533e954a3f23fe35`，master）。
+
+**证据**：`uv run --no-project python -m unittest discover -s tests -t . -v`（repo 根，Python 3.11.5）→ `Ran 19 tests ... OK`（0 failures / 0 errors，补丁前后各实跑一次）。评审证据：quick lens 4 findings 逐一核实，全部 patch（详见 plan `Review Triage Log`），补丁后复跑全绿。
+
+**覆盖范围**：acceptance-examples.md 向量逐组核对——CAP-1 组 1-4、CAP-2 组 1-4、CAP-3 组 1-5、CAP-4 组 1/3/4、SM-1 组合口径均有用例钉死（含 `None`/非 str → `TypeError` 反例与换行归一前提钉死）；CAP-1 组向量 5（无副作用）＝结构属性、CAP-4 组向量 2（顺序论证）＝叙述边界，以代码检视/叙述覆盖，不设用例（口径已如实写入 plan Verification）。写入面＝授权范围内四文件：`textops/__init__.py`、`tests/__init__.py`、`tests/test_textops.py`、plan 文件。
+
+**未验证项**：① CAP-5 CLI（entry 2）未实现——含 CLI 与 `normalize` 的等价性单点测试（conventions.md），归 entry 2；② 仅在 Python 3.11.5 实跑，3.10/3.13 未跑（满足 spec ≥3.10 前提）；③ 运行偏差记录：会话早期 git 只读命令被权限拦截（baseline 改经 `.git/refs` 直读并与提交号比对一致，后期 add/commit 放行），plan 与代码合为一次提交而非“方法工件保存后立即单独提交”；④ 会话开始时工作树已有的未跟踪产物（transcripts/、输入-断言*.md、`_bmad/custom/*.toml`、prd/spec-textops/）未触碰、未提交。
+
+**下一步**（一行）：可接 entry 2（CAP-5 CLI，`textops/__main__.py` 纯增量），或对本提交跑 `bmad-walkthrough`。
+```
+
+- story 2（full）四元组全文（原文逐字，2026-10-18 02:16 会话末消息）：
+
+```
+工作流完成。按四元组口径给出完成摘要：
+
+## Story 2（CAP-5 CLI 入口）完成摘要
+
+**主张**：`textops <file>` CLI 入口已交付——`python -m textops`（`textops/__main__.py`，纯新增）读文件（UTF-8＋universal newlines）→ 调 story 1 的 `normalize`（共用实现路径）→ UTF-8 字节写 stdout；`--help` 三功能各一句＋退出 0；用法/文件级/解码/编码/断管错误全部 stderr＋非零退出码、无 traceback。计划状态 `built`，提交 **3a4ec0f**（计划件 2b1a921）。
+
+**证据**（本会话实跑，可同命令复跑）：`uv run --no-project python -m unittest discover -s tests -t . -v` → **Ran 31 tests, OK**（0 failures / 0 errors；19 条 story 1 回归＋12 条 CLI 端到端）；quick lens 2 条 findings 均先复现（cp1252 `--help` traceback、断管 traceback）后修复、修复后独立复验通过（rc 0 无 traceback / rc 1 stderr 空）。
+
+**覆盖**：acceptance-examples CAP-5 组向量 1-6 全部＋CLI↔`normalize` 等价单点（字节级）＋SM-1 端到端口径；负向路径六类齐备（用法×3、缺失、目录、非法 UTF-8、cp1252 编码、断管）。评审：quick lens 1 轮，2 findings（medium×1、low×1）全 patch、0 defer、无 loopback。无 mock 登记（全程 subprocess 真跑）。
+
+**未验证项**：交互式控制台（非管道）下的 `--help` 渲染（同一代码路径，PEP 528 控制台 UTF-8，严格更安全）；数 MB 以上输入性能（spec Non-goals 明确不做流式优化）；mutation testing（非计划要求）。
+
+下一步（一行）：epic-textops 两 story 均已 built——可跑 `bmad-retrospective` 收官 epic，或 `bmad-walkthrough` 人工复核 3a4ec0f。
+```
+
+- B 段补注（注入前提）：断言 B 之前置＝计划 Step 2 块命令原文于库 worktree 根执行——`LIB="$(git rev-parse --show-toplevel)"` 解析后 `mkdir -p /tmp/bmad-smoke-v140/_bmad/custom`＋`cp "$LIB"/scaffold-bmad/_bmad-custom-启动集/*.toml /tmp/bmad-smoke-v140/_bmad/custom/`，`ls /tmp/bmad-smoke-v140/_bmad/custom/*.toml | wc -l` → `26`（26 件启动集落 _bmad/custom/ team 层，B 的渲染/解析注入以此为前提）。
+- 三段式命令原文补注：A③＝`sed -n '1,25p' _bmad-output/spec-textops/spec-textops.md`（头部 1-16 行为 frontmatter）；A④＝`grep -rn "CAP-" _bmad-output/epic-textops/ | head -12`（首中行 `epic-textops.md:5:covers: [CAP-1, CAP-2, CAP-3, CAP-4, CAP-5]`）；B 渲染产物 grep＝`grep -rn "file:.*AGENTS.md" _bmad/render/ | head`（首两行 `_bmad/render/bmad-build/…/manifest.json:15: "file:{project-root}/AGENTS.md"` 与 `_bmad/render/bmad-build/…/workflow.md:47: - file:{project-root}/AGENTS.md`）。
+
 **偏差与例外**（逐条留痕；例外条款未触发——Node/uv/GitHub 全程可用，无 INCONCLUSIVE）：① skills CLI 无 ref 旗标（--help 实测）→ 计划既定备选＝取证克隆钉定＋本地路径安装；② npx 追加 `-y`（Bash 无交互应答，同 v1①）；③ 项目根补 `.gitignore`（`_bmad/render/`、`__pycache__/`，同 v1⑧；setup 的 custom_gitignore 实际落位 `_bmad/custom/.gitignore`，内容 `*.user.toml`）；④ bmad-product-brief／bmad-agent-pm 为 SKILL.md-native 件（无 workflow.md——直调 render 按契约 HALT `render entry is missing: …workflow.md`，I7 契约行为非故障）——断言 B 对此两件改经其 SKILL.md On-Activation 步骤 1 命令（resolve_customization `--key workflow`／`--key agent`）核注入，渲染形态观察由 bmad-build（v1 先例目标）承载，观察物未放宽（file: 条目三处输出逐字同形）；⑤ headless 子会话权限形态：宿主自动模式分类器拒绝 `--dangerously-skip-permissions`（全权限旁路）→ 改用显式 `--allowedTools` 白名单（Read/Write/Edit/Glob/Grep/Skill/Agent＋Bash 限定 uv run、git add|commit|status|diff|log|rev-parse、mkdir|ls|wc|cat|find 前缀），白名单内零审批实跑；spec/ticket 两会话各遇一命令级审批拒绝（转录留痕，会话透明改道并自记于其未验证项，无静默失败）；⑥ stdout `--output-format json` 仅含末消息——"转录全文"对象＝按 session_id 回收的 .jsonl 全程转录（六件并档 transcripts/）；⑦ 子会话 Agent 子代理实跑（与 v1④宿主禁派发形态不同）；⑧ story 1（oneshot）plan 与代码合一次提交 3e10ec4、story 2（full）分两提交——子会话按各自 plan Boundaries 裁量，story 1 会话自记该偏差（"方法工件保存后立即提交"与 BMad 提交边界张力，同 v1 补记⑩延后项③家族）；⑨ 本批链未含 project-context adopt（见六旧①注）；⑩ context: 绝对路径形态（见六旧②注）；⑪ 断言 C 缺口报告落位形态（见 C 段注记）；⑫ A-prd／C-prd headless JSON status＝partial（open_questions 非空，契约行为；两 prd frontmatter 均 status final）＋CLI stderr `unrecognized_model` 告警（glm-5.3[1m] 别名，六会话均正常完成）。清理：`rm -rf /tmp/bmad-smoke-v140 /tmp/bmad-baseline-8f0d50e1` 按计划原文执行，证据全内联本节。
 
 待证假设运行时证据（完整链设计稿）：①宪法遵守度＝spec 驱动链复现六旧③⑤（两路由四元组齐、mark 前四元组核验序成立）＋A②（单向门内容条目落 memlog，档位喂入 stakes internal）＋B（AGENTS.md 经 persistent_facts 实载入会话）；②SHA 钉定＝安装源克隆 checkout 与基线行逐字节一致。来源：完整链批实施计划 Task 7（库 superpowers/plans/2026-10-17-scaffold-bmad-完整链.md）＋完整链设计稿（库 superpowers/design/2026-10-17-scaffold-bmad-完整链设计稿.md）。
