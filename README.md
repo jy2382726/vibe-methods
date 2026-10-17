@@ -8,7 +8,7 @@
 - 工具栈：Claude Code、Pi Agent 与其他 CLI Agent 混用；标准层（宪法＋docs＋卡片）一切机制以
   可移植为先（AGENTS.md 文件约定、任务模板），不依赖任何一家专属的 hooks/skills；scaffold-sp/
   是显式声明的 superpowers 流程适配层，依赖面收敛于其兼容性契约的九条不变量。scaffold-bmad/
-  是 BMad v7 骑乘适配层，依赖面收敛于其兼容性契约的九条不变量。
+  是 BMad v7 骑乘适配层，依赖面收敛于其兼容性契约的十二不变量（I1-I12）。
 - 项目类型：AI/Agent 应用、Web 前后端工具、数据/脚本/自动化。
 
 ## 三种流程模式（实例化前选一）
@@ -17,7 +17,7 @@
 |---|---|---|
 | 便携流程 | scaffold/ 全部（五卡）＋库 docs/ 整棵 | Pi 及其他未用 superpowers 的工具 |
 | superpowers 流程 | scaffold-sp/ 整目录（含七件模板与两契约）＋库 docs/ 整棵 | 以 superpowers 为流程引擎的会话 |
-| BMAD 骑乘流程 | scaffold-bmad/ 整目录（五根级文件＋五卡＋启动集）＋库 docs/ 整棵 | 以 BMad v7 为流程引擎的会话 |
+| BMAD 骑乘流程 | scaffold-bmad/ 整目录（五根级文件＋五卡＋启动集）＋库 docs/ 整棵 | BMad v7 完整仪式链为流程基座 × vibe 宪法标准层（完整链批 v1.4.0） |
 
 三模式共享同一宪法（逐字节相同，版本钉子一致）与同一 docs/ 知识层；宪法与知识规则不因模式而异。
 BMAD 模式的语义裁决见实例化后的 流程契约-BMAD.md；BMad 版本升级比对见 兼容性契约-BMAD.md。
@@ -31,6 +31,7 @@ SP 模式的语义裁决见实例化后的 流程契约.md；插件升级比对�
 库自身以 SP 模式自实例化运行（根级三块 AGENTS.md、流程契约.md、兼容性契约.md 与 templates/ 两模板
 为 scaffold-sp/ 同源副本，宪法块真相源仍在根 AGENTS.md 前块）。同源校验（库根执行）：
 `for f in 流程契约.md 兼容性契约.md; do diff "$f" "scaffold-sp/$f" || exit 1; done; for f in 计划模板.md 设计稿检查单.md; do diff "templates/$f" "scaffold-sp/templates/$f" || exit 1; done`
+`ls scaffold-bmad/_bmad-custom-启动集/ | wc -l   # 期望 26（启动集为复制件非映射件）`
 
 ## 二、实例化步骤：复制面与落位表
 
