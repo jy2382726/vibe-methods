@@ -394,7 +394,7 @@ cd /tmp/bmad-baseline-8f0d50e1 && for s in bmad bmad-build bmad-build-auto bmad-
 
 - [ ] **Step 2: V10-V12 逐项核（于 `/tmp/bmad-baseline-8f0d50e1`）**
 
-V10＝复核 Task 1 底稿计数行与名单表一致（已在 Task 1 完成，本步补档③解析键）：`grep -n "key" skills/bmad/scripts/resolve_customization.py | head -5`——记录 [agent] 实际解析键名；若非 `agent`，回写 Task 4 toml 表头并记 ruling。V11＝摘录 prd/product-brief 的 "All writes go through the shared script, never by hand"＋prd run folder 落位句＋bmad-spec Spec Law 第 6 条 CAP-N 句。V12＝摘录 bmad-spec Frontmatter conventions 三段原文。
+V10＝复核 Task 1 底稿计数行与名单表一致（已在 Task 1 完成，本步补档③解析键）：`cd /tmp/bmad-baseline-8f0d50e1 && grep -n "key" skills/bmad/scripts/resolve_customization.py | head -5`——记录 [agent] 实际解析键名；若非 `agent`，回写 Task 4 toml 表头并记 ruling。V11＝摘录 prd/product-brief 的 "All writes go through the shared script, never by hand"＋prd run folder 落位句＋bmad-spec Spec Law 第 6 条 CAP-N 句。V12＝摘录 bmad-spec Frontmatter conventions 三段原文。
 
 - [ ] **Step 3: V2-V9 沿用行＋口径差核读（假设⑤）＋人时记录（假设③）＋落档＋清理＋提交**
 
@@ -435,7 +435,9 @@ cp -r "$LIB/docs" docs
 - [ ] **Step 2: 启动集注入＋断言 B（注入有效性）＋render 薄壳核对**
 
 ```bash
-cd /tmp/bmad-smoke-v140 && mkdir -p _bmad/custom && cp "$LIB"/scaffold-bmad/_bmad-custom-启动集/*.toml _bmad/custom/
+LIB="$(git rev-parse --show-toplevel)"   # 于库 worktree 根执行本块（执行位置约定）——冒烟项目自身已 git init，cd 后解析会错指，故先解析后复制
+mkdir -p /tmp/bmad-smoke-v140/_bmad/custom
+cp "$LIB"/scaffold-bmad/_bmad-custom-启动集/*.toml /tmp/bmad-smoke-v140/_bmad/custom/
 ```
 断言 B（协议 a）：渲染 bmad-product-brief 与一件档③技能（bmad-agent-pm）→ grep 渲染产物 Persistent Facts 节**实列 `file:{project-root}/AGENTS.md`**（`grep -rn "file:.*AGENTS.md" _bmad/render/ | head`）；同时记录渲染产物是"实列引用"还是"内联内容"（设计稿"计划期核一次"落点）。render 薄壳核对：渲染 bmad-walkthrough 与 bmad-qa-generate-e2e-tests 各一次（协议 a）＋记录两件 SKILL.md 行数与节形态作结构基线（`wc -l .claude/skills/bmad-walkthrough/SKILL.md .claude/skills/bmad-qa-generate-e2e-tests/SKILL.md`——"变厚即信号"的对照值）。
 
@@ -500,7 +502,7 @@ v1.4.0 新增行之后追加：
 - [ ] **Step 3: 断言＋提交**
 
 ```bash
-grep -c "| 2026-10-17 | v1.4.0 |" CHANGELOG.md   # 期望 2（新增＋验证）
+test "$(grep -c '| 2026-10-17 | v1.4.0 |' CHANGELOG.md)" -eq 2 || { echo "CHANGELOG v1.4.0 行数≠2"; exit 1; }
 grep -q "BMAD 完整链升级" README.md || { echo MISSING; exit 1; }
 grep -q "forge-idea/brainstorming 先锻造" README.md || { echo MISSING-厚度路由; exit 1; }
 git add CHANGELOG.md README.md && git commit -m "docs: 完整链批 CHANGELOG 验证行＋README 老项目升级小节（beacon checklist）"
