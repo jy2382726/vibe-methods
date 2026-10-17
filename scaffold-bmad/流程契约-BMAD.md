@@ -4,7 +4,7 @@
 > 宪法管标准，技能管流程，冲突时宪法优先并报告。本文件不放宽任何宪法义务；对宪法条文的 BMAD
 > 解释仅限第三节"替代执行条款"。实例化自方法库 scaffold-bmad/。
 
-版本：v1.3.2
+版本：v1.4.0
 
 ## 一、定位与优先级
 
@@ -19,6 +19,7 @@
   （`read and follow <file>` 或 `HALT: <reason>`）。
 
 - BMAD 流程偏好声明（AGENTS.md 第三块）可加严宪法义务，不可放宽；加严不构成宪法改动。
+- 完整链口径（v1.4.0）：流程基座＝BMad 仪式链全程（立项仪式→需求探索→架构→spec→切片→计划→实施→审查→验收→回顾），vibe 补强层＝宪法四反射＋知识路由＋项目级四卡＋降级通道（设计稿 v1.3"目标与非目标"节目标 1＋"决策与失败分支"表；改动面经 v1.3 勘误补记）。
 
 ## 二、座位分配表
 
@@ -29,16 +30,19 @@
 | 任务级执行进度 | BMAD | plan frontmatter `status`（权威）；board 派生 | 推导表读 status／tickets.toml（纯文件事实） |
 | 项目生命周期阶段 | 推导 | 推导表-BMAD（下文） | 宪法元规则二替代执行（同 SP 先例） |
 | 完成证据 | 共治 | BMAD 门（Matrix Test Audit／Verification 节／step-04 verify-before-verdict）＋vibe 格式 | mark done 前置四元组核验（主张/证据/覆盖/未验证）＋环境四层；三态口径叠加于 Verification |
+| 需求探索/立项仪式 | BMAD | ceremony 链 run folder（memlog 派生） | vibe 补强经 persistent_facts 注入（返工四源问句、可反驳需求口径）；Spec Law rule 5 与可反驳需求互认；触发＝决策卡初版后经 hub 或当值会话推荐入口，产物经 sources:/adopted companions 进 spec |
 | 审查 | BMAD | lenses＋triage | 异源自备提示词仍可选（六节照搬 SP 契约提示词全文）；宪法 lens 属 v2 |
-| 项目级决策 | vibe | 决策卡 | BMAD 无对应物 |
+| 项目级决策 | vibe | 决策卡 | BMAD 无对应物；喂入约定＝档位→prd stakes（demo/内部工具/企业级→hobby/internal/launch）、whole task→仪式首输入首行、单向门→该 run memlog 约束条目（写入主体＝仪式技能，类型词随技能枚举、内容落条为准；当值会话不直接调 memlog.py 写 ceremony workspace——单写者维持）；项目级新决策由当值会话回写决策卡，仪式技能不写 vibe 文件面 |
 | mock 登记 | vibe | mock台账 | BMAD 无对应物（R3 落点） |
 | 经验回流 | vibe | 登记卡→LEDGER→PROMOTION | retrospective／record 产出物进登记卡通道单流入库 |
 | 跨会话交接 | vibe | 交接卡 | 指向 initiative／plan／tickets；"最后可信版本"＝baseline_revision 或 commit |
-| 知识规则 | vibe | docs/ 路由 | 双通道：`persistent_facts file:`（每 build）＋plan `context:`（每计划） |
+| 知识规则 | vibe | docs/ 路由 | 双通道：`persistent_facts file:`（每 ceremony/build/review/agent 激活）＋plan `context:`（每计划） |
 | 常驻指令 | 共治 | AGENTS.md：宪法块在标记外（vibe 拥有）；标记内块由 bmad-project-context 管理 | 冲突处置＝宪法"报告冲突"义务＋双通道冗余；标记内外分割＝**写入者公约"安全分离"裁定的登记结论**（宪法高危触发"第二个写入者"的对表依据），两写者共守写前重读纪律 |
 | 工作区隔离 | 无座（双方皆无） | — | BMAD v7 无 worktree 机制，恢复锚点＝baseline_revision＋revert；需要隔离时用户自备 git worktree，宪法无对应物（不设座即裁撤说明） |
+| 团队并发 | 预留（无座） | — | BMad 已有团队接口（_bmad/custom team/user 分层；review PR/merge-base 语义——扫描级，首验复核）但多人写入纪律未设计；触发器＝第二个真人加入，或单人多 worktree 并行成为实际负载，触发后立独立批设计 |
 
 判据：每行唯一写入者，另一方只读或经官方扩展点注入。
+主副轨化注记：开工范式特性级工具为副轨——主轨＝BMad ceremony 链，副轨＝降级通道＋补强清单件。
 
 ## 三、替代执行条款与推导表（含已知限制）
 
@@ -61,7 +65,7 @@
 
 封闭性自查（迁移链）：全新实例→AWAITING；spec 落盘→PLANNING；切片出 tickets.toml 而无 plan→仍 PLANNING；全部叶 dropped→spec 复归未结→PLANNING；plan 经 ready-for-dev→IMPLEMENTING；blocked 挂起→仍 IMPLEMENTING（叶级）；活动期间立新 spec 或他叶 draft→仍 IMPLEMENTING（**活动优先**，镜像 SP"未结设计稿行带无活动计划限定"的机制，路由取并集——新立 spec 的路由在其自身 plan 激活时生效）；mark done 且无余信号→DELIVERED；下一特性新 spec（无活动 plan 时）→PLANNING（行序在 DELIVERED 之上）；中途交接→PAUSED（置顶）；照卡核验清除标记→回原态；bounded 卡四元组填毕→按其余信号回落。
 
-已知限制（设计稿已知边界①②）：①同一 initiative 根下并列第二个 initiative 级 spec 时，其父目录子树含前一特性 done plan，PLANNING 不触发——规范走"每 epic 一 spec"（choose-a-planning-path 常规路径）即避开；②无 uv 会话的部分交付粗粒度（见辅助信号注）。
+已知限制（设计稿已知边界①②；v1.4.0 增③）：①同一 initiative 根下并列第二个 initiative 级 spec 时，其父目录子树含前一特性 done plan，PLANNING 不触发——规范走"每 epic 一 spec"（choose-a-planning-path 常规路径）即避开（C 模式下踩中频率上升——ceremony/spine 皆在 {active_initiative} 下生活，"每 epic 一 spec"从严执行）；②无 uv 会话的部分交付粗粒度（见辅助信号注）。③探索期（决策卡初版后至 spec 落盘前）现场读 AWAITING_REQUIREMENTS，外部可能误读为闲置——活跃与否以 initiative 内 run folder 与交接卡为准（设计行为非 bug）；接手规则：AWAITING＋存在未结 run folder → 经 hub 续跑仪式链，不重开开工访谈。
 
 ## 四、停机映射
 
@@ -79,10 +83,12 @@
 - oneshot/full 路由：plan-template 对 Boundaries／I/O & Edge-Case Matrix／Tasks 各节标注 "Delete this section if route is oneshot"；默认 auto 下 ≤100 行走 oneshot，oneshot 时 DoR 五问／影响面／验证计划通道退化至 AGENTS.md 常驻＋Verification 节。
 - 裁定：R2 触发的非局部修改钉 `route = "full"`（full 专属通道，Boundaries(Always/Never) 节承载授权边界口径）。
 - 提交分工：方法层工件（卡片/契约/入口）保存后立即 git 提交（提交到当前分支）；代码与 BMad 工件的提交时机遵 plan Boundaries；两类规则各自适用、互不豁免。
+- **软引用降级（通用）**：①任何技能运行中引用未安装的技能/模块时——禁止静默跳过或虚构调用（R3：fallback 必须留痕）；②向用户报告缺口（来源技能/所缺件/用途）；③出路三选一：已装等价路径（hub 兜底重路由——hub 只按已装件推荐）／经用户批准补装（R4 新依赖门，装后轻量核验留痕）／记问题登记卡（复发≥2 上会）；④同一条款覆盖三种形态：跨模块引用（Builder/GDS）、上游新增引用、契约断裂后的降级便携模式。渊源＝裁剪指南"工具或 Skill 入口失效时报告缺口，可用等价步骤替代，不能虚构调用成功"＋宪法 R3。
 
 ## 六、审查与异源
 
 - 任务审查与终审照 BMad（lenses＋triage；座位表"审查"行）。
+- 评审双轨分界：实施内嵌审查＝bmad-code-review（build step-04）；diff/PR/工件独立评审＝bmad-review——防团队用法分叉。
 - 异源加座为按条件启用项：档位＝企业级或涉单向门变更，终审跨 harness 独立跑一遍，用下方
   自备提示词；无法安排时在任务卡例外节记录"异源不可得"。
 - 宪法 lens 属 v2（v7 alpha 期不加 customize lens；届时每项覆盖先进不变量清单再落）。
@@ -120,4 +126,4 @@
 - 新工作走任务卡通道（非计划通道）。
 - BMad 版本不可知（无 BMad 会话）时按 兼容性契约-BMAD.md 基线行版本执行知识层，并在入口标记待重验。
 
-来源：scaffold-bmad 骑乘层设计稿 v1.3（库 superpowers/design/2026-10-15-scaffold-bmad-骑乘层设计稿.md）
+来源：scaffold-bmad 完整链设计稿 v1.3（库 superpowers/design/2026-10-17-scaffold-bmad-完整链设计稿.md）
