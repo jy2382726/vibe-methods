@@ -74,6 +74,22 @@ superpowers 流程模式的复制面与落位见上表；其余实例化规则�
 
    > 方法库在 `<方法库路径>`。请读它的 AGENTS.md 与 CHANGELOG.md，与我项目宪法（本目录 AGENTS.md 头部版本行）比对：存在晚于我版本的条目时，逐条列出差异，标出哪些是"宪法级修复"，请示我按哪种范围合并；合并完成后把我的宪法版本行更新为库的新版本，CLAUDE.md 同源同步。
 
+### BMAD 完整链升级（v1.x 骑乘实例 → v1.4.0 完整链）
+1. 复制库 `scaffold-bmad/流程契约-BMAD.md`、`兼容性契约-BMAD.md`（v1.4.0）覆盖项目同名件；
+2. 更新 AGENTS.md：块2 参数卡计数行改 I1-I12、块3 偏好声明整块替换为库 v1.4.0 版（标记内
+   bmad-project-context 块与项目自填字段保留）；CLAUDE.md 同步镜像；
+3. 复制库 `scaffold-bmad/_bmad-custom-启动集/` 新增 24 件 toml 至 `_bmad/custom/`（既有
+   bmad-build/bmad-build-auto 保留，合计 26 件）；
+4. 补装 21 技能＋1 模块（33 项全名单＝兼容性契约-BMAD.md I1 行）：`npx -y skills add
+   bmad-code-org/BMAD-METHOD --skill bmad-product-brief …`（逐件或批量，装后 `ls .claude/skills/`
+   对名单核数）；
+5. `bmad status` 比对基线行，不一致先跑 V1-V12 重验；
+6. 升级后按新偏好声明续跑：探索期状态＝AWAITING_REQUIREMENTS，经 hub 续跑仪式链不重开访谈；
+   入口按输入厚度选——半成形走 forge-idea/brainstorming 先锻造，已成形走 product-brief/prd，
+   深化工具（advanced-elicitation/party-mode）随叫随到，用户满意后 bmad-spec 蒸馏→PLANNING；
+7. 若为复发#1 相关实例（beacon-agent-hub）：续跑完成时由库侧会话回填库 LEDGER 修复列＋项目
+   登记卡五字段（末步，触发点已写入本 checklist）。
+
 ## 四、出处与边界
 
 - 内容出自四份源材料：《工程规范》《企业级 SPEC 驱动开发全周期 SOP》《大型项目防返工开工范式》（项目开工演示包 docs/方法/ 目录）与《课堂口述提示词》。
