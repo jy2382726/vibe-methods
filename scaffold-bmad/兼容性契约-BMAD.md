@@ -31,7 +31,6 @@ v7 正式 release tag（落地即钉）。**已核实（2026-10-16，git ls-remo
 
 （触发＝会话开工比对 BMad 版本（`bmad status`）与基线行不一致；无 BMad 会话按基线行版本执行知识层并在入口标记待重验。方式是读当前版技能文件核对**语义存在性**，不依赖记忆中的条款文本）：
 
-- V1 逐技能名核对九目录存在（源码树 `skills/`，安装位 `.claude/skills/`），并抽读各 SKILL.md 的 description 行核对触发语义仍在（安装位 .claude/skills/ 形态由本文件冒烟记录节承载）；
 - V2 读 `skills/bmad-build/plan-template.md`：承重节在位、各节 "Delete … if route is oneshot" 注释在、frontmatter `context:` 字段在，并按映射表逐项核对 vibe 对应物；
 - V3 读 `skills/bmad-build/step-03-implement.md`（"never pre-load and paste"）与 `customize.toml` 的 implementation_handoff（"Load every file listed in its frontmatter `context:`"）；
 - V4 读 `skills/bmad-project-context/`（SKILL.md＋references/template.md）：标记名与 "splice … touches nothing outside them" 条款；
@@ -56,7 +55,7 @@ render 薄壳裁定（v1.4.0）：bmad-walkthrough 与 bmad-qa-generate-e2e-test
 
 承诺的是断裂可检测＋可定位＋可降级，不是对 v7 任意后续大改的免疫；v7 alpha 期重验频率高于 SP 契约属预期成本。
 
-## 首验记录（V1-V9 证据）
+## 首验记录（V1-V12 证据）
 
 2026-10-16 Task 7 首验落档。钉定＝master commit SHA `8f0d50e1817fdd8fcf05a20c524218222d13cd8d`（2026-10-13 提交，主题 "feat(code-review): add a no-code review that hands patch findings to a coding agent (#3078)"）。钉定时刻 `git ls-remote` 全量 tag 扫描：v7 线零 tag（含 preview），最新正式版 v6.12.4——SHA 兜底分支生效；钉定值与冒烟记录节 Task 6 安装时刻 master HEAD 逐字节一致，零口径差（待证假设②：tag 仍未落地，本次为 SHA 兜底首验；tag 落地后重钉重验时正式核销）。证据＝库外临时克隆树（验后清理）原文摘录，内联于此，不依赖临时现场。
 
