@@ -2,7 +2,7 @@
 
 > vibe 侧术语以 docs/00-术语表.md 为准；BMAD 侧术语见本文名词表（以 BMad 官方文档为准）。
 > 来源：2026-10-17 brainstorming 会话（LEDGER 首实例问题"骑乘层需求探索路由缺失，复发#1"上会讨论；库主定向 C 路线＋方案二全件入约；设计节 1-4 与隔离批延后处置逐节经库主确认）。
-> 状态：**v1.1**——v1.0 经库主指令跑三维度对抗审查后修复批：维度 A（事实核验，结论"可通过"，2 条采纳）、维度 B（库内契约一致性，12 条全核实）、维度 C（可实施性，18 条全核实）。核实环节推翻审查建议一处：B/C 建议三漏件"归档①"，实取钉定 customize.toml 定案 advanced-elicitation **不归档①**（[workflow] 仅 methods 三键）；连带揪出 v1.0 未取证项 bmad hub 无 customize.toml——注入面口径由"28"修正为"25 有面＋4 例外"，30 件逐件取证（名单见数据流矩阵节）。
+> 状态：**v1.2**——v1.0 经库主指令跑三维度对抗审查后修复批（v1.1：维度 A 2 条／维度 B 12 条／维度 C 18 条全核实处置；核实环节推翻审查建议一处——advanced-elicitation 实为无面，注入面名单 30 件逐件钉定，复核代理独立证实名单属实）。v1.2＝复核批：**N1 数字配平修正（v1.1 误写"25 有面／新增 23 件"——正确＝26 有面（19＋1＋6）／新增 24 件，九处同步）**；N2 memlog 类型词随技能枚举（prd 枚举无 constraint，断言改内容锚定）；N3 根参数卡为新增非替换；N4 README 防过替换限定。
 > 证据基准：BMAD-METHOD 钉定 commit `8f0d50e1817fdd8fcf05a20c524218222d13cd8d`（兼容性契约-BMAD 基线行；2026-10-17 复核 v7 tag 仍未落地，兜底继续）。原文核读：四件 SKILL.md 全文（bmad hub／bmad-prd／bmad-advanced-elicitation／bmad-architecture）＋bmad-spec 双源互证＋**30 技能 customize.toml 逐件取证**（钉定 SHA）＋18 缺席技能结构化扫描报告（会话内 Explore 代理）＋v1 既有 V1-V9 首验记录。
 
 ## 目标与非目标
@@ -44,9 +44,9 @@ v1 已立通道全部维持（宪法块 AGENTS.md 标记外常驻／plan `contex
 
 | vibe 标准 | 注入通道 | 生效环节 | 证据（钉定 SHA） |
 |---|---|---|---|
-| 宪法冗余注入 | 启动集扩展：**有注入面的 25 技能逐件配 toml**（名单见下表；命名规则＝`_bmad/custom/<skill-全名>.toml`，现存 bmad-build.toml 头注先例） | 每次 ceremony/build/review/agent 激活 | 30 技能 customize.toml 逐件取证（本批，钉定 SHA） |
+| 宪法冗余注入 | 启动集扩展：**有注入面的 26 技能逐件配 toml**（名单见下表；命名规则＝`_bmad/custom/<skill-全名>.toml`，现存 bmad-build.toml 头注先例） | 每次 ceremony/build/review/agent 激活 | 30 技能 customize.toml 逐件取证（本批，钉定 SHA；复核代理独立证实） |
 | 需求补强清单（返工四源问句／可反驳需求口径） | 经 ceremony 件 persistent_facts（启动集） | 需求探索全程 | 档①件注入面取证 |
-| 决策卡 | 喂入约定三映射：档位→stakes（当值会话显式映射）／whole task→仪式首输入首行／单向门→该 run 的 memlog `constraint` 条目（**写入主体＝仪式技能自身**：用户在仪式对话中确认后由技能经 `memlog.py append --type constraint` 落条目，类型枚举含 constraint；当值会话不直接调 memlog.py 写 ceremony workspace——单写者维持） | 仪式链入口与运行中 | prd stakes 原文；architecture memlog 类型枚举原文 |
+| 决策卡 | 喂入约定三映射：档位→stakes（当值会话显式映射）／whole task→仪式首输入首行／单向门→该 run 的 memlog 约束条目（**写入主体＝仪式技能自身**：用户在仪式对话中确认后由技能经 `memlog.py append` 落条目，**类型词随技能枚举**——spec/architecture 枚举含 constraint（钉定原文），prd 枚举无 constraint（master 旁证，首验钉），断言以**内容落条**为准、类型词不作硬断言；当值会话不直接调 memlog.py 写 ceremony workspace——单写者维持） | 仪式链入口与运行中 | prd stakes 原文；spec/architecture memlog 类型枚举原文 |
 | 语义契约五件套 | v1 companion 约定维持＋spine 本体承载 | 架构与 spec 期 | bmad-architecture spine 定义原文；I11/I12 |
 
 ### 注入面逐件名单表（30 技能全量，钉定 SHA 逐件取证；切片①开工照单）
@@ -58,7 +58,7 @@ v1 已立通道全部维持（宪法块 AGENTS.md 标记外常驻／plan `contex
 | ③ `[agent]` 块（persistent_facts＋activation_steps 在 [agent]）——**6 件** | bmad-agent-pm、bmad-agent-analyst、bmad-agent-architect、bmad-agent-ux-designer、bmad-agent-dev、bmad-toolsmith（双块，facts 落 [agent]） | 扫描＋审查 A 抽查 agent-pm/toolsmith |
 | 无面例外（经 AGENTS.md 单通道到达）——**4 件** | **bmad（hub，customize.toml 404）**、bmad-eval（[workflow] 无 persistent_facts）、bmad-customize（customize.toml 404）、**bmad-advanced-elicitation**（[workflow] 仅 methods_file/preferences/additional_methods） | 本批逐件取文定案（含审查 A 代核两处 404） |
 
-配平式：30＝19＋1＋6＋4；**有面 25＝30−4**；启动集新增 toml **23 件**（25−现存 bmad-build/bmad-build-auto 两件）。档① toml 形态样例＝现存 `bmad-build.toml`（`[workflow]` 表头＋`persistent_facts = ["file:{project-root}/AGENTS.md"]`）；档③形态＝`[agent]` 表头同键（解析键 `--key agent` 为预期，**首验核对点**）；档② walkthrough 同档①形态（其钩子异名不影响 facts 注入）。逐件原文摘录随切片②首验记录落档（扫描报告同批归档）。
+配平式：30＝19＋1＋6＋4；**有面 26＝19＋1＋6＝30−4**；启动集新增 toml **24 件**（26−现存 bmad-build/bmad-build-auto 两件）。档① toml 形态样例＝现存 `bmad-build.toml`（`[workflow]` 表头＋`persistent_facts = ["file:{project-root}/AGENTS.md"]`）；档③形态＝`[agent]` 表头同键（解析键 `--key agent` 为预期，**首验核对点**）；档② walkthrough 同档①形态（其钩子异名不影响 facts 注入）。逐件原文摘录随切片②首验记录落档（扫描报告同批归档）。
 
 矩阵边界维持：ceremony 不写 vibe 文件面（五卡/入口/docs/契约）；BMad 工件不进项目根 vibe 文件面；`_bmad/custom/` 仍为 vibe 在 `_bmad/` 内唯一写入位。
 
@@ -71,7 +71,7 @@ v1 已立通道全部维持（宪法块 AGENTS.md 标记外常驻／plan `contex
 | 新增行 | `需求探索/立项仪式｜BMAD｜ceremony 链 run folder（memlog 派生）｜vibe 补强经 persistent_facts 注入（返工四源问句、可反驳需求口径）；Spec Law rule 5 与可反驳需求互认`——触发时机＝决策卡初版后经 hub 或当值会话推荐入口；产物落点＝经 `sources:`/adopted companions 进 spec（根因①闭合） |
 | 决策卡行升级 | "项目级决策｜vibe｜决策卡"追加喂入约定三映射＋回填纪律（项目级新决策由当值会话回写，仪式技能不写 vibe 文件面）（根因③闭合） |
 | 开工范式特性级工具主副轨化 | **落点＝流程契约-BMAD 二节**（新行"另一方消费方式"栏＋节内注记一句：主轨＝ceremony 链，副轨＝降级通道＋补强清单件）；**docs/10-开工/开工范式.md 不动**（三模式共享知识层，SP/便携零改动主张维持） |
-| 知识规则行改写 | 消费方式限定语"persistent_facts file:（每 build）"→"（每 ceremony/build/review/agent 激活）"——注入面从 build 扩至 25 件后口径同步 |
+| 知识规则行改写 | 消费方式限定语"persistent_facts file:（每 build）"→"（每 ceremony/build/review/agent 激活）"——注入面从 build 扩至 26 件后口径同步 |
 | 新增预留行 | `团队并发｜预留（无座）｜BMad 已有团队接口（_bmad/custom team/user 分层；review PR/merge-base 语义——扫描级，首验复核）但多人写入纪律未设计｜触发器＝第二个真人加入，或单人多 worktree 并行成为实际负载` |
 | 维持 | 工作区隔离行维持无座（隔离批处置）；**除上列五行外**其余行零改动 |
 
@@ -117,7 +117,7 @@ v1 已立通道全部维持（宪法块 AGENTS.md 标记外常驻／plan `contex
 
 | # | 不变量 | 断裂症状 | 重验 |
 |---|---|---|---|
-| I10 | 宪法注入面：**25 技能有 persistent_facts＋`file:` 支持**（档①19 [workflow]＋档②1 钩子异名＋档③6 [agent]，名单表见数据流矩阵节）；**例外 4 件已声明**（bmad hub／eval／customize／advanced-elicitation——经 AGENTS.md 单通道到达）。**不重钉 I5 既有合并语义，只扩技能面清点** | 注入面缩水：新技能无注入面、字段改名、file: 失效 | V10 |
+| I10 | 宪法注入面：**26 技能有 persistent_facts＋`file:` 支持**（档①19 [workflow]＋档②1 钩子异名＋档③6 [agent]＝26，名单表见数据流矩阵节）；**例外 4 件已声明**（bmad hub／eval／customize／advanced-elicitation——经 AGENTS.md 单通道到达）。**不重钉 I5 既有合并语义，只扩技能面清点** | 注入面缩水：新技能无注入面、字段改名、file: 失效 | V10 |
 | I11 | 档案链派生语义：ceremony 产物 run folder 全 memlog 模式（append-only 时序→派生产物，memlog.py 单通道）＋稳定 ID（spec CAP-N、spine AD-n 不复用不重编号）。**不重钉 I8 的 spec 单写者语义，只扩 run folder 档案面** | 手改派生产物成合法操作；ID 不稳致追溯断 | V11 |
 | I12 | spec 吸收机制：`sources:`（全吸收清单，下游不读）／`companions:`（下游必读；adopted 只引用不改写，原技能拥有）——仪式产物→spec 合同接线面 | 吸收语义变化致仪式产物与 spec 脱钩（不引用→下游看不见；改复制→两份漂移） | V12 |
 
@@ -143,7 +143,7 @@ I2-I9 原样保留（钉的是桥接依赖，不随技能面扩张加码）。V1
 | 接入厚度（翻案行） | v1 薄 → 完整链 | 库主四需求定向（大型项目/完整流程/团队多人/清晰档案）；adopted companions 机制原生支持仪式链接线 | 同上回缩；或仪式实效不足→补强清单加码 |
 | 需求侧主权 | 翻转给 BMad ceremony 链；开工范式特性级工具主副轨化（降级通道＋补强清单） | 双轨不裁胜负，主副轨化消解 | 仪式实效不足→副轨回升 |
 | 探索期状态 | AWAITING 维持，推导表行零改动 | 四理由见状态机节 | 误读成本实测高→下批议 EXPLORING（跨模式词汇代价） |
-| 注入面口径 | 25 有面＋4 例外（30 件逐件取证） | 审查核实环节定案；审查者"28"建议经取证推翻 | 上游改面→V10 重验触发 |
+| 注入面口径 | 26 有面＋4 例外（30 件逐件取证） | 审查核实环节定案；审查者"28"建议经取证推翻；v1.1 曾误写 25，复核批 N1 修正 | 上游改面→V10 重验触发 |
 | 团队并发 | 预留行＋触发器，不入本批契约 | 方向性要求（库主 2026-10-17 裁定） | 触发即立独立批 |
 | 隔离批四件套 | 延后独立批；决策卡存档行勘误注（I13+/V13+ 顺延） | 触发器未发＋前置 spike 未做＋风险故事分离 | 触发即立批（worktree spike 先行） |
 | 本批命名 | "完整链批"，不用 v2 字样 | 防与存档"v2 预研"撞名 | — |
@@ -155,9 +155,9 @@ I2-I9 原样保留（钉的是桥接依赖，不随技能面扩张加码）。V1
   1. `scaffold-bmad/流程契约-BMAD.md`（**版本行升 v1.4.0**）：座位表新行＋预留行＋知识规则行限定语改写＋主副轨化节内注记；已知限制节增③④（现行①末句加强提示）；五节新增降级条款（并入不增节）；六节新增评审双轨分界句；喂入约定与探索期语义（二/三节）。
   2. `scaffold-bmad/兼容性契约-BMAD.md`（**版本行升 v1.4.0**）：I1 全件源码树全名枚举＋口径注；I10-I12；V1 机检命令内嵌；V10-V12；render 薄壳核对法；absent 口径差核销行。
   3. `scaffold-bmad/AGENTS.md`＋`CLAUDE.md` 镜像：偏好声明第三块改写（**必改句位：`不一致先跑 V1-V9 重验`→V1-V12**；需求侧条款升级为完整链口径）＋**参数卡 contracts_and_invariants 行 `九不变量（I1-I9）`→`十二不变量（I1-I12）`**；镜像同步入切片①判据。
-  4. `scaffold-bmad/_bmad-custom-启动集/`：新增 **23 件 toml**（25 有面−现存 2；档①/②形态＝[workflow] 样例对齐 bmad-build.toml；档③形态＝[agent] 表头）。
-  5. README：完整链口径＋**工具栈行/依赖面行 `九条不变量`→`十二不变量（I1-I12）`**＋三模式表措辞＋**老项目升级节扩展"BMAD 完整链升级"小节（beacon 升级 checklist 的落点与交付物，切片④制作）**。
-  6. 根 `AGENTS.md` 参数卡＋根 `CLAUDE.md` 镜像：contracts_and_invariants I 面口径（I1-I12）。
+  4. `scaffold-bmad/_bmad-custom-启动集/`：新增 **24 件 toml**（26 有面−现存 2；档①/②形态＝[workflow] 样例对齐 bmad-build.toml；档③形态＝[agent] 表头）。
+  5. README：完整链口径＋**工具栈行/依赖面行 `九条不变量`→`十二不变量（I1-I12）`——仅 scaffold-bmad 句（同款措辞的 scaffold-sp 句不动，SP 契约维持九条）**＋三模式表措辞＋**老项目升级节扩展"BMAD 完整链升级"小节（beacon 升级 checklist 的落点与交付物，切片④制作）**。
+  6. 根 `AGENTS.md` 参数卡＋根 `CLAUDE.md` 镜像：contracts_and_invariants 行**新增** BMAD I 面口径（十二不变量 I1-I12——该行现无 I 面计数字样，属新增引用非替换）。
   7. 决策卡：翻案行＋四需求定向记录＋**worktree 存档行勘误注**（I10/V10 占用→I13+/V13+ 顺延）。
   8. `docs/00-术语表.md`：**新词条 9 条（与本文名词表逐字对齐：ceremony 链、run folder、stakes、spine、adopted companion、软引用、跨模块软引用、喂入约定、探索期）＋存量两词条修订**（"兼容性契约-BMAD"条 I1-I9→I1-I12＋V1-V12；"启动集"条补三档形态）。
   9. CHANGELOG：v1.4.0 新增＋验证两行。
@@ -170,19 +170,19 @@ I2-I9 原样保留（钉的是桥接依赖，不随技能面扩张加码）。V1
 
 | 切片 | 内容 | 出口判据 |
 |---|---|---|
-| ① 契约与文档批 | **首步＝逐件核注入面（V10 静态核对前移：按名单表复核 30 件档位与 toml 形态）**；两契约改版＋偏好声明＋参数卡计数口径＋启动集 23 件 toml＋README/术语表（新词条＋存量修订）/决策卡（翻案＋勘误注）/CHANGELOG 同批 | 同源断言全绿（宪法块字节、五卡三处、AGENTS/CLAUDE 镜像同步）**＋内容机检两条：启动集 toml 件数＝25（含现存 2）；两契约新行/新节 grep 存在性（座位表新行、五节降级条款首句、I10-I12、V10-V12、知识规则行新限定语）** |
+| ① 契约与文档批 | **首步＝逐件核注入面（V10 静态核对前移：按名单表复核 30 件档位与 toml 形态）**；两契约改版＋偏好声明＋参数卡计数口径＋启动集 24 件 toml＋README/术语表（新词条＋存量修订）/决策卡（翻案＋勘误注）/CHANGELOG 同批 | 同源断言全绿（宪法块字节、五卡三处、AGENTS/CLAUDE 镜像同步）**＋内容机检两条：启动集 toml 件数＝26（含现存 2）；两契约新行/新节 grep 存在性（座位表新行、五节降级条款首句、I10-I12、V10-V12、知识规则行新限定语）** |
 | ② 首验批 | V1 全件机检（命令内嵌）＋V10-V12 首验（**逐件取证底稿＋扫描报告落档本契约首验记录节**）＋V2-V9 沿用复核（基线未动，记沿用行） | 各 V 步命中行摘录落档 |
 | ③ 冒烟批 | 临时项目**安装源钉基线 SHA**（首选克隆检出后本地安装；skills CLI ref 支持性计划期核，不支持则克隆法）→ceremony 链真跑→断言三新六旧 | 全 PASS，证据内联落档 |
 | ④ 收尾 | 本批账：计划完成记录行＋CHANGELOG v1.4.0 两行＋**README 升级小节（beacon checklist）制作** | 完成记录行＋四元组 |
 
 冒烟断言三新（观察物与构造步骤）：
 
-- **A 喂入与档案链**：构造＝决策卡（档位=内部工具，含一条单向门）路径喂入 → bmad-prd headless 预供输入跑 → bmad-spec 蒸馏 → bmad-ticket 切片。观察物＝①`prd-{slug}/prd-{slug}.md` 内 stakes 行（grep stakes，应为 internal）；②该 run `.memlog.md` 含 `constraint` 类型条目（单向门，写入主体＝仪式技能）；③spec frontmatter `sources:`/`companions:` 实引仪式产物路径；④ticket 条目引 CAP-N。
+- **A 喂入与档案链**：构造＝决策卡（档位=内部工具，含一条单向门）路径喂入 → bmad-prd headless 预供输入跑 → bmad-spec 蒸馏 → bmad-ticket 切片。观察物＝①`prd-{slug}/prd-{slug}.md` 内 stakes 行（grep stakes，应为 internal）；②该 run `.memlog.md` 含单向门**内容**条目（写入主体＝仪式技能；类型词随技能枚举不作硬断言——见数据流矩阵喂入约定行）；③spec frontmatter `sources:`/`companions:` 实引仪式产物路径；④ticket 条目引 CAP-N。
 - **B 注入有效性**：观察物＝ceremony 渲染产物 Persistent Facts 节**实列 `file:{project-root}/AGENTS.md` 引用**（对齐 v1 证据口径；渲染层是否内联内容计划期核一次，断言以实列引用为准）＋**档③一件轻量旁证**（任选 agent 件激活产物核 persistent_facts 列出）——防幽灵配置（R3）。
 - **C 降级实测**：构造＝受控输入触发 bmad-prd 误路检查（"想构建自定义 agent 技能"→其路由表实引未装的 bmad-workflow-builder——条件句原文已钉定）。观察物＝走"报告缺口＋三出路"且无静默跳过、无虚构调用。**计划期预核该分支在冒烟输入下可达**；不可达则降级为会话级演练构造（模拟撞缺件场景走条款四步，证据留痕）。
 - 六旧回归：v1 冒烟六断言原样。诚实成本：ceremony 为教练式交互技能，冒烟走 headless＋预供输入（**prd headless 文面已核**：On Activation 原文 *"If headless, follow `references/headless.md` for the whole run"*；architecture 同款条款已核；运行时行为待冒烟）。
 
-beacon 续跑三步：①实例升级（README 新小节 checklist：新契约/偏好块/参数卡计数/启动集 23 件/补装 21 技能＋1 模块）；②续跑路径（决策卡→喂入→入口按厚度选：半成形 forge-idea/brainstorming 先锻造，已成形 product-brief/prd；深化工具随叫随到；满意后 bmad-spec 蒸馏→PLANNING）；③**台账闭合（时点＝beacon 续跑完成时，执行者＝库侧会话）**：回填库 LEDGER 第 3 行修复列＋beacon 项目根问题登记卡修复栏（五字段）——触发点写进 checklist 末步。切片④只闭本批自己的账（完成记录行＋CHANGELOG 两行），**不混入复发#1 闭合**。
+beacon 续跑三步：①实例升级（README 新小节 checklist：新契约/偏好块/参数卡计数/启动集 24 件/补装 21 技能＋1 模块）；②续跑路径（决策卡→喂入→入口按厚度选：半成形 forge-idea/brainstorming 先锻造，已成形 product-brief/prd；深化工具随叫随到；满意后 bmad-spec 蒸馏→PLANNING）；③**台账闭合（时点＝beacon 续跑完成时，执行者＝库侧会话）**：回填库 LEDGER 第 3 行修复列＋beacon 项目根问题登记卡修复栏（五字段）——触发点写进 checklist 末步。切片④只闭本批自己的账（完成记录行＋CHANGELOG 两行），**不混入复发#1 闭合**。
 
 ## 约束与授权
 
