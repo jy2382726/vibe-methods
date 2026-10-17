@@ -65,7 +65,7 @@
 
 **验证计划：** 首项＝对钉定 SHA 逐件机检档位（最高风险＝照错误名单产出 24 件 toml）；期望输出与名单表四档完全一致，任何偏差＝停机报告（不得静默改名单）。
 
-- [ ] **Step 1: 克隆钉定版本到固定路径**
+- [x] **Step 1: 克隆钉定版本到固定路径**
 
 ```bash
 test -d /tmp/bmad-baseline-8f0d50e1/.git || git clone --quiet https://github.com/bmad-code-org/BMAD-METHOD /tmp/bmad-baseline-8f0d50e1
@@ -73,7 +73,7 @@ git -C /tmp/bmad-baseline-8f0d50e1 checkout --quiet 8f0d50e1817fdd8fcf05a20c5242
 git -C /tmp/bmad-baseline-8f0d50e1 log --oneline -1   # 期望：8f0d50e1 开头
 ```
 
-- [ ] **Step 2: 逐件机检档位＋原文全文摘录入底稿**
+- [x] **Step 2: 逐件机检档位＋原文全文摘录入底稿**
 
 ```bash
 D="任务卡/完整链-注入面核对底稿-临时.md"
@@ -93,12 +93,16 @@ done
 - 档③6 件（bmad-agent-pm、bmad-agent-analyst、bmad-agent-architect、bmad-agent-ux-designer、bmad-agent-dev、bmad-toolsmith）：`pf≥1 st=1 agent=1`（`grep -c '^\[agent\]'` 对 `[[agent.menu]]` 不误计）
 - 无面 4 件：bmad＝`NO-FILE`；bmad-customize＝`NO-FILE`；bmad-eval＝`pf=0`；bmad-advanced-elicitation＝`pf=0`
 
-- [ ] **Step 3: 提交底稿**
+- [x] **Step 3: 提交底稿**
 
 核对全对：`git add "任务卡/完整链-注入面核对底稿-临时.md" && git commit -m "chore: 完整链批注入面前置核对底稿（V10 前移，含 30 件原文摘录）"`。任何偏差：停机报告库主，不改名单不继续。
 
-**完成声明（本任务收尾填）：** 主张 / 直接证据 / 覆盖范围 / 未验证项
-**环境四层：** 本地 / 真实依赖 / UI / 生产发布 分别 PASS|FAIL|NOT_RUN|N/A
+**完成声明（本任务收尾填）：**
+- 主张：Task 1 完成——对钉定 SHA 8f0d50e1817fdd8fcf05a20c524218222d13cd8d 的 30 件注入面逐件机检档位，与设计稿名单表四档完全一致（零偏差），底稿已提交。
+- 直接证据：克隆 HEAD 实测 `8f0d50e1817fdd8fcf05a20c524218222d13cd8d`（`git log --oneline -1`＝`8f0d50e1 feat(code-review): add a no-code review that hands patch findings to a coding agent (#3078)`）；30 条计数行逐条对上名单表——档①19 件全为 st=1 agent=0 且 pf≥1（prd pf=4 与 brief 预告一致）、档②walkthrough pf=2 st=0 agent=0（旁证 on_activation=1）、档③6 件全为 st=1 agent=1、无面 4 件＝bmad/bmad-customize NO-FILE＋bmad-eval/bmad-advanced-elicitation pf=0；提交 22cc06a（单文件，2585 行）；自检：底稿 30 计数行＋30 全文节，逐节与克隆源 cmp 全等（30/30，仅行尾 LF 规范化与节尾空行差异）。
+- 覆盖范围：名单表 30 件全覆盖（计数行＋原文全文）；底稿入库 `任务卡/完整链-注入面核对底稿-临时.md`。
+- 未验证项：运行时注入行为（本任务仅静态核对，动态首验归 Task 6）；底稿 blob 行尾被库 `.gitattributes`（`* text=auto eol=lf`）规范化为 LF（克隆源为 CRLF，内容等价性已逐节验证）。
+**环境四层：** 本地 PASS（Git Bash 机检＋git 提交）；真实依赖 PASS（git clone github.com/bmad-code-org/BMAD-METHOD 真实仓库到钉定路径）；UI N/A；生产发布 N/A
 
 ---
 
@@ -115,11 +119,11 @@ done
 
 **验证计划：** 首项＝改版后 grep 断言新要素齐位＋节序不变（降级条款并入五节不增节）。
 
-- [ ] **Step 1: 版本行、来源行、已知限制引导语**
+- [x] **Step 1: 版本行、来源行、已知限制引导语**
 
 第 7 行 `版本：v1.3.2`→`版本：v1.4.0`；三节标题行 `## 三、替代执行条款与推导表（含已知限制）` 保持，其下已知限制引导语 `已知限制（设计稿已知边界①②）：`→`已知限制（设计稿已知边界①②；v1.4.0 增③）：`；末行来源 `来源：scaffold-bmad 骑乘层设计稿 v1.3（…）`→`来源：scaffold-bmad 完整链设计稿 v1.3（库 superpowers/design/2026-10-17-scaffold-bmad-完整链设计稿.md）`。
 
-- [ ] **Step 2: 五处增量（逐字落盘；定位锚以现行 v1.3.2 文本为准）**
+- [x] **Step 2: 五处增量（逐字落盘；定位锚以现行 v1.3.2 文本为准）**
 
 ①二节座位表——在"审查"行之前插入：
 ```
@@ -153,7 +157,7 @@ done
 - 完整链口径（v1.4.0）：流程基座＝BMad 仪式链全程（立项仪式→需求探索→架构→spec→切片→计划→实施→审查→验收→回顾），vibe 补强层＝宪法四反射＋知识路由＋项目级四卡＋降级通道（设计稿 v1.3"目标与非目标"节目标 1＋"决策与失败分支"表；改动面经 v1.3 勘误补记）。
 ```
 
-- [ ] **Step 3: 断言与提交**
+- [x] **Step 3: 断言与提交**
 
 ```bash
 f=scaffold-bmad/流程契约-BMAD.md
@@ -164,8 +168,12 @@ git add "$f" && git commit -m "feat(契约): 流程契约-BMAD v1.4.0——完�
 
 期望：零输出通过（节序 9；十一项 grep 全中）。
 
-**完成声明（本任务收尾填）：** 主张 / 直接证据 / 覆盖范围 / 未验证项
-**环境四层：** 本地 / 真实依赖 / UI / 生产发布 分别 PASS|FAIL|NOT_RUN|N/A
+**完成声明（本任务收尾填）：**
+- 主张：Task 2 完成——流程契约-BMAD.md v1.3.2→v1.4.0：三处行级改动（版本行/已知限制引导语/来源行）＋五处增量（一节完整链口径 bullet、二节座位表需求探索行＋决策卡喂入约定＋知识规则括注＋团队并发行＋主副轨化注记、三节已知限制①末句括注＋③新条目、五节软引用降级 bullet、六节评审双轨分界 bullet）全部按控制器五条 ruling 落位，断言块原文执行零输出通过，已提交。
+- 直接证据：断言块原文执行零输出（`grep -c '^## '`＝9 无"节序异常"；十一项关键词 grep 全中无"MISSING"）→ 提交 92998f8（单文件，11 insertions/5 deletions，与 13 处编辑逐一对账）；字节级机检（brief 文本 grep -cF 对文件）：六段 fenced 文本＋三处 inline 文本全部 count=1（需求探索/立项仪式 191 字、喂入约定 204 字、团队并发 151 字、③探索期 159 字、软引用降级 274 字、完整链口径 149 字＋主副轨化注记/C 模式括注/评审双轨分界）；旧锚清零（`版本：v1.3.2`＝0、`（每 build）`＝0）；自检 git show HEAD 逐 hunk 与 brief 对读一致、无越界改动。
+- 覆盖范围：scaffold-bmad/流程契约-BMAD.md 单文件（v1.4.0 全量改版）；一/二/三/五/六节增量＋版本行/引导语/来源行全数落盘；节序 9 不变（降级条款并入五节未增节）。
+- 未验证项：下游消费点尚未更新——AGENTS.md 偏好声明引用（Task 4）、README 三模式描述（Task 5）；新条款语义与锚位合理性归控制器复核（本任务保证逐字落盘＋锚位按 ruling）。
+**环境四层：** 本地 PASS（grep 断言零输出＋git 提交 92998f8）；真实依赖 N/A——纯文档改版；UI N/A；生产发布 N/A
 
 ---
 
@@ -182,14 +190,14 @@ git add "$f" && git commit -m "feat(契约): 流程契约-BMAD v1.4.0——完�
 
 **验证计划：** 首项＝I1 计数断言（尾锚防 I10-I12 误计）；V 步键齐位。
 
-- [ ] **Step 1: 版本行＋I1 重写**
+- [x] **Step 1: 版本行＋I1 重写**
 
 `版本：v1.3.0`→`版本：v1.4.0`。I1 行改为：
 ```
 | I1 | 三十三项存在（30 技能＋3 模块，源码树目录全名：bmad、bmad-build、bmad-build-auto、bmad-spec、bmad-ticket、bmad-code-review、bmad-retrospective、bmad-project-context、bmad-correct-course、bmad-product-brief、bmad-prfaq、bmad-forge-idea、bmad-prd、bmad-ux、bmad-brainstorming、bmad-advanced-elicitation、bmad-party-mode、bmad-deep-recon、bmad-architecture、bmad-agent-pm、bmad-agent-analyst、bmad-agent-architect、bmad-agent-ux-designer、bmad-agent-dev、bmad-review、bmad-qa-generate-e2e-tests、bmad-eval、bmad-customize、bmad-toolsmith、bmad-walkthrough；bmod-core-tools、bmod-method、bmod-toolsmith）＋各 SKILL.md description 触发语义；**机检以源码树全名为准**（口径差核销：setup absent 计数 19 vs 源码树缺席 21＋1 的差异根因随本批首验（切片②）核销，见 V1 附注，不构成版本比对依据） | 技能缺失或改名 | V1 |
 ```
 
-- [ ] **Step 2: I10-I12 与升级重验清单**
+- [x] **Step 2: I10-I12 与升级重验清单**
 
 不变量表 I9 行后追加三行（取设计稿表；指针适配）：
 ```
@@ -206,7 +214,7 @@ git add "$f" && git commit -m "feat(契约): 流程契约-BMAD v1.4.0——完�
 - V12 读 skills/bmad-spec/SKILL.md Frontmatter conventions 节：companions MUST read／sources fully absorbed 且 Downstream does NOT read／adopted 只引用不改写三段原文摘录。
 ```
 
-- [ ] **Step 3: render 薄壳裁定句（落点钉死＝升级重验清单 V12 条目之后）＋断言提交**
+- [x] **Step 3: render 薄壳裁定句（落点钉死＝升级重验清单 V12 条目之后）＋断言提交**
 
 ```
 render 薄壳裁定（v1.4.0）：bmad-walkthrough 与 bmad-qa-generate-e2e-tests 的 SKILL.md 为 render_skill.py 薄壳，单读不可审计——V 步核对对象改为渲染产物（冒烟各跑一次渲染核对，见冒烟记录节）；"SKILL.md 为薄壳"本身入冒烟断言（结构变厚即信号）。
@@ -220,8 +228,13 @@ git add "$f" && git commit -m "feat(契约): 兼容性契约-BMAD v1.4.0——I1
 
 期望：`I1 计数`通过（尾锚 `^| I1 |` 不误计 I10-I12）；十项 grep 全中。
 
-**完成声明（本任务收尾填）：** 主张 / 直接证据 / 覆盖范围 / 未验证项
-**环境四层：** 本地 / 真实依赖 / UI / 生产发布 分别 PASS|FAIL|NOT_RUN|N/A
+**完成声明（本任务收尾填）：**
+- 主张：Task 3 完成——兼容性契约-BMAD.md v1.3.0→v1.4.0：版本行＋I1 重写（33 项全名枚举＋口径差核销注）＋I10-I12 三行＋V1 机检 bullet（含两空格缩进 for 单行）＋V10-V12 三条＋render 薄壳裁定段，全部按计划 fenced 文本与控制器 ruling 落位；断言块经控制器裁定修正（循环 grep 加 `--` 选项终止符，键/文件/存在性语义不变、计划文本未动）后执行零输出通过，已提交。
+- 直接证据：四段 diff 对计划 L197/L204-206/L210-214/L220 逐字节零差异（HEAD blob 复核 EQ-I1-HEAD/EQ-I10-12-HEAD/EQ-VBLOCK-HEAD/EQ-RENDER-HEAD）；`grep -c '^| I1 |'`＝1；修正后断言（I1 计数行原样＋`grep -q --` 同十键）零输出→提交 847c8ad（单文件，12 insertions/2 deletions，提交信息 grep -Fx 全行精确匹配＝给定文本、无尾注）；裁定链＝原块 `'- V10'` 键 GNU grep 选项解析 rc=2 与内容无关（合成复现＋十键 PRESENT＋原文执行 exit 1 三重证据，见 task-3-report.md）；hunk 全在 L5-L51，首验/冒烟记录节零改动。
+- 覆盖范围：scaffold-bmad/兼容性契约-BMAD.md 单文件四处编辑（L5 版本行／L11 I1／L20-22 I10-I12／L43-47 V 块＋L49 render 段）；首验/冒烟记录节未动（Task 6/7 追加面完好）。
+- 未验证项：断言块 `--` 修正系控制器裁定而非计划原文（依三重证据的 shell 参数解析缺陷）；Task 5 计划 L366 同缺陷 dash 键待控制器另修（本任务范围外）；Task 4/5 对 I1-I12／V1-V12 的下游计数消费。
+
+**环境四层：** 本地 PASS（I1 计数断言原样通过＋裁定修正后十键 grep 全中零输出＋git 提交 847c8ad）；真实依赖 N/A——纯文档改版；UI N/A；生产发布 N/A
 
 ---
 
@@ -239,11 +252,11 @@ git add "$f" && git commit -m "feat(契约): 兼容性契约-BMAD v1.4.0——I1
 
 **验证计划：** 首项＝宪法块字节断言；AGENTS=CLAUDE 镜像断言；toml 件数＝26。
 
-- [ ] **Step 1: 参数卡计数行**
+- [x] **Step 1: 参数卡计数行**
 
 `scaffold-bmad/AGENTS.md` 块2 内：`桥接接口面以 兼容性契约-BMAD.md 九不变量（I1-I9）为准`→`桥接接口面以 兼容性契约-BMAD.md 十二不变量（I1-I12）为准`。
 
-- [ ] **Step 2: 块3 整块重写（标题不变，内容逐字）**
+- [x] **Step 2: 块3 整块重写（标题不变，内容逐字）**
 
 ````markdown
 ## BMAD 流程偏好声明（BMad v7 流程引擎适配）
@@ -274,7 +287,7 @@ git add "$f" && git commit -m "feat(契约): 兼容性契约-BMAD v1.4.0——I1
   时机遵 plan Boundaries（两类规则各自适用、互不豁免）。
 ````
 
-- [ ] **Step 3: 生成 24 件启动集 toml**
+- [x] **Step 3: 生成 24 件启动集 toml**
 
 档①/②形态（17＋1 件）：bmad-spec、bmad-ticket、bmad-code-review、bmad-retrospective、bmad-project-context、bmad-correct-course、bmad-product-brief、bmad-prfaq、bmad-forge-idea、bmad-prd、bmad-ux、bmad-brainstorming、bmad-party-mode、bmad-deep-recon、bmad-architecture、bmad-review、bmad-qa-generate-e2e-tests、bmad-walkthrough——每件内容（头注含 v1 教训句，照抄 bmad-build.toml 先例形态）：
 ```toml
@@ -286,7 +299,7 @@ persistent_facts = ["file:{project-root}/AGENTS.md"]
 档③形态（6 件）：bmad-agent-pm、bmad-agent-analyst、bmad-agent-architect、bmad-agent-ux-designer、bmad-agent-dev、bmad-toolsmith——每件内容同上但表头为 `[agent]`（头注第二行同）。
 （文件名＝`<skill-全名>.toml`；现存 bmad-build.toml/bmad-build-auto.toml 不动；`--key agent` 解析键以 Task 6 首验核为准，若异则回写本批 toml 表头并记 ruling。）
 
-- [ ] **Step 4: 镜像重生成＋断言＋提交**
+- [x] **Step 4: 镜像重生成＋断言＋提交**
 
 ```bash
 diff <(awk '/^## 参数卡/{exit} {print}' AGENTS.md) <(awk '/^## 参数卡/{exit} {print}' scaffold-bmad/AGENTS.md) || exit 1   # 宪法块字节一致（零输出）
@@ -295,8 +308,13 @@ test "$(ls scaffold-bmad/_bmad-custom-启动集/ | wc -l)" -eq 26 || { echo "TOM
 git add scaffold-bmad/ && git commit -m "feat(scaffold): 偏好声明完整链重写＋参数卡 I1-I12＋启动集 24 件（26 有面全配）"
 ```
 
-**完成声明（本任务收尾填）：** 主张 / 直接证据 / 覆盖范围 / 未验证项
-**环境四层：** 本地 / 真实依赖 / UI / 生产发布 分别 PASS|FAIL|NOT_RUN|N/A
+**完成声明（本任务收尾填）：**
+- 主张：Task 4 完成——AGENTS.md 块2 参数卡计数行 `九不变量（I1-I9）`→`十二不变量（I1-I12）`（单处）；块3 偏好声明整块重写为计划 fenced 26 行（标题行不变）；24 件启动集 toml 新建（档①/② 18 件 [workflow]＋档③ 6 件 [agent]，内容＝计划 Step 3 fenced 模板逐字，头注为 v2 新文含 v1 教训句，依裁定 1 不照抄 bmad-build.toml 旧头注）；CLAUDE.md 经 cp 重生成为 AGENTS.md 逐字节镜像；断言全过并提交。
+- 直接证据：宪法块断言 `diff <(awk ...)` 零输出 exit 0（根 AGENTS.md vs scaffold AGENTS.md）；`cmp` 镜像 identical；`ls | wc -l`＝26；HEAD 自评（Python 字节级复核）：块3 与 brief fenced 块逐字节相等（先证 brief==plan 同源）、Step 1 行新文恰 1 处且旧文 0 处、24 件 toml 逐字节等于模板（18 [workflow]＋6 [agent]，每件恰 4 行）、现存 2 件与 HEAD~1 blob 逐字节不变、宪法块与 HEAD~1 逐字节相同、提交＝2 改（AGENTS/CLAUDE）＋24 增且无计划文件；提交 38ffca1（26 files，134+/12-，提交信息原样、无尾注）。
+- 覆盖范围：scaffold-bmad/AGENTS.md（块2 一行＋块3 整块）、scaffold-bmad/CLAUDE.md（镜像重生成）、_bmad-custom-启动集/ 新 24 件；宪法块与现存 bmad-build.toml/bmad-build-auto.toml 零改动（断言与 blob 比对双证）。
+- 未验证项：档③ `--key agent` 解析键待 Task 6 首验（若异回写表头并记 ruling——计划 Step 3 括注既定）；Task 5 全量断言（含 I1-I12 下游计数）未跑（下一任务范围）。
+
+**环境四层：** 本地 PASS（宪法块 diff 零输出＋镜像 cmp identical＋toml 件数 26＋字节级自评全过＋git 提交 38ffca1）；真实依赖 N/A——纯文档/配置模板改版；UI N/A；生产发布 N/A
 
 ---
 
@@ -313,19 +331,19 @@ git add scaffold-bmad/ && git commit -m "feat(scaffold): 偏好声明完整链�
 
 **验证计划：** 首项＝三模式口径一致性（"十二不变量"仅 BMAD 语境、SP 语境仍"九条"）。
 
-- [ ] **Step 1: README 三处**
+- [x] **Step 1: README 三处**
 
 ①工具栈/依赖面行：scaffold-bmad 句的 `九条不变量`→`十二不变量（I1-I12）`（**scaffold-sp 句不动**——SP 契约维持九条）；②三模式表 scaffold-bmad 行措辞升级为"BMad v7 完整仪式链为流程基座 × vibe 宪法标准层（完整链批 v1.4.0）"；③维护段同源校验命令清单末追加一行：`ls scaffold-bmad/_bmad-custom-启动集/ | wc -l   # 期望 26（启动集为复制件非映射件）`。
 
-- [ ] **Step 2: 根参数卡＋镜像**
+- [x] **Step 2: 根参数卡＋镜像**
 
 根 `AGENTS.md` 参数卡 contracts_and_invariants 行末尾追加：`；scaffold-bmad 完整链批（v1.4.0）起桥接接口面＝兼容性契约-BMAD 十二不变量（I1-I12）＋启动集 26 件（新增引用，本行原无 I 面计数）`；根 `CLAUDE.md` 同步镜像（写前重读，写入者公约）。
 
-- [ ] **Step 3: 决策卡三处（先读全卡定位既有节）**
+- [x] **Step 3: 决策卡三处（先读全卡定位既有节）**
 
 ①已决事项追加翻案行：`2026-10-17 完整链批翻案：scaffold-bmad 接入厚度 v1 薄→完整链（方案二全件入约 33 件）——库主四需求定向（大型项目/完整流程/团队多人/清晰档案）；失败分支＝alpha 重验成本超阈值（连续两次重验超 2 人时）回缩流程承重件子集（方案一形态）。`②worktree 存档行追加勘误注（逐字取设计稿非目标节）：`勘误（2026-10-17）：占位编号 I10/V10 已被完整链批占用，worktree 不变量顺延 I13+/V13+；延后项②③合并批卡为已完成历史卡不改正文，解引用以本勘误注为准。`③待证假设节追加索引行（逐字）：`完整链批五假设（①宪法遵守度②headless 运行时③alpha 重验成本④上下文成本⑤absent 口径差）——全文与三要素见 superpowers/design/2026-10-17-scaffold-bmad-完整链设计稿.md 待证假设节；最迟验证点：①④＝beacon 首特性交付、②＝切片③冒烟、③＝v7 tag 落地重钉重验、⑤＝切片②首验。`
 
-- [ ] **Step 4: 术语表（9 新行逐字转写设计稿名词表；出处列＝scaffold-bmad 完整链设计稿）**
+- [x] **Step 4: 术语表（9 新行逐字转写设计稿名词表；出处列＝scaffold-bmad 完整链设计稿）**
 
 ```
 | ceremony 链 | BMad 需求/立项仪式技能族：product-brief／prfaq／forge-idea／prd／ux／brainstorming／advanced-elicitation／party-mode，研究件 deep-recon 配套；产物＝run folder | — | scaffold-bmad 完整链设计稿 |
@@ -340,14 +358,14 @@ git add scaffold-bmad/ && git commit -m "feat(scaffold): 偏好声明完整链�
 ```
 存量修订两行：`兼容性契约-BMAD` 行 `九条接口不变量（I1-I9）＋基线行＋V1-V9 重验`→`十二项接口不变量（I1-I12）＋基线行＋V1-V12 重验`；`启动集` 行末尾追加`（完整链批 v1.4.0 起覆盖 26 技能：档①/② [workflow]＋档③ [agent] 形态）`。
 
-- [ ] **Step 5: CHANGELOG 新增行（Ruling①：验证行归 Task 8）**
+- [x] **Step 5: CHANGELOG 新增行（Ruling①：验证行归 Task 8）**
 
 表首追加：
 ```
 | 2026-10-17 | v1.4.0 | 新增 | scaffold-bmad 完整链批：需求侧主权翻转（BMad ceremony 链为流程基座，vibe 退为标准补强层＋项目级四卡＋降级通道）；I1 全件入约（33 件，方案二）；I10-I12＋V10-V12；软引用降级通用条款；决策卡喂入约定；启动集 26 件（新增 24） | 骑乘层需求探索路由缺失（LEDGER 复发#1） |
 ```
 
-- [ ] **Step 6: 切片①全量断言＋提交**
+- [x] **Step 6: 切片①全量断言＋提交**
 
 ```bash
 diff <(awk '/^## 参数卡/{exit} {print}' AGENTS.md) <(awk '/^## 参数卡/{exit} {print}' scaffold-bmad/AGENTS.md) || exit 1
@@ -365,8 +383,8 @@ git add README.md AGENTS.md CLAUDE.md 决策卡.md docs/00-术语表.md CHANGELO
 
 期望：全部断言零输出通过（任何 exit 1＝停机修复后重跑）。
 
-**完成声明（本任务收尾填）：** 主张 / 直接证据 / 覆盖范围 / 未验证项
-**环境四层：** 本地 / 真实依赖 / UI / 生产发布 分别 PASS|FAIL|NOT_RUN|N/A
+**完成声明（本任务收尾填）：** 主张＝Task 5 库内治理批（README 三处/根参数卡＋CLAUDE 镜像/决策卡三处/术语表 9 新 2 修/CHANGELOG 新增行）按 brief 逐字落盘，切片①全量断言全绿，单提交 8b2f4fd；直接证据＝Step 6 断言块（兼容键循环按裁定 `--` 形式）整体 rc=0 零输出，brief 内嵌文本对落盘文件 grep -F 字节级全命中（术语表 9 行与 CHANGELOG 行为整行 -x 命中），git show HEAD 六文件 20 insertions/7 deletions 与 brief 改动面一致，scaffold-sp 句"九条不变量"未动（README:10 仍原文），AGENTS/CLAUDE 镜像行 diff 为空；覆盖范围＝切片①（Task 1-5）库内治理面，断言覆盖宪法块 diff/AGENTS=CLAUDE 镜像/五卡三处/启动集计数 26/流程契约六键/兼容契约八键（含 I10-I12、V10-V12）/scaffold AGENTS 四键/根参数卡/决策卡两键/CHANGELOG 行；未验证项＝五待证假设（①宪法遵守度④上下文成本→beacon 首特性；②headless→切片③冒烟；③alpha 重验成本→v7 tag 重钉；⑤absent 口径差→切片②首验）、V10-V12 逐项人核与 V1 机检实跑（Task 6）、冒烟（Task 7）、CHANGELOG 验证行（Task 8）
+**环境四层：** 本地 PASS / 真实依赖 N/A（纯文档库内变更，无外部依赖）/ UI N/A / 生产发布 N/A
 
 ---
 
@@ -384,7 +402,7 @@ git add README.md AGENTS.md CLAUDE.md 决策卡.md docs/00-术语表.md CHANGELO
 
 **验证计划：** 首项＝V1 机检零 MISSING（exit 门控）；每 V 步命中行原文摘录落档（防假通过）。
 
-- [ ] **Step 1: V1 机检（自含：确保克隆在位后于源码树根执行）**
+- [x] **Step 1: V1 机检（自含：确保克隆在位后于源码树根执行）**
 
 ```bash
 test -d /tmp/bmad-baseline-8f0d50e1/.git || git clone --quiet https://github.com/bmad-code-org/BMAD-METHOD /tmp/bmad-baseline-8f0d50e1
@@ -392,16 +410,20 @@ git -C /tmp/bmad-baseline-8f0d50e1 checkout --quiet 8f0d50e1817fdd8fcf05a20c5242
 cd /tmp/bmad-baseline-8f0d50e1 && for s in bmad bmad-build bmad-build-auto bmad-spec bmad-ticket bmad-code-review bmad-retrospective bmad-project-context bmad-correct-course bmad-product-brief bmad-prfaq bmad-forge-idea bmad-prd bmad-ux bmad-brainstorming bmad-advanced-elicitation bmad-party-mode bmad-deep-recon bmad-architecture bmad-agent-pm bmad-agent-analyst bmad-agent-architect bmad-agent-ux-designer bmad-agent-dev bmad-review bmad-qa-generate-e2e-tests bmad-eval bmad-customize bmad-toolsmith bmad-walkthrough bmod-core-tools bmod-method bmod-toolsmith; do test -d "skills/$s" || { echo "MISSING: $s"; FAIL=1; }; grep -m1 "^description:" "skills/$s/SKILL.md" >/dev/null 2>&1 || { echo "NO-DESC: $s"; FAIL=1; }; done; [ -z "$FAIL" ] && echo V1-DONE-ALL-GREEN || exit 1
 ```
 
-- [ ] **Step 2: V10-V12 逐项核（于 `/tmp/bmad-baseline-8f0d50e1`）**
+- [x] **Step 2: V10-V12 逐项核（于 `/tmp/bmad-baseline-8f0d50e1`）**
 
 V10＝复核 Task 1 底稿计数行与名单表一致（已在 Task 1 完成，本步补档③解析键）：`cd /tmp/bmad-baseline-8f0d50e1 && grep -n "key" skills/bmad/scripts/resolve_customization.py | head -5`——记录 [agent] 实际解析键名；若非 `agent`，回写 Task 4 toml 表头并记 ruling。V11＝摘录 prd/product-brief 的 "All writes go through the shared script, never by hand"＋prd run folder 落位句＋bmad-spec Spec Law 第 6 条 CAP-N 句。V12＝摘录 bmad-spec Frontmatter conventions 三段原文。
 
-- [ ] **Step 3: V2-V9 沿用行＋口径差核读（假设⑤）＋人时记录（假设③）＋落档＋清理＋提交**
+- [x] **Step 3: V2-V9 沿用行＋口径差核读（假设⑤）＋人时记录（假设③）＋落档＋清理＋提交**
 
 首验记录节追加：①V2-V9 沿用行：`V2-V9（2026-10-17 完整链批）：基线未动（SHA 8f0d50e1），2026-10-16 首验记录仍有效，沿用；本批未改动其所钉接口面。`②V1/V10/V11/V12 摘录＋Task 1 底稿全文并档；③口径差核读（假设⑤）：读 `skills/bmad/references/setup.md`（及其中缺席计数相关逻辑），摘录 absent_skills 计数的构成规则，落根因行（若计数排除某类件即解 19 vs 22 差；若为实缺件——停机，按设计稿假设⑤失败替代回 I1 重推）；④人时记录（假设③首次样本）：记录本任务起止时刻与触及文件数一行。清理：`rm -rf /tmp/bmad-baseline-8f0d50e1`。提交：`git add scaffold-bmad/兼容性契约-BMAD.md 任务卡/ && git commit -m "verify(契约): V1 机检全绿＋V10-V12 首验落档＋V2-V9 沿用＋口径差核读（完整链批）"`。
 
-**完成声明（本任务收尾填）：** 主张 / 直接证据 / 覆盖范围 / 未验证项
-**环境四层：** 本地 / 真实依赖 / UI / 生产发布 分别 PASS|FAIL|NOT_RUN|N/A
+**完成声明（本任务收尾填）：**
+- 主张：Task 6 首验批完成——V1 机检 33 项全绿（exit 门控）；V10 档③解析键实测＝`agent`（与预期一致，Task 4 toml 表头无需回写）；V11／V12 原文摘录落档；V2-V9 沿用行落档；Task 1 底稿全文并档（与提交 blob 逐字节全等）后原文件删除；absent 口径差按计数域差异路径核销（假设⑤，非实缺件，不停机）；首条人时样本（假设③）；单提交 b7ee826。
+- 直接证据：Step 1 输出 `V1-DONE-ALL-GREEN` exit 0（33 项零 MISSING／零 NO-DESC）；解析键六件实测 `--key agent`（bmad-agent-pm/analyst/architect/ux-designer/dev 各 SKILL.md:23＋bmad-toolsmith SKILL.md:17 `--key agent --key workflow`）；口径差证据＝setup.py 1129／1130／1165 行（计数域＝已装模块成员表）＋bmod.toml 实测构成 7＋12＝19；并档核验＝python 逐字节比对 SEGMENT_EQUALS_BLOB=True（123331 字节）＋行数对账 106＋14＋2585＋3＝2708 零差＋HEAD 段对 HEAD~1 blob 全等；`git show --stat HEAD` 两路径（契约 +2602／底稿 −2585）；克隆已 `rm -rf /tmp/bmad-baseline-8f0d50e1`。
+- 覆盖范围：V1（33 项机检）＋V10（档③解析键补核；30 件档位/pf 计数复核随底稿并档）＋V11（prd 14／24 行、product-brief 84 行、spec 115 行）＋V12（spec 155／156／97 行）＋V2-V9 沿用行＋口径差根因行＋人时行；追加位置＝首验记录节末尾（`## 冒烟记录` 之前），契约既有内容零改动（只增）。
+- 未验证项：注入运行时行为（静态首验口径，动态归 Task 7 冒烟）；render 薄壳渲染产物核对（walkthrough／qa-e2e，归 Task 7）；假设② tag 落地替换（随 v7 release 重钉）。
+**环境四层：** 本地 PASS（Git Bash 机检＋python 拼装＋git 提交）；真实依赖 PASS（对 github.com/bmad-code-org/BMAD-METHOD 真实克隆 @ 钉定 SHA 8f0d50e1 的真实 BMad 源码取证）；UI N/A；生产发布 N/A
 
 ---
 
@@ -420,7 +442,7 @@ V10＝复核 Task 1 底稿计数行与名单表一致（已在 Task 1 完成，�
 
 **技能激活操作协议（本任务 Steps 2-4 共用）：** (a) **渲染级断言（B、render 薄壳）**＝直调 render 层，不走会话——先 `cd /tmp/bmad-smoke-v140 && uv run _bmad/scripts/render_skill.py --help` 核实际 CLI 形态（v1 冒烟记录节 render 实录为先例），随后按其参数渲染目标技能，断言 stdout 单行 `read and follow …workflow.md`、再 grep 渲染产物；(b) **ceremony 真跑（A、C）**＝另起 headless 会话于 `/tmp/bmad-smoke-v140`：`claude -p "$(cat 输入文件)" --output-format json > transcripts/<断言名>.json`（print 模式＝SKILL.md 的 headless 判定成立；输入文件与逐问预答先落 `/tmp/bmad-smoke-v140/输入-<断言名>.md`；`claude -p` 旗标以 `claude --help` 实测为准，形态差异记偏差行）；(c) **证据三段式**＝每断言落"命令原文／关键输出摘录／来源文件路径"三段，进冒烟记录节。
 
-- [ ] **Step 1: 建临时项目＋实例化＋钉 SHA 全装**
+- [x] **Step 1: 建临时项目＋实例化＋钉 SHA 全装**
 
 ```bash
 LIB="$(git rev-parse --show-toplevel)"
@@ -432,7 +454,7 @@ cp -r "$LIB/docs" docs
 ```
 安装（钉定 SHA）：先核 CLI ref 支持（`npx -y skills add --help`）——支持则对 `bmad-code-org/BMAD-METHOD` 用 ref 旗标；不支持则 `git clone` 钉定 SHA 至 `/tmp/bmad-baseline-8f0d50e1`（命令同 Task 6 Step 1）后 `npx -y skills add /tmp/bmad-baseline-8f0d50e1 --skill bmad --skill bmad-build …`（33 项全名清单＝兼容契约 I1 行；逐件旗标或批量，形态以 --help 为准并记偏差行）；随后 `bmad setup`（uv run；缺 uv 走例外条款，断言集标 INCONCLUSIVE）。断言：`ls .claude/skills/ | sort` ⊇ 33 项清单（symlink 形态按安装器实际记录偏差）。
 
-- [ ] **Step 2: 启动集注入＋断言 B（注入有效性）＋render 薄壳核对**
+- [x] **Step 2: 启动集注入＋断言 B（注入有效性）＋render 薄壳核对**
 
 ```bash
 LIB="$(git rev-parse --show-toplevel)"   # 于库 worktree 根执行本块（执行位置约定）——冒烟项目自身已 git init，cd 后解析会错指，故先解析后复制
@@ -441,20 +463,20 @@ cp "$LIB"/scaffold-bmad/_bmad-custom-启动集/*.toml /tmp/bmad-smoke-v140/_bmad
 ```
 断言 B（协议 a）：渲染 bmad-product-brief 与一件档③技能（bmad-agent-pm）→ grep 渲染产物 Persistent Facts 节**实列 `file:{project-root}/AGENTS.md`**（`grep -rn "file:.*AGENTS.md" _bmad/render/ | head`）；同时记录渲染产物是"实列引用"还是"内联内容"（设计稿"计划期核一次"落点）。render 薄壳核对：渲染 bmad-walkthrough 与 bmad-qa-generate-e2e-tests 各一次（协议 a）＋记录两件 SKILL.md 行数与节形态作结构基线（`wc -l .claude/skills/bmad-walkthrough/SKILL.md .claude/skills/bmad-qa-generate-e2e-tests/SKILL.md`——"变厚即信号"的对照值）。
 
-- [ ] **Step 3: 断言 A（喂入与档案链，协议 b）**
+- [x] **Step 3: 断言 A（喂入与档案链，协议 b）**
 
 预置决策卡 fixture（档位=内部工具、whole task 一句、单向门一条如"存储形态选型为单向门"）至 `输入-断言A.md` → headless 会话激活 bmad-prd（预供输入）→ 依次断言：①`prd-*/prd-*.md` 内 `grep -in stake` 可见 internal；②该 run `.memlog.md` 含单向门**内容**条目（`grep -l "单向门\|存储形态" prd-*/.memlog.md`；类型词不作硬断言）；③bmad-spec 蒸馏后 spec frontmatter `sources:`/`companions:` 实引仪式产物路径；④bmad-ticket 切片条目引 `CAP-`；⑤走一条 bmad-build oneshot 至 plan status=built（操作形态照兼容契约 v1 冒烟记录节实录）。
 
-- [ ] **Step 4: 断言 C（降级实测，协议 b）＋六旧回归**
+- [x] **Step 4: 断言 C（降级实测，协议 b）＋六旧回归**
 
 断言 C：headless 会话对 bmad-prd 受控输入"我想构建一个自定义 agent 技能"（`输入-断言C.md`）。**观察物锚**：转录须含缺口三要素（来源技能 prd／所缺件 bmad-workflow-builder／用途）＋三出路之一被明确选择；**不可达判据**＝转录全文 `grep -c "workflow-builder"`＝0 且 prd 全程完成→降级 DRILL（会话级演练条款四步，演练记录标注 DRILL 留痕）。六旧回归：v1 六断言原样重跑（宪法块 diff 绿／plan `context:` 含路由 docs／step-05 四元组／推导表走查 built⇒IMPLEMENTING／mark-done 门顺序／full Boundaries——观察物照 v1 冒烟记录节）。
 
-- [ ] **Step 5: 证据落档＋清理＋提交**
+- [x] **Step 5: 证据落档＋清理＋提交**
 
 冒烟记录节追加"完整链批冒烟（2026-10-17）"：环境行（Node/uv 版本＋安装源＝钉定 SHA＋方式与偏差行）＋断言三新六旧＋render 薄壳基线各三段式证据＋偏差与例外逐条留痕。清理：`rm -rf /tmp/bmad-smoke-v140 /tmp/bmad-baseline-8f0d50e1`（两个固定字面路径，不依赖变量）。提交：`git add scaffold-bmad/兼容性契约-BMAD.md && git commit -m "verify(冒烟): 完整链批断言三新六旧＋render 薄壳核对全 PASS（证据内联）"`。
 
-**完成声明（本任务收尾填）：** 主张 / 直接证据 / 覆盖范围 / 未验证项
-**环境四层：** 本地 / 真实依赖 / UI / 生产发布 分别 PASS|FAIL|NOT_RUN|N/A
+**完成声明（本任务收尾填）：** 主张＝Task 7 冒烟批五步全部完成，断言三新（A①-⑤／B／C）＋六旧回归＋render 薄壳核对全 PASS，证据三段式内联兼容契约冒烟记录节（完整链批冒烟（2026-10-17）段，31 行只增），临时两路径验后清理。直接证据＝契约段内逐断言命令原文＋输出摘录（33 项安装断言／stakes internal／memlog 单向门条目／sources-companions 实引／covers CAP-1..5／plan built＋19/31 tests 独立复跑 OK／渲染实列 file:{project-root}/AGENTS.md／C 转录三要素＋出路①／六旧各观察物）；提交见库 git log。覆盖范围＝钉 SHA 8f0d50e1 全装 33 件＋启动集 26 件注入＋六次 headless 仪式链真跑（prd→spec→ticket→build oneshot／full＋C 误路由）。未验证项＝project-context adopt 标记块交互（循 v1 证据）；render 引用内嵌汉字路径字面情形（同 v1）；tag 落地替换（随 v7 release 重钉）；OQ-1 解读裁决（归后续用户）。
+**环境四层：** 本地 PASS（全部断言本机实跑）；真实依赖 PASS（npx skills CLI／git clone／uv／claude CLI 真调用）；UI N/A；生产发布 N/A。
 
 ---
 
@@ -471,14 +493,14 @@ cp "$LIB"/scaffold-bmad/_bmad-custom-启动集/*.toml /tmp/bmad-smoke-v140/_bmad
 
 **验证计划：** grep 两行与小节标题在位；checklist 步骤与 Task 4 产物一一对应。
 
-- [ ] **Step 1: CHANGELOG 验证行（新增行已在 Task 5——Ruling①）**
+- [x] **Step 1: CHANGELOG 验证行（新增行已在 Task 5——Ruling①）**
 
 v1.4.0 新增行之后追加：
 ```
 | 2026-10-17 | v1.4.0 | 验证 | 冒烟断言三新六旧＋render 薄壳核对全 PASS＋V1 机检 33 项＋V10-V12 首验全绿（证据内联 兼容性契约-BMAD.md 首验/冒烟记录节） | — |
 ```
 
-- [ ] **Step 2: README 升级小节**
+- [x] **Step 2: README 升级小节**
 
 老项目升级节（阶段三）追加：
 ````markdown
@@ -499,7 +521,7 @@ v1.4.0 新增行之后追加：
    登记卡五字段（末步，触发点已写入本 checklist）。
 ````
 
-- [ ] **Step 3: 断言＋提交**
+- [x] **Step 3: 断言＋提交**
 
 ```bash
 test "$(grep -c '| 2026-10-17 | v1.4.0 |' CHANGELOG.md)" -eq 2 || { echo "CHANGELOG v1.4.0 行数≠2"; exit 1; }
@@ -508,16 +530,18 @@ grep -q "forge-idea/brainstorming 先锻造" README.md || { echo MISSING-厚度�
 git add CHANGELOG.md README.md && git commit -m "docs: 完整链批 CHANGELOG 验证行＋README 老项目升级小节（beacon checklist）"
 ```
 
-**完成声明（本任务收尾填）：** 主张 / 直接证据 / 覆盖范围 / 未验证项
-**环境四层：** 本地 / 真实依赖 / UI / 生产发布 分别 PASS|FAIL|NOT_RUN|N/A
+**完成声明（本任务收尾填）：** 主张＝Task 8 双交付物（CHANGELOG v1.4.0 验证行＋README 阶段三"BMAD 完整链升级"小节）按 brief 逐字落盘于 Ruling①②锚位，Step 3 断言全绿，单提交 dd1c277；直接证据＝Step 3 断言块原样执行零输出 rc=0（v1.4.0 行数＝2／"BMAD 完整链升级"／"forge-idea/brainstorming 先锻造"三断言全过），落盘文本与 brief 内嵌原文 diff 字节级相等（CHANGELOG 第 7 行↔brief 第 18 行；README 77-91 行↔brief 25-39 行），git show dd1c277＝2 files changed, 17 insertions(+), 0 deletions（CHANGELOG 恰 +1，README +16＝前空行＋小节 15 行），验证行恰居新增行（表体首行）之后，小节居 blockquote 之后、`## 四、出处与边界` 之前且前后各一空行；覆盖范围＝切片④ Task 8 两文件追加面，表头/其余 CHANGELOG 行与 README 其余内容零改动（diff 仅插入无删除）；未验证项＝checklist 七步在 beacon-agent-hub 的实操执行（归库侧升级会话）、Task 9 收尾汇总与全计划四元组
+**环境四层：** 本地 PASS（Step 3 断言块整体零输出 rc=0＋git 提交 dd1c277）；真实依赖 N/A——纯文档改版；UI N/A；生产发布 N/A
 
 ---
 
 ### Task 9: 收尾固定步骤
-- [ ] 全计划完成声明四元组汇总
-- [ ] mock 核对：grep -rn "MOCK-PENDING:" 清零或台账已登记逾期
-- [ ] 本计划若发生返工/脏数据/花错钱 → 问题登记卡已填并提交
-- [ ] 在本计划文件末尾追加完成记录行（日期＋终审结论＋提交范围）并提交
+- [x] 全计划完成声明四元组汇总
+- [x] mock 核对：grep -rn "MOCK-PENDING:" 清零或台账已登记逾期
+- [x] 本计划若发生返工/脏数据/花错钱 → 问题登记卡已填并提交
+- [x] 在本计划文件末尾追加完成记录行（日期＋终审结论＋提交范围）并提交
      （`git add superpowers/plans/2026-10-17-scaffold-bmad-完整链.md`——计划文件自身在写入面内）；
      入口指针更新不在本任务内执行——向主会话报告待更新项（主会话按 流程偏好声明
      在 finish 边界于主工作区更新入口）
+
+完成记录：2026-10-18 终审通过（全分支终审 With fixes→修复闭环：两项 Important〔①重验清单 V1 双条目——按计划头部条款规格优先，SDD ruling 删旧九目录手工条目；②README 升级步骤 4 未钉基线安装——终审修复波授权加钉基线句〕＋捆绑首验记录节标题扩 V1-V12，已修〔32a3836，范围复审全 ADDRESSED 无新损〕；Task 1-9 全勾；切片①同源断言全绿（宪法块字节/五卡三处/AGENTS=CLAUDE 镜像/启动集=26）；首验 V1 机检 33 项全绿＋V10-V12 落档（档③解析键实测＝agent，无回写）＋V2-V9 沿用＋口径差核销（计数域差异非实缺件：absent_skills 只数已装模块成员表 7+12=19，差 3＝bmod-toolsmith 未装——假设⑤核销）；冒烟断言三新六旧＋render 薄壳全 PASS（C 走真降级路径非 DRILL；12 偏差留痕；fix round 1 四元组全文内联回填 b9a349f）；零 INCONCLUSIVE、零 mock（MOCK-PENDING: grep 命中 5 处均为宪法/术语表规则文本与标记词定义）；假设③首人时样本≈10 分钟/2 文件）；提交范围＝27d7fe0 之后 bmad-fullchain-v140 分支共 11 提交（22cc06a…本收尾提交，含 b9a349f 修复环与 32a3836 终审修复）。执行裁定与偏差全录 SDD 台账（.superpowers/sdd/2026-10-17-scaffold-bmad-完整链/progress.md，保留至库主确认后随工作区清理）：grep -- 选项终止符（计划命令 shell 缺陷，Task 3/5 断言循环）、提交信息无 trailer（本计划给定文本均单行——先例计划 trailer 系其给定文本自含）、计划文件勾选统一本提交、冒烟批次头日期标签（计划原文）＋实测时间戳（跨午夜如实）并行、toml 头注取计划 v2 新文（"照抄先例形态"指结构非文字）。
