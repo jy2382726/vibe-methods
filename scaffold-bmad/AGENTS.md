@@ -56,7 +56,7 @@ project:
   non_goals: UNKNOWN（实例化时填）
 engineering:
   stack_and_versions: Markdown＋git＋BMad v7（基线见 兼容性契约-BMAD.md 基线行；运行时依赖 uv＋Python ≥3.10，安装需 Node ≥20.12）
-  contracts_and_invariants: 宪法块逐字节稳定（版本钉子随库）；阶段推导以 流程契约-BMAD.md 推导表为准；桥接接口面以 兼容性契约-BMAD.md 九不变量（I1-I9）为准
+  contracts_and_invariants: 宪法块逐字节稳定（版本钉子随库）；阶段推导以 流程契约-BMAD.md 推导表为准；桥接接口面以 兼容性契约-BMAD.md 十二不变量（I1-I12）为准
   real_dependencies_and_allowed_stubs: BMad 技能（安装位 .claude/skills/）＋_bmad/ render 层为真实依赖；mock 照 mock台账 登记
 quality:
   input_sizes_and_growth: UNKNOWN（实例化时填）
@@ -68,15 +68,28 @@ delivery:
 ```
 
 ## BMAD 流程偏好声明（BMad v7 流程引擎适配）
-- 本项目以 BMad v7 为流程引擎：宪法管标准，技能管流程，冲突时宪法优先并报告（BMad 无显式
-  优先级条款，宪法经 AGENTS.md `bmad:context` 标记外常驻＋customize persistent_facts 双通道注入落实）。
+- 本项目以 BMad v7 为流程引擎：宪法管标准，技能管流程，冲突时宪法优先并报告（宪法经 AGENTS.md
+  `bmad:context` 标记外常驻＋customize persistent_facts 双通道注入落实——启动集覆盖 26 技能，
+  4 件例外经 AGENTS.md 单通道，名单见 兼容性契约-BMAD.md I10）。
+- 完整流程归 BMad 仪式链（立项仪式→需求探索→架构→spec→切片→计划→实施→审查→验收→回顾）；
+  vibe 补强层＝宪法四反射＋知识路由（docs/）＋项目级四卡＋降级通道；开工范式特性级工具为副轨
+  （降级通道主件＋仪式补强清单，见 流程契约-BMAD.md 二节主副轨化注记）。
+- 决策卡喂入约定：档位→prd stakes（demo/内部工具/企业级→hobby/internal/launch）；whole task→
+  仪式首输入首行；单向门→该 run 的 memlog 约束条目（写入主体＝仪式技能，类型词随技能枚举、
+  内容落条为准；当值会话不直接调 memlog.py 写 ceremony workspace——单写者维持）；项目级新决策
+  由当值会话回写决策卡，仪式技能不写 vibe 文件面。
 - 入口无状态字段：宪法元规则二与开工范式"入口状态机"节的状态判定机制一律以 流程契约-BMAD.md
-  推导表替代执行；入口四边界＝spec 定稿／plan 转 ready-for-dev／mark done／交接卡创建。
+  推导表替代执行；入口四边界＝spec 定稿／plan 转 ready-for-dev／mark done／交接卡创建；
+  探索期（决策卡初版后至 spec 落盘前）推导状态＝AWAITING_REQUIREMENTS（已知限制③：
+  接手规则＝经 hub 续跑仪式链，不重开开工访谈）。
 - 特性级需求归 BMad spec 体系（spec-* 文件夹，memlog 派生）；vibe 语义契约五件套经 companion
   约定注入；非计划通道（spike/bounded/三行最小卡）走项目根任务卡，照便携口径。
 - 计划期把宪法阶段路由命中的 docs/ 文件清单写入 plan frontmatter `context:` 字段；
   R2 触发的非局部修改钉 `route = "full"`。
 - mark done 前置完成声明四元组核验（主张/证据/覆盖/未验证）＋环境四层；step-05 摘要按四元组口径。
-- 会话开工比对 BMad 版本（`bmad status`）与 兼容性契约-BMAD.md 基线行，不一致先跑 V1-V9 重验；
+- 软引用降级（通用）：任何技能引用未装件时禁静默跳过——报告缺口，出路三选一（已装等价路径经
+  hub 重路由／经批准补装／记问题登记卡）；条款全文见 流程契约-BMAD.md 五节。
+- 会话开工比对 BMad 版本（`bmad status`）与 兼容性契约-BMAD.md 基线行，不一致先跑 V1-V12 重验；
   无 BMad 会话按基线行版本执行知识层并在入口标记待重验。
-- 方法层工件（卡片/契约/入口）保存后立即 git 提交（提交到当前分支）；代码与 BMad 工件的提交时机遵 plan Boundaries（两类规则各自适用、互不豁免）。
+- 方法层工件（卡片/契约/入口）保存后立即 git 提交（提交到当前分支）；代码与 BMad 工件的提交
+  时机遵 plan Boundaries（两类规则各自适用、互不豁免）。
