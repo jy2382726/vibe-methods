@@ -2,13 +2,13 @@
 
 > 本文件列出桥接层依赖的全部 BMad 接口面不变量；会话开工版本比对与升级重验的规则在此。
 
-版本：v1.3.0
+版本：v1.4.0
 
 ## 依赖不变量清单
 
 | # | 不变量（桥接层依赖的接口面） | 断裂症状 | 重验 |
 |---|---|---|---|
-| I1 | 九技能存在（bmad／bmad-build／bmad-build-auto／bmad-spec／bmad-ticket／bmad-code-review／bmad-retrospective／bmad-project-context／bmad-correct-course）＋SKILL.md description 触发语义 | 技能缺失或改名 | V1 |
+| I1 | 三十三项存在（30 技能＋3 模块，源码树目录全名：bmad、bmad-build、bmad-build-auto、bmad-spec、bmad-ticket、bmad-code-review、bmad-retrospective、bmad-project-context、bmad-correct-course、bmad-product-brief、bmad-prfaq、bmad-forge-idea、bmad-prd、bmad-ux、bmad-brainstorming、bmad-advanced-elicitation、bmad-party-mode、bmad-deep-recon、bmad-architecture、bmad-agent-pm、bmad-agent-analyst、bmad-agent-architect、bmad-agent-ux-designer、bmad-agent-dev、bmad-review、bmad-qa-generate-e2e-tests、bmad-eval、bmad-customize、bmad-toolsmith、bmad-walkthrough；bmod-core-tools、bmod-method、bmod-toolsmith）＋各 SKILL.md description 触发语义；**机检以源码树全名为准**（口径差核销：setup absent 计数 19 vs 源码树缺席 21＋1 的差异根因随本批首验（切片②）核销，见 V1 附注，不构成版本比对依据） | 技能缺失或改名 | V1 |
 | I2 | plan-template 承重节：`frozen-after-approval` 块／Boundaries(Always/Never)／I/O & Edge-Case Matrix／Tasks & Acceptance／Verification 节／frontmatter `context:` 字段 | 节消失或语义弱化 | V2 |
 | I3 | `context:` 语义：实现 agent 自行加载、派发方不得预载粘贴 | 提取/粘贴语义改变 | V3 |
 | I4 | AGENTS.md `bmad:context` 标记机制：splice 只动标记内，标记外保留 | 标记外内容被改写 | V4 |
@@ -17,6 +17,9 @@
 | I7 | render 层存在（源码树 `skills/bmad/scripts/`＝render_skill.py＋resolve_customization.py；安装位 `{project-root}/_bmad/scripts/`，tickets.py 在 `_bmad/method/scripts/`；**首验对基线版本查源码树路径**）＋HALT 单行 stdout 契约 | 脚本缺失或输出契约变 | V7 |
 | I8 | memlog 派生语义：`spec-{slug}.md` 由 `.memlog.md` 派生、bmad-spec 单写者 | 手改 spec 成合法操作 | V8 |
 | I9 | 审查纪律：step-04 verify-before-verdict（finding 先验证再定 verdict）＋step-03 Matrix Test Audit（覆盖测试"存在但没跑＝缺失"） | 验证义务删除 | V9 |
+| I10 | 宪法注入面：26 技能有 persistent_facts＋`file:` 支持（档①19 [workflow]＋档②1 钩子异名＋档③6 [agent]＝26，名单＝设计稿注入面逐件名单表＋V10 底档）；例外 4 件已声明（bmad hub／eval／customize／advanced-elicitation——经 AGENTS.md 单通道到达）。不重钉 I5 既有合并语义，只扩技能面清点 | 注入面缩水：新技能无注入面、字段改名、file: 失效 | V10 |
+| I11 | 档案链派生语义：ceremony 产物 run folder 全 memlog 模式（append-only 时序→派生产物，memlog.py 单通道）＋稳定 ID（spec CAP-N、spine AD-n 不复用不重编号）。不重钉 I8 的 spec 单写者语义，只扩 run folder 档案面 | 手改派生产物成合法操作；ID 不稳致追溯断 | V11 |
+| I12 | spec 吸收机制：`sources:`（全吸收清单，下游不读）／`companions:`（下游必读；adopted 只引用不改写，原技能拥有）——仪式产物→spec 合同接线面 | 吸收语义变化致仪式产物与 spec 脱钩（不引用→下游看不见；改复制→两份漂移） | V12 |
 
 ## 基线行
 
@@ -37,6 +40,13 @@ v7 正式 release tag（落地即钉）。**已核实（2026-10-16，git ls-remo
 - V7 核源码树 `skills/bmad/scripts/` 两脚本存在＋`skills/bmad-build/SKILL.md` HALT 单行契约；
 - V8 读 `skills/bmad-spec/SKILL.md`：memlog canonical／derived／single writer 三条款；
 - V9 读 `skills/bmad-build/step-04-review.md`（Verify the finding's claim／Render exactly one verdict）＋`step-03-implement.md` Matrix Test Audit（"did not run … counts as missing"）。
+- V1 机检（命令原文，**于 BMad 源码树根执行**——安装位核对时对 .claude/skills/ 适配路径；期望零 MISSING/NO-DESC 输出）：
+  for s in bmad bmad-build bmad-build-auto bmad-spec bmad-ticket bmad-code-review bmad-retrospective bmad-project-context bmad-correct-course bmad-product-brief bmad-prfaq bmad-forge-idea bmad-prd bmad-ux bmad-brainstorming bmad-advanced-elicitation bmad-party-mode bmad-deep-recon bmad-architecture bmad-agent-pm bmad-agent-analyst bmad-agent-architect bmad-agent-ux-designer bmad-agent-dev bmad-review bmad-qa-generate-e2e-tests bmad-eval bmad-customize bmad-toolsmith bmad-walkthrough bmod-core-tools bmod-method bmod-toolsmith; do test -d "skills/$s" || echo "MISSING: $s"; grep -m1 "^description:" "skills/$s/SKILL.md" >/dev/null 2>&1 || echo "NO-DESC: $s"; done; echo V1-DONE
+- V10 按设计稿注入面名单表逐件核对 customize.toml 档位（四档期望值同名单表；pf 计数含注释行判别看 st/agent；命令与完整原文底档＝本契约首验记录节 v1.4.0 批）；档③ [agent] 注入解析键（--key agent 为预期）一并核并记实际键名；
+- V11 读 skills/bmad-prd 与 skills/bmad-product-brief 的 SKILL.md：memlog "All writes go through the shared script, never by hand"＋run folder 落位（prd-{slug}/prd-{slug}.md）原文摘录；另读 skills/bmad-spec Spec Law 第 6 条（"Capability IDs are stable and unique. Never reused, never renumbered."）补 CAP-N 钩（现行 V8 不含此条）；
+- V12 读 skills/bmad-spec/SKILL.md Frontmatter conventions 节：companions MUST read／sources fully absorbed 且 Downstream does NOT read／adopted 只引用不改写三段原文摘录。
+
+render 薄壳裁定（v1.4.0）：bmad-walkthrough 与 bmad-qa-generate-e2e-tests 的 SKILL.md 为 render_skill.py 薄壳，单读不可审计——V 步核对对象改为渲染产物（冒烟各跑一次渲染核对，见冒烟记录节）；"SKILL.md 为薄壳"本身入冒烟断言（结构变厚即信号）。
 
 ## 断裂处置
 
