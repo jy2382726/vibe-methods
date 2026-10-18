@@ -59,7 +59,7 @@ engineering:
   contracts_and_invariants: 宪法块逐字节稳定（版本钉子 v1.0）；五卡三处同源；root↔scaffold-sp 契约与模板两处同源；BMAD 模式无模板副本、以映射表核对事件驱动承载；阶段推导以 流程契约.md 推导表为准（BMAD 实例以 流程契约-BMAD.md）；scaffold-bmad 完整链批（v1.4.0）起桥接接口面＝兼容性契约-BMAD 十二不变量（I1-I12）＋启动集 26 件（新增引用，本行原无 I 面计数）
   real_dependencies_and_allowed_stubs: 无外部依赖；无 mock 需求
 quality:
-  input_sizes_and_growth: 文档库，单文件百行级
+  input_sizes_and_growth: 文档库，单文件百行级（证据归档节除外：兼容性契约-BMAD 首验/冒烟记录内联达千行级）
   data_sensitivity_and_permission_boundaries: 无敏感数据；写入范围限库内文件
   autonomous_cost_limits: 零成本（本地文档工程）
 delivery:

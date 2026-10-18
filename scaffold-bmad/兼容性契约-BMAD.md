@@ -2776,4 +2776,4 @@ on_complete = ""
 
 待证假设运行时证据（完整链设计稿）：①宪法遵守度＝spec 驱动链复现六旧③⑤（两路由四元组齐、mark 前四元组核验序成立）＋A②（单向门内容条目落 memlog，档位喂入 stakes internal）＋B（AGENTS.md 经 persistent_facts 实载入会话）；②SHA 钉定＝安装源克隆 checkout 与基线行逐字节一致。来源：完整链批实施计划 Task 7（库 superpowers/plans/2026-10-17-scaffold-bmad-完整链.md）＋完整链设计稿（库 superpowers/design/2026-10-17-scaffold-bmad-完整链设计稿.md）。
 
-来源：scaffold-bmad 骑乘层设计稿 v1.2（库 superpowers/design/2026-10-15-scaffold-bmad-骑乘层设计稿.md）
+来源：scaffold-bmad 骑乘层设计稿 v1.2（结构基线，库 superpowers/design/2026-10-15-scaffold-bmad-骑乘层设计稿.md）＋完整链设计稿 v1.3（v1.4.0 批，库 superpowers/design/2026-10-17-scaffold-bmad-完整链设计稿.md）
