@@ -2,7 +2,7 @@
 
 > 本文件列出桥接层依赖的全部 BMad 接口面不变量；会话开工版本比对与升级重验的规则在此。
 
-版本：v1.4.0
+版本：v1.4.1
 
 ## 依赖不变量清单
 
@@ -25,11 +25,11 @@
 
 首验基线：master commit SHA `8f0d50e1817fdd8fcf05a20c524218222d13cd8d`（待 tag 落地替换；2026-10-16 V1-V9 首验全绿，证据见本文件首验记录节）
 
-v7 正式 release tag（落地即钉）。**已核实（2026-10-16，git ls-remote 全量 tag 扫描＋GitHub Releases API 双查）：v7 未发布**——最新正式版 v6.12.4（2026-10-14），且 v7 线无任何 preview tag；故兜底改为：若 tag 延期，**钉 master 具体 commit SHA**（`git ls-remote` 可核）并在契约页标注"待 tag 落地替换"。首验 V1-V9 对基线版本跑，各步命中行摘录落"首验记录"节（格式同 SP 契约）。触发＝会话开工比对 BMad 版本（`bmad status`）与基线行不一致；无 BMad 会话按基线行版本执行知识层并在入口标记待重验。
+v7 正式 release tag（落地即钉）。**已核实（2026-10-16，git ls-remote 全量 tag 扫描＋GitHub Releases API 双查）：v7 未发布**——最新正式版 v6.12.4（2026-10-14），且 v7 线无任何 preview tag；故兜底改为：若 tag 延期，**钉 master 具体 commit SHA**（`git ls-remote` 可核）并在契约页标注"待 tag 落地替换"。首验 V1-V9 对基线版本跑，各步命中行摘录落"首验记录"节（格式同 SP 契约）。触发＝会话开工比对不一致——比对法（v1.4.1 勘误：BMad v7 无 bmad CLI，原 `bmad status` 为幽灵命令）＝`ls .claude/skills/` 清单对 I1 名单核数＋安装/升级记录的钉定 SHA 对基线行；无 BMad 技能面会话按基线行版本执行知识层并在入口标记待重验。
 
 ## 升级重验清单
 
-（触发＝会话开工比对 BMad 版本（`bmad status`）与基线行不一致；无 BMad 会话按基线行版本执行知识层并在入口标记待重验。方式是读当前版技能文件核对**语义存在性**，不依赖记忆中的条款文本）：
+（触发与比对法见基线行节 v1.4.1 勘误句——技能清单对 I1 名单核数＋钉定 SHA 对基线行；无 BMad 技能面会话按基线行版本执行知识层并在入口标记待重验。方式是读当前版技能文件核对**语义存在性**，不依赖记忆中的条款文本）：
 
 - V2 读 `skills/bmad-build/plan-template.md`：承重节在位、各节 "Delete … if route is oneshot" 注释在、frontmatter `context:` 字段在，并按映射表逐项核对 vibe 对应物；
 - V3 读 `skills/bmad-build/step-03-implement.md`（"never pre-load and paste"）与 `customize.toml` 的 implementation_handoff（"Load every file listed in its frontmatter `context:`"）；

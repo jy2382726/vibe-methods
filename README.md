@@ -84,7 +84,8 @@ superpowers 流程模式的复制面与落位见上表；其余实例化规则�
    bmad-code-org/BMAD-METHOD --skill bmad-product-brief …`（逐件或批量，装后 `ls .claude/skills/`
    对名单核数）（钉基线安装：skills CLI 无 ref 旗标，克隆检出基线 SHA 后本地路径安装——
    命令形态见 兼容性契约-BMAD.md 冒烟记录节偏差①）；
-5. `bmad status` 比对基线行，不一致先跑 V1-V12 重验；
+5. 开工比对：`ls .claude/skills/` 对兼容契约 I1 名单核数＋安装/升级记录钉定 SHA 对基线行
+   （BMad v7 无 bmad CLI——v1.4.1 勘误），不一致先跑 V1-V12 重验；
 6. 升级后按新偏好声明续跑：探索期状态＝AWAITING_REQUIREMENTS，经 hub 续跑仪式链不重开访谈；
    入口按输入厚度选——半成形走 forge-idea/brainstorming 先锻造，已成形走 product-brief/prd，
    深化工具（advanced-elicitation/party-mode）随叫随到，用户满意后 bmad-spec 蒸馏→PLANNING；
