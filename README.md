@@ -17,7 +17,7 @@
 |---|---|---|
 | 便携流程 | scaffold/ 全部（五卡）＋库 docs/ 整棵 | Pi 及其他未用 superpowers 的工具 |
 | superpowers 流程 | scaffold-sp/ 整目录（含七件模板与两契约）＋库 docs/ 整棵 | 以 superpowers 为流程引擎的会话 |
-| BMAD 骑乘流程 | scaffold-bmad/ 整目录（五根级文件＋五卡＋启动集）＋库 docs/ 整棵 | BMad v7 完整仪式链为流程基座 × vibe 宪法标准层（完整链批 v1.4.0） |
+| BMAD 骑乘流程 | scaffold-bmad/ 整目录（六根级文件＋五卡＋启动集）＋库 docs/ 整棵 | BMad v7 完整仪式链为流程基座 × vibe 宪法标准层（完整链批 v1.4.0） |
 
 三模式共享同一宪法（逐字节相同，版本钉子一致）与同一 docs/ 知识层；宪法与知识规则不因模式而异。
 BMAD 模式的语义裁决见实例化后的 流程契约-BMAD.md；BMad 版本升级比对见 兼容性契约-BMAD.md。
@@ -76,14 +76,14 @@ superpowers 流程模式的复制面与落位见上表；其余实例化规则�
 
 ### BMAD 完整链升级（v1.x 骑乘实例 → 当前库版本）
 > 版本无关口径：以两契约“版本：”行与库 `CHANGELOG.md` 为准；宪法级修复与契约级修复均在必报范围。
-1. 复制库 `scaffold-bmad/流程契约-BMAD.md`、`兼容性契约-BMAD.md`（版本见其版本行；当前 v1.11.0）覆盖项目同名件；
+1. 复制库 `scaffold-bmad/流程契约-BMAD.md`、`兼容性契约-BMAD.md`（规则页）、`兼容性契约-BMAD-证据归档.md`（版本见其版本行；当前 v1.12.0）覆盖项目同名件——项目侧既有契约内的首验/冒烟证据段先并入归档文件再覆盖，防证据丢失；
 2. 更新 AGENTS.md：块2 参数卡计数行改 I1-I12、块3 偏好声明整块替换为库当前版（版本见 `兼容性契约-BMAD.md` 版本行；标记内 bmad-project-context 块与项目自填字段保留）；CLAUDE.md 同步镜像；
 3. 复制库 `scaffold-bmad/_bmad-custom-启动集/` 新增 24 件 toml 至 `_bmad/custom/`（既有
    bmad-build/bmad-build-auto 保留，合计 26 件）；
 4. 补装 21 技能＋1 模块（33 项全名单＝兼容性契约-BMAD.md I1 行）：`npx -y skills add
    bmad-code-org/BMAD-METHOD --skill bmad-product-brief …`（逐件或批量，装后 `ls .claude/skills/`
    对名单核数）（钉基线安装：skills CLI 无 ref 旗标，克隆检出基线 SHA 后本地路径安装——
-   命令形态见 兼容性契约-BMAD.md 冒烟记录节偏差①）；
+   命令形态见 兼容性契约-BMAD-证据归档.md 冒烟记录节偏差①）；
 5. 开工比对：`ls .claude/skills/` 对兼容契约 I1 名单核数＋安装/升级记录钉定 SHA 对基线行
    （BMad v7 无 bmad CLI——v1.4.1 勘误），不一致先跑 V1-V12 重验；
 6. 升级后按新偏好声明续跑：探索期状态＝AWAITING_REQUIREMENTS，经 hub 续跑仪式链不重开访谈；
