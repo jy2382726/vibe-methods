@@ -99,7 +99,7 @@ plan 的 `frozen-after-approval` 块锁定的是“意图与其批准状态”�
 
 - 例外＝有记录的裁剪（同裁剪指南与 SP 契约五节口径）：对默认流程的任何偏离记入任务卡例外节，例外四要素＝规则／理由／风险／补偿；不留静默省略。
 - oneshot/full 路由：plan-template 对 Boundaries／I/O & Edge-Case Matrix／Tasks 各节标注 "Delete this section if route is oneshot"；默认 auto 下 ≤100 行走 oneshot，oneshot 时 DoR 五问／影响面／验证计划通道退化至 AGENTS.md 常驻＋Verification 节。
-- plan 体量校准：BMad plan-template 基线（8f0d50e1）的目标区间为 900–1300 tokens（oneshot 更低），超过 1600 标记 context rot 高风险；该区间按英文轻案型校准，中文／高信息密度重案型适用 1500–2600（以承重节完整为先）。超限先删冗余，不删 I2 承重节；不得以“代行 Keep”替代门审。详见 兼容性契约-BMAD.md 校准注记节。
+- plan 体量校准：900–1300 tokens（oneshot 更低）与超过 1600 高风险线均为**英文轻案型口径**（BMad plan-template 基线 8f0d50e1）；中文／高信息密度重案型适用 1500–2600（以承重节完整为先）。超限先删冗余，不删 I2 承重节；不得以“代行 Keep”替代门审。详见 兼容性契约-BMAD.md 校准注记节。
 - 裁定：R2 触发的非局部修改钉 `route = "full"`（full 专属通道，Boundaries(Always/Never) 节承载授权边界口径）。
 - 提交分工：方法层工件（卡片/契约/入口）保存后立即 git 提交（提交到当前分支）；代码与 BMad 工件的提交时机遵 plan Boundaries；两类规则各自适用、互不豁免。
 - **软引用降级（通用）**：①任何技能运行中引用未安装的技能/模块时——禁止静默跳过或虚构调用（R3：fallback 必须留痕）；②向用户报告缺口（来源技能/所缺件/用途）；③出路三选一：已装等价路径（hub 兜底重路由——hub 只按已装件推荐）／经用户批准补装（R4 新依赖门，装后轻量核验留痕）／记问题登记卡（复发≥2 上会）；④同一条款覆盖三种形态：跨模块引用（Builder/GDS）、上游新增引用、契约断裂后的降级便携模式。渊源＝裁剪指南"工具或 Skill 入口失效时报告缺口，可在授权范围内用明确的等价步骤替代，不能虚构调用成功"＋宪法 R3。
