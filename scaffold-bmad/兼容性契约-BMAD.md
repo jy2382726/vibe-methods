@@ -2685,6 +2685,7 @@ on_complete = ""
 
 - 口径差核读（假设⑤核销，2026-10-17 完整链批）：读 skills/bmad/references/setup.md＋skills/bmad/scripts/setup.py（克隆树 @ 8f0d50e1）。文档侧规则——setup.md 22 行：`absent_skills` are skills the user opted out of or that are new to the module（module 语义）；代码侧构成——setup.py `discover_installation`（1111 行起）：`listed = member_names(record_file)`（1129 行，已装模块 bmod.toml 的 skills 成员表）→ `present = tuple(name for name in listed if name in folders)`（1130 行）→ absent_skills＝`tuple(name for name in listed if name not in present)`（1165 行）——**计数域＝各已装模块记录的成员表，非源码树全目录清单**。实测构成：已装模块 core-tools（成员 8：bmad＋缺席 7）＋method（成员 20：在装 8＋缺席 12）→ 7＋12＝19；源码树缺席 22＝21 技能＋bmod-toolsmith 模块记录；差 3＝toolsmith 模块整模块未装——成员 bmad-toolsmith／bmad-eval 不在任何已装模块成员表内、模块记录自身走 missing_module_records 通道不入 absent_skills。结论：口径差＝计数域差异（已装模块成员表 vs 源码树全目录），非实缺件（V1 机检 33 目录全在位证伪缺件）——19 vs 21＋1 解，假设⑤按口径差路径核销，不触发停机替代。
 - 人时记录（假设③首次样本，2026-10-17 完整链批）：Task 6 起于 2026-10-17 23:42:30 +0800、落档时刻 2026-10-17 23:52:02 +0800（两处均 date 命令实测；随后即底稿删除／克隆清理／提交，末段操作＜５分钟）；触及文件＝提交面 2 件（scaffold-bmad/兼容性契约-BMAD.md 追加＋任务卡/完整链-注入面核对底稿-临时.md 删除）＋计划文件勾选与完成声明 1 件（不随本提交）。
+- V2（2026-11-07，晋升批七，基线 8f0d50e1）：`skills/bmad-build/plan-template.md` 六项承重节在位（frozen 块 L23-52、Boundaries L33、I/O L42、Tasks L62、Verification L103、context L15）；`reason` 字面 "human-owned intent — do not modify unless human renegotiates" 逐字一致；五对映射按首验记录 L78 逐项复核。
 
 ## 冒烟记录
 
