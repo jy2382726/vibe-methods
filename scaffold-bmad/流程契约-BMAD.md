@@ -4,7 +4,7 @@
 > 宪法管标准，技能管流程，冲突时宪法优先并报告。本文件不放宽任何宪法义务；对宪法条文的 BMAD
 > 解释仅限第三节"替代执行条款"。实例化自方法库 scaffold-bmad/。
 
-版本：v1.4.0
+版本：v1.5.0
 
 ## 一、定位与优先级
 
@@ -26,7 +26,7 @@
 | 真相源 | 属主 | 载体 | 另一方消费方式 |
 |---|---|---|---|
 | 特性级需求/契约 | BMAD | spec kernel＋companions（memlog 派生，单写者） | 检查单语义经 companion 约定注入（名词表→glossary.md、状态机→state-machines.md、失败模式→failure-modes.md，余并入同类或架构 companion）；Spec Law 与可反驳需求互认 |
-| 任务定义 | BMAD | ticket entry＋plan | DoR 五问/影响面/验证计划经 AGENTS.md 常驻指令约束计划撰写（`context:` 载 docs 路由清单；Boundaries 通道 full 路由专属，见本契约五节路由条） |
+| 任务定义 | BMAD | ticket entry＋plan | DoR 五问/影响面/验证计划经 AGENTS.md 常驻指令约束计划撰写（`context:` 载 docs 路由清单；Boundaries 通道 full 路由专属，见本契约五节路由条；计划起草五核见十节） |
 | 任务级执行进度 | BMAD | plan frontmatter `status`（权威）；board 派生 | 推导表读 status／tickets.toml（纯文件事实） |
 | 项目生命周期阶段 | 推导 | 推导表-BMAD（下文） | 宪法元规则二替代执行（同 SP 先例） |
 | 完成证据 | 共治 | BMAD 门（Matrix Test Audit／Verification 节／step-04 verify-before-verdict）＋vibe 格式 | mark done 前置四元组核验（主张/证据/覆盖/未验证）＋环境四层；三态口径叠加于 Verification |
@@ -126,4 +126,17 @@
 - 新工作走任务卡通道（非计划通道）。
 - BMad 版本不可知（无 BMad 会话）时按 兼容性契约-BMAD.md 基线行版本执行知识层，并在入口标记待重验。
 
-来源：scaffold-bmad 完整链设计稿 v1.3（库 superpowers/design/2026-10-17-scaffold-bmad-完整链设计稿.md）
+## 十、计划起草亲核纪律（五核）
+
+计划定稿前逐项核；命中即必须，未命中的项在计划内写 N/A 并说明理由。五核不新增 I2 承重节，
+分别落位到 plan-template 既有承重节：断言证据→Verification；清单/锚粒度→Tasks & Acceptance；
+成员归属→Boundaries(Always/Never)＋Tasks & Acceptance；前票教训→Plan Change Log/Notes；
+校准源锚→Verification。
+
+1. **断言核（L12）**：计划写“无/零/不存在/仅/只有/唯一”等否定式/唯一性断言，或“X 走 Y 链路/由 Y 承载/只经 Y”等消费面断言前，逐条用 grep 或读码亲核；核对命令或 `文件:行` 证据写入对应 Task 的验证计划。例：写“仓库无第二写入者”前，grep 全部写入口并读码确认；写“X 走 Y 链路”前，读调用链而非凭模块名推断。防：假否定/假唯一/错归因致计划前提失实、漏项或改错落点。
+2. **清单核（L15）**：向共享清理面（同一前缀/目录/清理脚本的成员集合）追加成员时，先核锚粒度（前缀、glob、正则、目录边界）是否覆盖新成员并同步扩锚；列举式修复/盘点清单对全集 grep 二次核，清单条目数与实际命中数对账；能用前缀/glob 覆盖的优先用前缀族，不逐个枚举。例：清理脚本用 `foo-*` 前缀族时，新增 `foo-3` 自动覆盖；若脚本逐个列 `foo-1 foo-2`，必须同步补 `foo-3`，否则漏项。防：锚粒度失配致清理漏项、前缀族误伤或清单不完整。
+3. **归属核（L34）**：清单每成员在写 AC 前逐项标归属三选一——可收敛（本次改）／禁区不动（列禁区与理由）／如实改判（原判断不成立，改口径）；未标归属的成员不得进入 AC。禁区例：宪法块、`_bmad/`、BMad 技能源码、历史记录。防：清单成员撞禁区仍写进 AC，导致越权改动或计划级不可实施而返工。
+4. **前票核（L26）**：起草计划前，回查同域/同蓝本前票的 Plan Change Log（或同等评审台账）中的 BLOCKER/RISK；命中项在计划内显式处置（规避/接受并说明/升级为用户裁定），不得静默忽略；无同域前票记 N/A。防：重复已知 BLOCKER/RISK，二次返工。
+5. **校准核（L48）**：清单类交付物自称“校准版/对账版/全量版”时，逐项标注源锚（`文件:行`/命令输出/URL）；两源合并只能称“合并稿”，不构成校准——每项仍须对源落锚；无源锚的条目不得进入校准清单。防：两源合并冒充校准或清单项无源锚，假校准被当权威。
+
+来源：scaffold-bmad 完整链设计稿 v1.3（库 superpowers/design/2026-10-17-scaffold-bmad-完整链设计稿.md）；十节来源＝superpowers/design/2026-11-07-晋升批二-计划起草亲核纪律-设计稿.md
