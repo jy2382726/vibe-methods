@@ -2,7 +2,7 @@
 
 > 本文件列出桥接层依赖的全部 BMad 接口面不变量；会话开工版本比对与升级重验的规则在此。
 
-版本：v1.4.1
+版本：v1.10.0
 
 ## 依赖不变量清单
 
@@ -31,7 +31,7 @@ v7 正式 release tag（落地即钉）。**已核实（2026-10-16，git ls-remo
 
 （触发与比对法见基线行节 v1.4.1 勘误句——技能清单对 I1 名单核数＋钉定 SHA 对基线行；无 BMad 技能面会话按基线行版本执行知识层并在入口标记待重验。方式是读当前版技能文件核对**语义存在性**，不依赖记忆中的条款文本）：
 
-- V2 读 `skills/bmad-build/plan-template.md`：承重节在位、各节 "Delete … if route is oneshot" 注释在、frontmatter `context:` 字段在，并按映射表逐项核对 vibe 对应物；
+- V2 读 `skills/bmad-build/plan-template.md`：承重节在位、各节 "Delete … if route is oneshot" 注释在、frontmatter `context:` 字段在，并按映射表逐项核对 vibe 对应物；（冻结块批准权威口径见本文件校准注记 2）
 - V3 读 `skills/bmad-build/step-03-implement.md`（"never pre-load and paste"）与 `customize.toml` 的 implementation_handoff（"Load every file listed in its frontmatter `context:`"）；
 - V4 读 `skills/bmad-project-context/`（SKILL.md＋references/template.md）：标记名与 "splice … touches nothing outside them" 条款；
 - V5 读 `docs/customize/customize-bmad.md`＋`skills/bmad-build/customize.toml`：三层合并、sparse、`file:` 引用、append-only；
@@ -46,6 +46,21 @@ v7 正式 release tag（落地即钉）。**已核实（2026-10-16，git ls-remo
 - V12 读 skills/bmad-spec/SKILL.md Frontmatter conventions 节：companions MUST read／sources fully absorbed 且 Downstream does NOT read／adopted 只引用不改写三段原文摘录。
 
 render 薄壳裁定（v1.4.0）：bmad-walkthrough 与 bmad-qa-generate-e2e-tests 的 SKILL.md 为 render_skill.py 薄壳，单读不可审计——V 步核对对象改为渲染产物（冒烟各跑一次渲染核对，见冒烟记录节）；"SKILL.md 为薄壳"本身入冒烟断言（结构变厚即信号）。
+
+## 校准注记（v1.10.0）
+
+### 1. plan 体量区间：中文重案型
+
+BMad plan-template 基线（8f0d50e1）的目标区间为 900–1300 tokens（oneshot 更低），超过 1600 标记 context rot 高风险；该区间按英文轻案型校准。中文重案型因中文 token 密度、I/O & Edge-Case Matrix、硬性门处置节与四元组锚结构性更大，实测 1900–2400（beacon E2 九份 plan 全超限）。校准口径：
+
+- 英文轻案型：900–1300 tokens 目标区间仍适用；超过 1600 为高风险线。
+- 中文／高信息密度重案型：1500–2600 tokens 为适用区间；以承重节完整为先，体量是结果不是目标。
+- 超限处置：先删冗余表述，不删 I2 承重节；仍超限则记 Plan Change Log 说明体量构成。不得以“代行 Keep”替代门审——“代行 Keep”是超限症状，不是授权机制。
+- 计数口径：token 计数工具与近似方法须在 plan 内注明；本节不修改 BMad 源码的区间字面值。区间边界为工程建议，不是实测下界。
+
+### 2. 冻结块批准权威的 I2 映射口径
+
+I2 承重节清单不变：`frozen-after-approval` 块仍在，V2 核对对象不变。非人工点票的批准权威解释归 vibe 侧（`流程契约-BMAD.md` 四节“冻结块批准权威”子节）；人工点票的 `reason` 字面照 BMad 原文。V2 重验时除承重节存在性外，顺带核对 `reason` 字面仍为 `human-owned intent — do not modify unless human renegotiates` 语义；若 BMad 改为门批准语义，按断裂处置重新映射。
 
 ## 断裂处置
 
