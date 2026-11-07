@@ -4,7 +4,7 @@
 > 宪法管标准，技能管流程，冲突时宪法优先并报告。本文件不放宽任何宪法义务；对宪法条文的 BMAD
 > 解释仅限第三节"替代执行条款"。实例化自方法库 scaffold-bmad/。
 
-版本：v1.10.0
+版本：v1.11.0
 
 ## 一、定位与优先级
 
@@ -79,14 +79,21 @@
 
 ### 冻结块批准权威（非人工点票）
 
-plan 的 `frozen-after-approval` 块锁定的是“意图与其批准状态”，锁定者可能是人，也可能是门。**票型判定**：以 plan 的批准路径为准——有 HITL 批准点＝人工点票；无 HITL 批准点＝非人工点票。**硬性门**＝有明确判据、可由会话/子代理执行并留痕的放行检查，不是“某人看过”；Plan Change Log 须记票型依据（人工/门）。批准权威按票型二分：
+plan 的 `frozen-after-approval` 块锁定的是“意图与其批准状态”。**票型判定以 build 路由与批准路径记录为准，不以 ticket 的 `hitl` 字段推导**：
 
-- **人工点票（HITL）**：`reason` 语义照 BMad 原文——human-owned intent，只有用户重谈（renegotiate）可改；会话、子代理与任何门不得代改。
-- **非人工点票（无 HITL 批准点）**：批准权威＝当次硬性门（门放行即批准）。状态分两段：
-  - 转 `ready-for-dev` 之前（draft／切片中）：门可修订 frozen 块，每次修订记 Plan Change Log（改了什么、门依据、放行结论）。
-  - 转 `ready-for-dev` 之后：frozen 块冻结（默认零改动）；确需修订须重新过门并记 Plan Change Log，不得静默改。
-- **判据**：任一 frozen 块改动须能回答三问——改前状态是 draft 还是 ready-for-dev；批准权威是人工还是门；Plan Change Log 条目在哪。三问答不出＝停机类。
-- **边界**：本节不改 BMad plan-template 的 `reason` 字面值（第三方源码，禁区）；只定义 vibe 侧对非人工点票的批准权威解释。I2 承重节清单不变，V2 核对对象不变。
+- **标准 `bmad-build`**：step-02 HALT 存在 → **人工点票**。
+- **项目 customization 以硬性门替代 step-02 HALT** → **非人工点票**；Plan Change Log 首行引用 customization 路径/commit、门判据与放行结论。
+- **`bmad-build-auto`**：使用 `<intent-contract>`，**不适用本节**；如需治理另批。
+
+**人工点票**：`ready-for-dev` 之前按用户输入起草；转 `ready-for-dev` 之后只有用户重谈（renegotiate）可改；会话、子代理与任何门不得代改。
+
+**非人工点票**：转 `ready-for-dev` 之前门可修订 frozen 块，每次修订记 Plan Change Log；转 `ready-for-dev` 之后重新过门并记 Plan Change Log；门判据须在改动前登记并引用改动前 commit，不得由同一作者临场发明判据。
+
+**判据**：任一 frozen 块改动须能回答三问——改前状态是 draft 还是 ready-for-dev；批准权威是人工还是门；Plan Change Log 条目在哪。三问答不出＝停机类。
+
+**边界**：本节是对 `bmad-build` step-02:69 “only the human can change it” 的项目级覆盖，不改 BMad plan-template 的 `reason` 字面；I2 承重节清单不变，V2 核对对象不变；V2 的 `reason` 核对是漂移检测，不是对 vibe 覆盖的验证。
+
+**Plan Change Log**：首行记票型依据（人工／门／不适用）；本节覆盖 plan-template“Empty until the first bad_plan loopback”的默认——票型判定与门修订记录不因无 bad_plan 回环而省略。
 
 ## 五、裁剪与例外
 
