@@ -31,7 +31,7 @@ v7 正式 release tag（落地即钉）。**已核实（2026-10-16，git ls-remo
 
 （触发与比对法见基线行节 v1.4.1 勘误句——技能清单对 I1 名单核数＋钉定 SHA 对基线行；无 BMad 技能面会话按基线行版本执行知识层并在入口标记待重验。方式是读当前版技能文件核对**语义存在性**，不依赖记忆中的条款文本）：
 
-- V2 读 `skills/bmad-build/plan-template.md`：承重节在位、各节 "Delete … if route is oneshot" 注释在、frontmatter `context:` 字段在，并按映射表逐项核对 vibe 对应物；（冻结块批准权威口径见本文件校准注记 2）
+- V2 读 `skills/bmad-build/plan-template.md`：承重节在位、各节 "Delete … if route is oneshot" 注释在、frontmatter `context:` 字段在，并按映射表逐项核对 vibe 对应物。冻结块批准权威口径见本文件校准注记 2。
 - V3 读 `skills/bmad-build/step-03-implement.md`（"never pre-load and paste"）与 `customize.toml` 的 implementation_handoff（"Load every file listed in its frontmatter `context:`"）；
 - V4 读 `skills/bmad-project-context/`（SKILL.md＋references/template.md）：标记名与 "splice … touches nothing outside them" 条款；
 - V5 读 `docs/customize/customize-bmad.md`＋`skills/bmad-build/customize.toml`：三层合并、sparse、`file:` 引用、append-only；
@@ -60,7 +60,7 @@ BMad plan-template 基线（8f0d50e1）的目标区间为 900–1300 tokens（on
 
 ### 2. 冻结块批准权威的 I2 映射口径
 
-I2 承重节清单不变：`frozen-after-approval` 块仍在，V2 核对对象不变。非人工点票的批准权威解释归 vibe 侧（`流程契约-BMAD.md` 四节“冻结块批准权威”子节）；人工点票的 `reason` 字面照 BMad 原文。V2 重验时除承重节存在性外，顺带核对 `reason` 字面仍为 `human-owned intent — do not modify unless human renegotiates` 语义；若 BMad 改为门批准语义，按断裂处置重新映射。
+I2 承重节清单不变：`frozen-after-approval` 块仍在，V2 核对对象不变。非人工点票的批准权威解释归 vibe 侧（`流程契约-BMAD.md` 四节“冻结块批准权威”子节）；人工点票的 `reason` 字面照 BMad 原文。V2 重验时除承重节存在性外，顺带核对 `reason` 字面仍为 `human-owned intent — do not modify unless human renegotiates`、语义未变；若 BMad 改为门批准语义，按断裂处置重新映射。
 
 ## 断裂处置
 
