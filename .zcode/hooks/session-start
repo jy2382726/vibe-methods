@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# SessionStart hook for superpowers — ZCode 工作区适配版。
+# 源物：Claude Code 插件 superpowers 6.3.0 hooks/session-start（兼容性契约
+# 首验 V1-V7 同一版本物；副本见 .claude/skills/，SHA256 同源核验通过）。
+# 适配改动仅一处：输出分支由环境变量探测（CURSOR/CLAUDE_PLUGIN_ROOT/
+# COPILOT_CLI）钉死为 ZCode 消费的顶层 additionalContext 形状——与全局
+# ZCode 版 superpowers 5.1.0 钩子无平台变量时落到的 SDK 标准分支、以及
+# OpenViking ovk_common.emit_context 的输出形状双重印证。
+# 其余逻辑（读 using-superpowers、JSON 转义、EXTREMELY_IMPORTANT 包裹）
+# 与 6.3.0 逐行同源。技能根经 ../skills junction 指向 .claude/skills。
+
+set -euo pipefail
+
+# Determine plugin root directory
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PLUGIN_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+
+# Read using-superpowers content
+using_superpowers_content=$(cat "${PLUGIN_ROOT}/skills/using-superpowers/SKILL.md" 2>&1 || echo "Error reading using-superpowers skill")
+
+# Escape string for JSON embedding using bash parameter substitution.
+# Each ${s//old/new} is a single C-level pass - orders of magnitude
+# faster than the character-by-character loop this replaces.
+escape_for_json() {
+    local s="$1"
+    s="${s//\\/\\\\}"
+    s="${s//\"/\\\"}"
+    s="${s//$'\n'/\\n}"
+    s="${s//$'\r'/\\r}"
+    s="${s//$'\t'/\\t}"
+    printf '%s' "$s"
+}
+
+using_superpowers_escaped=$(escape_for_json "$using_superpowers_content")
+session_context="<EXTREMELY_IMPORTANT>\nYou have superpowers.\n\n**Below is the full content of your 'superpowers:using-superpowers' skill - your introduction to using skills. For all other skills, use the 'Skill' tool:**\n\n${using_superpowers_escaped}\n</EXTREMELY_IMPORTANT>"
+
+# ZCode 消费 SDK 标准顶层 additionalContext（fail-close 无：本脚本读不到
+# 技能时仍会注入错误占位文本，与 6.3.0 上游行为一致，不静默吞掉）。
+printf '{\n  "additionalContext": "%s"\n}\n' "$session_context" | cat
+
+exit 0
