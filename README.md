@@ -33,7 +33,7 @@ SP 模式的语义裁决见实例化后的 流程契约.md；插件升级比对�
 为 scaffold-sp/ 同源副本，宪法块真相源仍在根 AGENTS.md 前块）。同源与计数校验（库根执行）：
 `for f in 流程契约.md 兼容性契约.md; do diff "$f" "scaffold-sp/$f" || exit 1; done; for f in 计划模板.md 设计稿检查单.md; do diff "templates/$f" "scaffold-sp/templates/$f" || exit 1; done`
 `ls scaffold-bmad/_bmad-custom-启动集/ | wc -l   # 期望 26（启动集为复制件非映射件）`
-`grep -l "必报集＝宪法级修复行" README.md AGENTS.md CLAUDE.md 00-项目入口.md scaffold-sp/AGENTS.md scaffold-sp/CLAUDE.md scaffold-bmad/AGENTS.md scaffold-bmad/CLAUDE.md | wc -l   # 期望 8（授权项 A 执行后为 10，含两模板入口）`
+`grep -l "必报集＝宪法级修复行" README.md AGENTS.md CLAUDE.md 00-项目入口.md scaffold-sp/AGENTS.md scaffold-sp/CLAUDE.md scaffold-bmad/AGENTS.md scaffold-bmad/CLAUDE.md scaffold-sp/00-项目入口.md scaffold-bmad/00-项目入口.md | wc -l   # 期望 10（含两模板入口）`
 
 ## 二、实例化步骤：复制面与落位表
 
