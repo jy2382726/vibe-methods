@@ -4,7 +4,7 @@
 > 宪法管标准，技能管流程，冲突时宪法优先并报告。本文件不放宽任何宪法义务；对宪法条文的 BMAD
 > 解释仅限第三节"替代执行条款"。实例化自方法库 scaffold-bmad/。
 
-版本：v1.19.0
+版本：v1.20.0
 
 ## 一、定位与优先级
 
@@ -94,6 +94,10 @@ plan 的 `frozen-after-approval` 块锁定的是“意图与其批准状态”�
 **边界**：本节是对 `bmad-build` step-02:69 “only the human can change it” 的项目级覆盖，不改 BMad plan-template 的 `reason` 字面；I2 承重节清单不变，V2 核对对象不变；V2 的 `reason` 核对是漂移检测，不是对 vibe 覆盖的验证。
 
 **Plan Change Log**：首行记票型依据（人工／门／不适用）；本节覆盖 plan-template“Empty until the first bad_plan loopback”的默认——票型判定与门修订记录不因无 bad_plan 回环而省略。
+
+**冻结块 renegotiate 解释权（实施期/起草后）**：段授权（非人工点票）语境下，renegotiate 允许当值行使，三要件缺一即停——Plan Change Log 留痕＋改动理由（同源授权/意图零变）＋收官呈报（收官摘要向用户呈报当值改动）。本条固化 A1.6/A1.8 实践（2026-11-17 两例由本条款追认合规）。
+
+**Never/冻结条款验收现场突破三要件（验收时点）**：验收现场突破 Never 或冻结条款须经用户明示授权，三要件缺一即违规——用户明示授权留痕＋改动清单入 Plan Change Log＋重验档补全（verify 全绿＋用户复测）。与上条场景互斥：验收现场突破≠实施期当值行使，两场景不得混同适用（LEDGER 行 29＋行 44 并案）。
 
 ## 五、裁剪与例外
 
