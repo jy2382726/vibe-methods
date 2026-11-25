@@ -88,24 +88,24 @@ delivery:
   内容落条为准；当值会话不直接调 memlog.py 写 ceremony workspace——单写者维持）；项目级新决策
   由当值会话回写决策卡，仪式技能不写 vibe 文件面。
 - 入口无状态字段：宪法元规则二与开工范式"入口状态机"节的状态判定机制一律以 流程契约-BMAD.md
-  推导表替代执行；入口四边界＝spec 定稿／plan 转 ready-for-dev／mark done／交接卡创建；
+  推导表替代执行；入口写入时机＝spec 定稿／epic 收口／交接卡创建（ticket 级的 plan 转 ready-for-dev 与 mark done
+  不写入口，票级进度以 plan status 为准）；
   探索期（决策卡初版后至 spec 落盘前）推导状态＝AWAITING_REQUIREMENTS（已知限制③：
   接手规则＝经 hub 续跑仪式链，不重开开工访谈）。
 - 特性级需求归 BMad spec 体系（spec-* 文件夹，memlog 派生）；vibe 语义契约五件套经 companion
-  约定注入；非计划通道（spike/bounded/三行最小卡）走项目根任务卡，照便携口径。
+  约定注入；非计划通道（spike/bounded/三行最小卡）走项目根任务卡，照便携口径；计划通道票
+  由 plan 承载三行最小卡三要素与例外（oneshot 票照五节路由条退化承载；例外记 Plan Change Log），不另建任务卡。
 - 计划期把宪法阶段路由命中的 docs/ 文件清单写入 plan frontmatter `context:` 字段；
   R2 触发的非局部修改钉 `route = "full"`。
 - 计划起草亲核纪律：计划定稿前按 流程契约-BMAD.md 十节“五核”逐项核（结构化留痕＋机检三点：五项在 plan 承重节内留痕或标 N/A，断言＝五项关键词各 ≥1）（断言核：关于既有代码的事实断言——否定式/唯一性/消费面与正向事实——逐条亲核，留痕写核对命令与命中行并写入对应 Task 的验证计划；清单核：共享面锚粒度＋同步扩锚＋全集 grep 对账；归属核：清单成员×禁区三分类，未标归属不得写 AC；前票核：同域/同蓝本 Plan Change Log 的 BLOCKER/RISK 回查并显式处置；校准核：逐项对源，两源合并不构成校准），落位沿用 plan-template 既有承重节，不新增 I2 承重节；未命中的项写 N/A 并说明理由；详见十节，勿以本括号为完整清单。
 - 计划冻结与体量：非人工点票的 frozen 块在 ready-for-dev 前可经硬性门修订、转 ready 后冻结，
-  修订记 Plan Change Log；中文重案型 plan 体量观测区间 wc -m 12000–18000（英文轻案型 tokens 口径见校准注记节），
-  超限先删冗余不删 I2 承重节。体量字段权威时点＝批准定稿时（转 ready-for-dev／人工批准）；
-  此后追加（mark done／完成记录行）不计入、不回写；收尾终检＝字段在位断言＋完成记录行旁收口观测行
-  （现树 wc -m 值）。route＝oneshot 票：五核走 N/A 声明位（未命中项逐项标 N/A＋一句理由，
-  「oneshot 精简形」为合法理由之一；命中项照常亲核留痕——route 不豁免义务；声明位落 plan
-  既有节 Verification 内）；体量走豁免三要件（route 字段值＋显式「oneshot 体量豁免」字样＋一句理由）。
-  条款见 流程契约-BMAD.md 五节＋兼容性契约-BMAD.md 校准注记。
+  修订记 Plan Change Log；体量超出 BMad plan-template 自带提示时先删冗余不删 I2 承重节。plan 头记 wc -m 值
+  ＋计数法声明（观测值，不设区间与门槛）；权威时点＝批准定稿时（转 ready-for-dev／人工批准），
+  此后追加不计入、不回写。route＝oneshot 票：五核走 N/A 声明位（未命中项逐项标 N/A＋一句理由，
+  「oneshot 精简形」为合法理由之一；命中项照常亲核留痕——route 不豁免义务；声明位落 plan 既有节
+  Verification 内）。条款见 流程契约-BMAD.md 五节＋兼容性契约-BMAD.md 校准注记。
   冻结块 renegotiate 解释权与 Never 验收现场突破三要件（两场景分立）见 流程契约-BMAD.md 四节「冻结块批准权威」分立条款。
-- mark done 前置完成声明四元组核验（主张/证据/覆盖/未验证）＋环境四层；step-05 摘要按四元组口径。verify 取证的轮次按防假通过③「验证分层与成本预算」。
+- mark done 前置完成声明四元组核验（主张/证据/覆盖/未验证）＋环境四层；四元组与环境四层在 plan 内写一次（Verification 节或完成记录行），step-05 摘要一句指向该处、不重写（白话摘要照附）。verify 取证的轮次按防假通过③「验证分层与成本预算」。
 - 软引用降级（通用）：任何技能引用未装件时禁静默跳过——报告缺口，出路三选一（已装等价路径经
   hub 重路由／经批准补装／记问题登记卡）；条款全文见 流程契约-BMAD.md 五节。
 - 会话开工比对＝`ls .claude/skills/` 清单对 兼容性契约-BMAD.md I1 名单核数＋安装/升级记录的
