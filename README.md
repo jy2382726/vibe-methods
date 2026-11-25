@@ -35,6 +35,14 @@ SP 模式的语义裁决见实例化后的 流程契约.md；插件升级比对�
 `ls scaffold-bmad/_bmad-custom-启动集/ | wc -l   # 期望 26（启动集为复制件非映射件）`
 `grep -l "必报集＝宪法级修复行" README.md AGENTS.md CLAUDE.md 00-项目入口.md scaffold-sp/AGENTS.md scaffold-sp/CLAUDE.md scaffold-bmad/AGENTS.md scaffold-bmad/CLAUDE.md scaffold-sp/00-项目入口.md scaffold-bmad/00-项目入口.md | wc -l   # 期望 10（含两模板入口）`
 `sed -n '/\*\*待办清单\*\*/,/^\*\*观察池/p' 00-项目入口.md | grep -c "^[0-9]\."   # 期望 ≤5（批十七：待办清单封顶）`
+`LC_ALL=C.UTF-8 wc -m < 00-项目入口.md   # 字节上限（批二十三）：期望 ≤6000；以下三行为分块上限，输出 MISSING 或条目数 0 即红`
+`LC_ALL=C.UTF-8 awk 'index($0,"最后写入时间")==1{print length($0)+1; f=1} END{if(!f)print "MISSING"}' 00-项目入口.md   # 期望 ≤300（最后写入时间行）`
+`LC_ALL=C.UTF-8 awk 'index($0,"**当前状态**")==1{f=1} f&&!NF{exit} f{n++; t+=length($0)+1} END{print (n?t:"MISSING")}' 00-项目入口.md   # 期望 ≤1200（当前状态段）`
+`LC_ALL=C.UTF-8 awk 'index($0,"**观察池**")==1{f=1;next} index($0,"**批次历史**")==1{f=0} f{ if(index($0,"- ")==1){ if(k&&((s&&length(t)>150)||(!s&&length(t)>500)))o++; t=$0; s=(index($0,"- ~~")==1); k++; n++ } else if(NF){ t=t $0; w++ } } END{ if(k&&((s&&length(t)>150)||(!s&&length(t)>500)))o++; print n+0, o+0, w+0 }' 00-项目入口.md   # 期望「N 0 0」（条目数 超限条数 折行数；N≥1）`
+`LC_ALL=C.UTF-8 awk 'length($0)>1000' CHANGELOG.md | wc -l   # 期望 4（存量记名豁免：v1.17.0、v1.19.0、v1.20.0、v1.22.0 四行；新增超千行即红）`
+`for f in 流程契约.md scaffold-sp/流程契约.md scaffold-bmad/流程契约-BMAD.md; do LC_ALL=C.UTF-8 wc -m < "$f"; done   # 期望三行输出，依次 ≤6000、≤6000、≤14000`
+`test ! -f 交接卡.md || LC_ALL=C.UTF-8 wc -m < 交接卡.md   # 期望 ≤4000（无交接卡时无输出）`
+`locale charmap   # 期望 UTF-8；本组命令依赖 UTF-8 区域设置，否则 wc -m 按字节计（假红不假绿）`
 
 ## 二、实例化步骤：复制面与落位表
 
@@ -81,13 +89,15 @@ superpowers 流程模式的复制面与落位见上表；其余实例化规则�
 ### BMAD 完整链升级（v1.x 骑乘实例 → 当前库版本）
 > 版本无关口径：以两契约"版本："行与库 `CHANGELOG.md` 为准（as-of 语义见库 `PROMOTION.md`）；必报集＝宪法级修复行 ∪（影响面为共享或含 BMAD 的行），其余按需（完整谓词见库 `PROMOTION.md`）。
 1. 复制库 `scaffold-bmad/流程契约-BMAD.md`、`兼容性契约-BMAD.md`（规则页）、`兼容性契约-BMAD-证据归档.md`（无版本行，随规则页同步复制；当前对应 v1.12.0）覆盖项目同名件——项目侧既有契约内的首验/冒烟证据段先并入归档文件再覆盖，防证据丢失；
-2. 更新 AGENTS.md：块2 参数卡计数行改 I1-I12、块3 偏好声明整块替换为库当前版（版本见 `兼容性契约-BMAD.md` 版本行；标记内 bmad-project-context 块与项目自填字段保留）；CLAUDE.md 同步镜像；
+2. 更新 AGENTS.md：块2 参数卡计数行改 I1-I12、块3 偏好声明整块替换为库当前版（整块替换，不按任何契约版本行判定是否更新——块3 无独立版本行，每次执行本清单全量替换；标记内 bmad-project-context 块与项目自填字段保留）；CLAUDE.md 同步镜像；
 3. 复制库 `scaffold-bmad/_bmad-custom-启动集/` 新增 24 件 toml 至 `_bmad/custom/`（既有
    bmad-build/bmad-build-auto 保留，合计 26 件）；
-4. 补装 21 技能＋1 模块（33 项全名单＝兼容性契约-BMAD.md I1 行）：`npx -y skills add
-   bmad-code-org/BMAD-METHOD --skill bmad-product-brief …`（逐件或批量，装后 `ls .claude/skills/`
-   对名单核数）（钉基线安装：skills CLI 无 ref 旗标，克隆检出基线 SHA 后本地路径安装——
-   命令形态见 兼容性契约-BMAD-证据归档.md 冒烟记录节偏差①）；
+4. 补装 21 技能＋1 模块（33 项全名单＝兼容性契约-BMAD.md I1 行）：**必须钉基线安装**——skills CLI
+   无 ref 旗标，先克隆并检出 `兼容性契约-BMAD.md` 基线行所载 SHA，再以本地路径安装（命令形态见
+   兼容性契约-BMAD-证据归档.md 冒烟记录节偏差①）；装后 `ls .claude/skills/` 对名单核数。
+   **不得**直接 `npx -y skills add bmad-code-org/BMAD-METHOD --skill …`（装的是远端默认分支）：
+   2026-11-25 实查远端 main 已偏离基线——I1 名单 6 项被取代、其余 27 项路径改为 `skills/<模块>/<技能>/`、
+   render 输出契约已变，装到即与块3、流程契约-BMAD、启动集不匹配；
 5. 开工比对：`ls .claude/skills/` 对兼容契约 I1 名单核数＋安装/升级记录钉定 SHA 对基线行
    （BMad v7 无 bmad CLI——v1.4.1 勘误），不一致先跑 V1-V12 重验；
 6. 升级后按新偏好声明续跑：探索期状态＝AWAITING_REQUIREMENTS，经 hub 续跑仪式链不重开访谈；
