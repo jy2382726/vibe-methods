@@ -2,7 +2,7 @@
 
 > 本文件列出桥接层依赖的全部 BMad 接口面不变量；会话开工版本比对与升级重验的规则在此。
 
-版本：v1.19.0
+版本：v1.23.0
 
 ## 依赖不变量清单
 
@@ -31,14 +31,14 @@ v7 正式 release tag（落地即钉）。**已核实（2026-10-16，git ls-remo
 
 （触发与比对法见基线行节 v1.4.1 勘误句——技能清单对 I1 名单核数＋钉定 SHA 对基线行；无 BMad 技能面会话按基线行版本执行知识层并在入口标记待重验。方式是读当前版技能文件核对**语义存在性**，不依赖记忆中的条款文本）：
 
-- V2 读 `skills/bmad-build/plan-template.md`：承重节在位、各节 "Delete … if route is oneshot" 注释在、frontmatter `context:` 字段在，并按映射表逐项核对 vibe 对应物。冻结块批准权威口径见本文件校准注记 2。
+- V2 读 `skills/bmad-build/plan-template.md`：承重节在位、各节 "Delete … if route is oneshot" 注释在、frontmatter `context:` 字段在，并按映射表逐项核对 vibe 对应物；任务卡的替代执行（流程契约-BMAD 三节）所依赖的 Intent、Plan Change Log、Implementation Notes 节同核在位。冻结块批准权威口径见本文件校准注记 2。
 - V3 读 `skills/bmad-build/step-03-implement.md`（"never pre-load and paste"）与 `customize.toml` 的 implementation_handoff（"Load every file listed in its frontmatter `context:`"）；
 - V4 读 `skills/bmad-project-context/`（SKILL.md＋references/template.md）：标记名与 "splice … touches nothing outside them" 条款；
 - V5 读 `docs/customize/customize-bmad.md`＋`skills/bmad-build/customize.toml`：三层合并、sparse、`file:` 引用、append-only；
 - V6 读 `tools/ticket-tree-rules.md`：状态权威条件句、"No skill moves a ticket past built"、done 由 `tickets.py mark`；
 - V7 核源码树 `skills/bmad/scripts/` 两脚本存在＋`skills/bmad-build/SKILL.md` HALT 单行契约；
 - V8 读 `skills/bmad-spec/SKILL.md`：memlog canonical／derived／single writer 三条款；
-- V9 读 `skills/bmad-build/step-04-review.md`（Verify the finding's claim／Render exactly one verdict）＋`step-03-implement.md` Matrix Test Audit（"did not run … counts as missing"）。
+- V9 读 `skills/bmad-build/step-04-review.md`（Verify the finding's claim／Render exactly one verdict）＋`step-03-implement.md` Matrix Test Audit（"did not run … counts as missing"）。并核 step-04 仍不调用 bmad-code-review（流程契约-BMAD 六节评审工具分界的依据）。
 - V1 机检（命令原文，**于 BMad 源码树根执行**——安装位核对时对 .claude/skills/ 适配路径；期望零 MISSING/NO-DESC 输出）：
   for s in bmad bmad-build bmad-build-auto bmad-spec bmad-ticket bmad-code-review bmad-retrospective bmad-project-context bmad-correct-course bmad-product-brief bmad-prfaq bmad-forge-idea bmad-prd bmad-ux bmad-brainstorming bmad-advanced-elicitation bmad-party-mode bmad-deep-recon bmad-architecture bmad-agent-pm bmad-agent-analyst bmad-agent-architect bmad-agent-ux-designer bmad-agent-dev bmad-review bmad-qa-generate-e2e-tests bmad-eval bmad-customize bmad-toolsmith bmad-walkthrough bmod-core-tools bmod-method bmod-toolsmith; do test -d "skills/$s" || echo "MISSING: $s"; grep -m1 "^description:" "skills/$s/SKILL.md" >/dev/null 2>&1 || echo "NO-DESC: $s"; done; echo V1-DONE
 - V10 按设计稿注入面名单表逐件核对 customize.toml 档位（四档期望值同名单表；pf 计数含注释行判别看 st/agent；命令与完整原文底档＝兼容性契约-BMAD-证据归档.md 首验记录节 v1.4.0 批）；档③ [agent] 注入解析键（--key agent 为预期）一并核并记实际键名；
@@ -49,14 +49,9 @@ render 薄壳裁定（v1.4.0）：bmad-walkthrough 与 bmad-qa-generate-e2e-test
 
 ## 校准注记（v1.10.0）
 
-### 1. plan 体量区间：中文重案型
+### 1. plan 体量：观测值
 
-BMad plan-template 基线（8f0d50e1）的目标区间为 900–1300 tokens（oneshot 更低），超过 1600 标记 context rot 高风险；该区间按英文轻案型校准。中文重案型因中文 token 密度、I/O & Edge-Case Matrix、硬性门处置节与四元组锚结构性更大，实测 1900–2400（beacon E2 九份 plan 全超限）。校准口径：
-
-- 英文轻案型：900–1300 tokens 目标区间仍适用；超过 1600 为高风险线。
-- 中文／高信息密度重案型：1500–2600 tokens 为适用区间；以承重节完整为先，体量是结果不是目标。
-- 超限处置：先删冗余表述，不删 I2 承重节；仍超限则记 Plan Change Log 说明体量构成。不得以“代行 Keep”替代门审——“代行 Keep”是超限症状，不是授权机制。
-- 计数口径：标准计数法钉 wc -m（命令：wc -m < plan 文件，须在 plan 体内量字段声明命令原文）；中文重案型观测区间 12000–18000（对应 1500–2600 tokens 近似；依据＝LEDGER 行26 记载 beacon 侧 E2 实测，库内不可复测，复测归项目侧）。判定四分支：值/声明缺＝红；>18000＝黄记构成说明（承重节永不删）；≤18000＝绿；低于 12000＝绿、字段照填。本节不修改 BMad 源码的区间字面值；区间边界为可复测观测值，非实测下界。（wc -m 口径补于 v1.18.0 批十八）字段权威时点＝批准定稿时（转 ready-for-dev／人工批准）；此后追加（mark done／完成记录行）不计入、不回写，收尾终检＝字段在位断言＋收口观测行（现树 wc -m 值）；route＝oneshot 票不适用本区间，走豁免三要件（route 字段值＋显式「oneshot 体量豁免」字样＋一句理由），不另设独立字符区间（时点与 oneshot 分档补于 v1.19.0 批十九）。
+plan 体量自 v1.23.0 起只作观测，不设区间与门槛：v1.10.0、v1.18.0、v1.19.0 三批区间规则未改变计划体量（beacon 133 份计划中 33 份超旧上限，2026-11-25 实测；库自身批二十二计划 78141 字符按旧规为黄档），按修剪处理，前史见 git 历史与 CHANGELOG v1.23.0 修剪行。保留口径：plan 头记 wc -m 值（命令：wc -m < plan 文件，须在 plan 体内量字段声明计数法）；字段权威时点＝批准定稿时（转 ready-for-dev／人工批准；起草期含门修订，修订后重钉合法；人工点票重谈放行视同新批准时点，复测重钉记 Plan Change Log），此后追加（mark done／完成记录行）不计入、不回写；值或声明缺＝红，收尾终检＝字段在位断言。BMad plan-template 自带的 tokens 提示照上游原文，本节不修改 BMad 源码的区间字面值；体量超出该提示时先删冗余，不删 I2 承重节；不得以“代行 Keep”替代门审。
 
 ### 2. 冻结块批准权威的 I2 映射口径
 
