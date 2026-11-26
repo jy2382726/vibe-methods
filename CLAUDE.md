@@ -72,7 +72,7 @@ quality:
   autonomous_cost_limits: 零成本（本地文档工程）
 delivery:
   allowed_write_scope: 库根与 scaffold/、scaffold-sp/、scaffold-bmad/、docs/、superpowers/ 内文件＋根级卡片与入口
-  prohibited_and_approval_boundaries: 宪法块（AGENTS/CLAUDE 前块）改动须用户明示批准；不改 git 历史；无远程不推送
+  prohibited_and_approval_boundaries: 宪法块（AGENTS/CLAUDE 前块）改动须用户明示批准；不改 git 历史；仓库已配 origin 远程，不推送
 ```
 
 ## 流程偏好声明（superpowers 流程引擎适配）
