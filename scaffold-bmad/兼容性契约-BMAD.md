@@ -2,7 +2,7 @@
 
 > 本文件列出桥接层依赖的全部 BMad 接口面不变量；会话开工版本比对与升级重验的规则在此。
 
-版本：v1.23.0
+版本：v1.24.0
 
 ## 依赖不变量清单
 
@@ -13,7 +13,7 @@
 | I3 | `context:` 语义：实现 agent 自行加载、派发方不得预载粘贴 | 提取/粘贴语义改变 | V3 |
 | I4 | AGENTS.md `bmad:context` 标记机制：splice 只动标记内，标记外保留 | 标记外内容被改写 | V4 |
 | I5 | customize 三层合并（base/team/user）＋sparse 覆盖原则＋`persistent_facts` 支持 `file:` 引用＋数组 append-only | 合并规则改变或 `file:` 失效 | V5 |
-| I6 | ticket 状态权威在 plan frontmatter（repo store 且 plan 存在时）；no skill moves past built；done 由人经 `tickets.py mark` | 状态权威移位或技能越权标 done | V6 |
+| I6 | ticket 状态权威在 plan frontmatter（repo store 且 plan 存在时）；no skill moves past built；done 由人或编排者经 `tickets.py mark`，用户示意票已完成时技能代跑（v1.24.0 转述补全：原句漏编排者分支与代跑句，上游原文见 `tools/ticket-tree-rules.md`「Status」表与「No skill moves a ticket past `built`」句，首验 V6 摘录已载整句；置 `done` 决定权的 vibe 侧加严见 `流程契约-BMAD.md` 四节） | 状态权威移位或技能越权标 done | V6 |
 | I7 | render 层存在（源码树 `skills/bmad/scripts/`＝render_skill.py＋resolve_customization.py；安装位 `{project-root}/_bmad/scripts/`，tickets.py 在 `_bmad/method/scripts/`；**首验对基线版本查源码树路径**）＋HALT 单行 stdout 契约 | 脚本缺失或输出契约变 | V7 |
 | I8 | memlog 派生语义：`spec-{slug}.md` 由 `.memlog.md` 派生、bmad-spec 单写者 | 手改 spec 成合法操作 | V8 |
 | I9 | 审查纪律：step-04 verify-before-verdict（finding 先验证再定 verdict）＋step-03 Matrix Test Audit（覆盖测试"存在但没跑＝缺失"） | 验证义务删除 | V9 |
@@ -35,7 +35,7 @@ v7 正式 release tag（落地即钉）。**已核实（2026-10-16，git ls-remo
 - V3 读 `skills/bmad-build/step-03-implement.md`（"never pre-load and paste"）与 `customize.toml` 的 implementation_handoff（"Load every file listed in its frontmatter `context:`"）；
 - V4 读 `skills/bmad-project-context/`（SKILL.md＋references/template.md）：标记名与 "splice … touches nothing outside them" 条款；
 - V5 读 `docs/customize/customize-bmad.md`＋`skills/bmad-build/customize.toml`：三层合并、sparse、`file:` 引用、append-only；
-- V6 读 `tools/ticket-tree-rules.md`：状态权威条件句、"No skill moves a ticket past built"、done 由 `tickets.py mark`；
+- V6 读 `tools/ticket-tree-rules.md`：状态权威条件句、"No skill moves a ticket past built"、done 由人或编排者经 `tickets.py mark`（"the user, or an orchestrator"）与"用户示意后技能代跑 mark"句（"the skill runs `mark` for them"），以及 `skills/bmad-build/step-01-clarify-and-route.md` 的 build 自身禁令句（"never run `pull` or `mark`"）；
 - V7 核源码树 `skills/bmad/scripts/` 两脚本存在＋`skills/bmad-build/SKILL.md` HALT 单行契约；
 - V8 读 `skills/bmad-spec/SKILL.md`：memlog canonical／derived／single writer 三条款；
 - V9 读 `skills/bmad-build/step-04-review.md`（Verify the finding's claim／Render exactly one verdict）＋`step-03-implement.md` Matrix Test Audit（"did not run … counts as missing"）。并核 step-04 仍不调用 bmad-code-review（流程契约-BMAD 六节评审工具分界的依据）。
