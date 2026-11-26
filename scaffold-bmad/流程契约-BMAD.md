@@ -4,7 +4,7 @@
 > 宪法管标准，技能管流程，冲突时宪法优先并报告。本文件不放宽任何宪法义务；对宪法条文的 BMAD
 > 解释仅限第三节"替代执行条款"。实例化自方法库 scaffold-bmad/。
 
-版本：v1.23.0
+版本：v1.24.0
 
 ## 一、定位与优先级
 
@@ -29,7 +29,7 @@
 | 任务定义 | BMAD | ticket entry＋plan | DoR 五问/影响面/验证计划经 AGENTS.md 常驻指令约束计划撰写（`context:` 载 docs 路由清单；Boundaries 通道 full 路由专属，见本契约五节路由条；计划通道票由 plan 承载三行最小卡与例外，不另建任务卡（三节替代执行）；计划起草五核见十节） |
 | 任务级执行进度 | BMAD | plan frontmatter `status`（权威）；board 派生 | 推导表读 status／tickets.toml（纯文件事实） |
 | 项目生命周期阶段 | 推导 | 推导表-BMAD（下文） | 宪法元规则二替代执行（同 SP 先例） |
-| 完成证据 | 共治 | BMAD 门（Matrix Test Audit／Verification 节／step-04 verify-before-verdict）＋vibe 格式 | mark done 前置四元组核验（主张/证据/覆盖/未验证）＋环境四层；三态口径叠加于 Verification |
+| 完成证据 | 共治 | BMAD 门（Matrix Test Audit／Verification 节／step-04 verify-before-verdict）＋vibe 格式 | mark done 前置四元组核验（主张/证据/覆盖/未验证）＋环境四层；mark done 落位见四节；三态口径叠加于 Verification |
 | 需求探索/立项仪式 | BMAD | ceremony 链 run folder（memlog 派生） | vibe 补强经 persistent_facts 注入（返工四源问句、可反驳需求口径、界面先行三步——触及用户可见面时界面对齐件先于架构与 spec、经项目负责人确认后切票）；界面清单由当值会话写入 vibe 侧载体并被 BMAD 侧工件引用（所有权见二节界面先行注记）；Spec Law rule 5 与可反驳需求互认；触发＝决策卡初版后经 hub 或当值会话推荐入口，产物经 sources:/adopted companions 进 spec |
 | 审查 | BMAD | lenses＋triage | 异源自备提示词仍可选（六节照搬 SP 契约提示词全文）；宪法 lens 属 v2 |
 | 项目级决策 | vibe | 决策卡 | BMAD 无对应物；喂入约定＝档位→prd stakes（demo/内部工具/企业级→hobby/internal/launch）、whole task→仪式首输入首行、单向门→该 run memlog 约束条目（写入主体＝仪式技能，类型词随技能枚举、内容落条为准；当值会话不直接调 memlog.py 写 ceremony workspace——单写者维持）；项目级新决策由当值会话回写决策卡，仪式技能不写 vibe 文件面 |
@@ -73,7 +73,7 @@
 
 ## 四、停机映射
 
-- 完成证据为共治座位（座位表）：BMAD 门（Matrix Test Audit／Verification 节／step-04 verify-before-verdict）＋vibe 格式——mark done 前置四元组核验（主张/证据/覆盖/未验证）＋环境四层，二者在该 plan 内写一次（Verification 节或完成记录行），step-05 摘要一句指向该处、不重写（人读输出规则的白话摘要照附）；三态口径叠加于 Verification 节；verify 取证的轮次按 docs/30-验收/防假通过.md③「验证分层与成本预算」——分层只改各层轮次，Matrix Test Audit 的审计面不变；本票各层轮次与外部依赖层的 INCONCLUSIVE 覆盖行写入 plan Verification 节留痕，收口门补证。
+- 完成证据为共治座位（座位表）：BMAD 门（Matrix Test Audit／Verification 节／step-04 verify-before-verdict）＋vibe 格式——mark done 前置四元组核验（主张/证据/覆盖/未验证）＋环境四层，二者在该 plan 内写一次（Verification 节或完成记录行），step-05 摘要一句指向该处、不重写（人读输出规则的白话摘要照附）；mark done 落位（v1.24.0）与前述核验结果同一次提交完成，另含两件：plan `status` 置 `done`；本票缺口与延期项已显式归票（既有具名票，或经 bmad-ticket 立新票）并在该 plan 留其 ref，deferred-work.md 条目与 plan 内 defer 记录不替代具名票。置 `done` 的决定权在用户（较上游加严）：人工点票经用户确认，非人工点票依事先授予的门批准或段级授权并记 Plan Change Log；由 build 运行之外的当值会话经 `tickets.py mark` 执行（依据见兼容性契约-BMAD I6），脚本无法运行时（仅 repo store）直接置 plan frontmatter、留痕并报告缺口；bmad-build-auto 票不适用；三态口径叠加于 Verification 节；verify 取证的轮次按 docs/30-验收/防假通过.md③「验证分层与成本预算」——分层只改各层轮次，Matrix Test Audit 的审计面不变；本票各层轮次与外部依赖层的 INCONCLUSIVE 覆盖行写入 plan Verification 节留痕，收口门补证。
 - 停机类（不可 ruling 消化）：越权动工、未列影响面动工、未登记 mock、无四元组标完成＝停机类——反射是底线，不是可裁定事项。SP 契约四节的 SDD 四类停机（不可逆／安全敏感／worktree 外副作用／计划全坏）并入同一停机类口径。
 - BLOCKED 用 plan frontmatter `status: blocked` 表达（blocked＝叶级挂起仍属实施；项目级 PAUSED 由交接卡独占）。
 - ruling 记 Plan Change Log／Review Triage Log（BMad 自带机制，不引入 SDD 词汇）——SP 契约"ruling 全部记 SDD 台账"条款的 BMAD 去向。
