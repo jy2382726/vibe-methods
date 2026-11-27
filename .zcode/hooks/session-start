@@ -1,26 +1,47 @@
 #!/usr/bin/env bash
 # SessionStart hook for superpowers — ZCode 工作区适配版。
-# 源物：Claude Code 插件 superpowers 6.3.0 hooks/session-start（兼容性契约
-# 首验 V1-V7 同一版本物；副本见 .claude/skills/，SHA256 同源核验通过）。
-# 适配改动仅一处：输出分支由环境变量探测（CURSOR/CLAUDE_PLUGIN_ROOT/
-# COPILOT_CLI）钉死为 ZCode 消费的顶层 additionalContext 形状——与全局
-# ZCode 版 superpowers 5.1.0 钩子无平台变量时落到的 SDK 标准分支、以及
-# OpenViking ovk_common.emit_context 的输出形状双重印证。
-# 其余逻辑（读 using-superpowers、JSON 转义、EXTREMELY_IMPORTANT 包裹）
-# 与 6.3.0 逐行同源。技能根经 ../skills junction 指向 .claude/skills。
+# 源物：superpowers 7.0.2 hooks/session-start（与 兼容性契约.md 基线行同一版本；
+# 技能树副本见 .claude/skills/，逐文件核验见该契约安装位注记）。
+# 适配改动仅一处：输出分支由平台环境变量探测（CURSOR/CLAUDE_PLUGIN_ROOT/
+# COPILOT_CLI/MUSE_PLUGIN_ROOT）钉死为 ZCode 消费的顶层 additionalContext 形状。
+# 其余逻辑（read 内建读 using-superpowers、JSON 转义、EXTREMELY_IMPORTANT 包裹、
+# emit_json 吸收 EPIPE）与 7.0.2 逐行同源。技能根经 ../skills 链接指向
+# .claude/skills。
 
 set -euo pipefail
 
-# Determine plugin root directory
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PLUGIN_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+# Determine plugin root directory.
+# Splits $0 on its last / or \ (run-hook.cmd's cmd half passes a Windows
+# path), with no separator meaning the current directory. This avoids
+# dirname because a SessionStart:startup hook can run with a broken/empty
+# PATH before any PATH-repairing sibling hook in the same startup batch
+# takes effect.
+#
+# No command substitution or pipe runs in this script: each one forks, and a
+# fork costs tens of milliseconds under Git Bash on Windows. The paths stay
+# relative to the current directory, which is all the file read below needs.
+case "$0" in
+  */*|*\\*) SCRIPT_DIR="${0%[/\\]*}" ;;
+  *) SCRIPT_DIR="." ;;
+esac
+PLUGIN_ROOT="${SCRIPT_DIR}/.."
 
-# Read using-superpowers content
-using_superpowers_content=$(cat "${PLUGIN_ROOT}/skills/using-superpowers/SKILL.md" 2>&1 || echo "Error reading using-superpowers skill")
+# Read using-superpowers content with the read builtin (no cat, for the same
+# PATH-independence reason, and no $(< file) subshell). read returns 1 at end
+# of file, hence || true; the loop drops trailing newlines as $(< file) did.
+skill_md="${PLUGIN_ROOT}/skills/using-superpowers/SKILL.md"
+using_superpowers_content="Error reading using-superpowers skill"
+if [ -r "$skill_md" ]; then
+  IFS= read -r -d '' using_superpowers_content < "$skill_md" || true
+  while [[ $using_superpowers_content == *$'\n' ]]; do
+    using_superpowers_content="${using_superpowers_content%$'\n'}"
+  done
+fi
 
 # Escape string for JSON embedding using bash parameter substitution.
 # Each ${s//old/new} is a single C-level pass - orders of magnitude
-# faster than the character-by-character loop this replaces.
+# faster than the character-by-character loop this replaces. The result
+# goes to a variable instead of stdout, so no $(...) subshell is needed.
 escape_for_json() {
     local s="$1"
     s="${s//\\/\\\\}"
@@ -28,14 +49,21 @@ escape_for_json() {
     s="${s//$'\n'/\\n}"
     s="${s//$'\r'/\\r}"
     s="${s//$'\t'/\\t}"
-    printf '%s' "$s"
+    using_superpowers_escaped="$s"
 }
 
-using_superpowers_escaped=$(escape_for_json "$using_superpowers_content")
+escape_for_json "$using_superpowers_content"
 session_context="<EXTREMELY_IMPORTANT>\nYou have superpowers.\n\n**Below is the full content of your 'superpowers:using-superpowers' skill - your introduction to using skills. For all other skills, use the 'Skill' tool:**\n\n${using_superpowers_escaped}\n</EXTREMELY_IMPORTANT>"
 
-# ZCode 消费 SDK 标准顶层 additionalContext（fail-close 无：本脚本读不到
-# 技能时仍会注入错误占位文本，与 6.3.0 上游行为一致，不静默吞掉）。
-printf '{\n  "additionalContext": "%s"\n}\n' "$session_context" | cat
+# ZCode 消费 SDK 标准顶层 additionalContext。emit_json 吸收 EPIPE（上游 7.0.2
+# 为 Windows＋Git Bash 下 harness 提前关闭 stdout 所修）；读不到技能时注入错误
+# 占位文本，不静默吞掉（与上游行为一致）。
+emit_json() {
+  trap '' PIPE
+  # shellcheck disable=SC2059 # every caller passes a literal format string
+  printf "$@" 2>/dev/null || true
+}
+
+emit_json '{\n  "additionalContext": "%s"\n}\n' "$session_context"
 
 exit 0
