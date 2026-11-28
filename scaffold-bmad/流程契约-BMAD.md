@@ -4,7 +4,7 @@
 > 宪法管标准，技能管流程，冲突时宪法优先并报告。本文件不放宽任何宪法义务；对宪法条文的 BMAD
 > 解释仅限第三节"替代执行条款"。实例化自方法库 scaffold-bmad/。
 
-版本：v1.24.0
+版本：v1.28.0
 
 ## 一、定位与优先级
 
@@ -31,7 +31,7 @@
 | 项目生命周期阶段 | 推导 | 推导表-BMAD（下文） | 宪法元规则二替代执行（同 SP 先例） |
 | 完成证据 | 共治 | BMAD 门（Matrix Test Audit／Verification 节／step-04 verify-before-verdict）＋vibe 格式 | mark done 前置四元组核验（主张/证据/覆盖/未验证）＋环境四层；mark done 落位见四节；三态口径叠加于 Verification |
 | 需求探索/立项仪式 | BMAD | ceremony 链 run folder（memlog 派生） | vibe 补强经 persistent_facts 注入（返工四源问句、可反驳需求口径、界面先行三步——触及用户可见面时界面对齐件先于架构与 spec、经项目负责人确认后切票）；界面清单由当值会话写入 vibe 侧载体并被 BMAD 侧工件引用（所有权见二节界面先行注记）；Spec Law rule 5 与可反驳需求互认；触发＝决策卡初版后经 hub 或当值会话推荐入口，产物经 sources:/adopted companions 进 spec |
-| 审查 | BMAD | lenses＋triage | 异源自备提示词仍可选（六节照搬 SP 契约提示词全文）；宪法 lens 属 v2 |
+| 审查 | BMAD | lenses＋triage | 异源自备提示词仍可选（提示词全文见本契约六节）；宪法 lens 属 v2 |
 | 项目级决策 | vibe | 决策卡 | BMAD 无对应物；喂入约定＝档位→prd stakes（demo/内部工具/企业级→hobby/internal/launch）、whole task→仪式首输入首行、单向门→该 run memlog 约束条目（写入主体＝仪式技能，类型词随技能枚举、内容落条为准；当值会话不直接调 memlog.py 写 ceremony workspace——单写者维持）；项目级新决策由当值会话回写决策卡，仪式技能不写 vibe 文件面 |
 | mock 登记 | vibe | mock台账 | BMAD 无对应物（R3 落点） |
 | 经验回流 | vibe | 登记卡→LEDGER→PROMOTION | retrospective／record 产出物进登记卡通道单流入库 |
@@ -48,11 +48,11 @@
 
 ## 三、替代执行条款与推导表（含已知限制）
 
-替代执行条款（流程契约必载，声明前置）：BMAD 项目中，宪法元规则二的"00-项目入口.md 当前状态"读作本表推导状态；开工范式.md"入口状态机"节的**状态判定机制（状态表）**由本表取代（同 SP 先例），该节的**节奏约束**（一次只产出一个文档、产完即更新入口）与**本阶段产出**列继续适用，产出按 BMAD 通道映射（“产完即更新入口”按下列写入时机执行）。00-项目入口.md 为瘦入口：现行文档指针＋定长骨架（"下一步"节＝当前状态一段／待办清单≤5／观察池／批次历史指引句，口径句见入口页脚）＋写入者约定，阶段状态不入文件。
+替代执行条款（流程契约必载，声明前置）：BMAD 项目中，宪法元规则二的"00-项目入口.md 当前状态"读作本表推导状态；开工范式.md"入口状态机"节的**状态判定机制（状态表）**由本表取代（同 SP 先例），该节的**节奏约束**（一次只产出一个文档、产完即更新入口）、**过渡步条款**与**本阶段产出**列继续适用，产出按 BMAD 通道映射（“产完即更新入口”按下列写入时机执行）。00-项目入口.md 为瘦入口：现行文档指针＋定长骨架（"下一步"节＝当前状态一段／待办清单≤5／观察池／批次历史指引句，口径句见入口页脚）＋写入者约定，阶段状态不入文件。
 
 **任务卡的替代执行（v1.23.0）**：任务定义按通道分治（座位表“任务定义”行，同 SP 流程契约通道制）。计划通道（有 plan 的票）：宪法边界节“动工前若无任务卡，先建三行最小卡（目标/影响面/验证方式）”由 plan 承载——目标＝Intent，影响面＝Boundaries & Constraints 与 Tasks & Acceptance，验证方式＝Verification；route＝oneshot 票照五节路由条退化承载（AGENTS.md 常驻指令＋Verification 节），同样视同承载。承载不在位（full 票三节缺任一）仍须先补齐 plan 或建卡，不得无承载动工。例外四要素（规则／理由／风险／补偿）记该 plan 的 Plan Change Log；vibe 条款（宪法边界节、裁剪指南、开工范式、变更与回滚、代码规则、数据正确性、AI应用规则、本契约）凡称“任务卡例外节”处，计划通道票一律读作此处；执行期记录落 Implementation Notes。非计划通道（spike／bounded／三行最小卡）照旧走项目根任务卡，照便携口径。
 
-入口写入时机（v1.23.0）：spec 定稿（`spec-{slug}.md` 落盘）、epic 收口（该 spec 下全部叶 done 或显式弃置）、交接卡创建，三项必写；项目自设段级授权批次的可在段边界加写。ticket 级的 plan 转 `ready-for-dev` 与 mark done 不写入口——票级进度权威＝plan frontmatter `status`，入口指针行只列 initiative／spec 级。唯一写入者＝当值会话（BMAD 无 SDD 控制者概念），与 SP 模式先例同。
+入口写入时机（v1.23.0）：spec 定稿（`spec-{slug}.md` 落盘）、epic 收口（该 spec 下全部叶 done 或显式弃置）、交接卡创建，三项必写；项目自设段级授权批次的可在段边界加写。ticket 级的 plan 转 `ready-for-dev` 与 mark done 不写入口——票级进度权威＝plan frontmatter `status`，入口指针行只列 initiative／spec 级。唯一写入者＝当值会话（BMAD 无执行控制者概念），与 SP 模式先例同。
 
 判定规则：**自上而下取首个成立的行**（信号全部文件化，工具中立）；接手会话照交接卡核验现场后清除"残留"首行的暂停标记，状态即离开 PAUSED。
 
@@ -61,7 +61,7 @@
 | 交接卡存在且"残留"首行标暂停 | PAUSED | 交接卡说明 |
 | （存在未结 spec，或存在 `status: draft` 的 plan）**且无活动 plan**。未结 spec＝`spec-*/` 目录存在（其内 `spec-{slug}.md` 为核），且其父目录子树内无 status ∈ {ready-for-dev, in-progress, in-review, built, blocked, done} 的 `*-plan.md`——draft／dropped 不算开工，覆盖"已切片未开工"与"全部叶被弃"情形 | PLANNING | 开工范式、裁剪指南 |
 | 活动计划：任一 `*-plan.md` status ∈ {ready-for-dev, in-progress, in-review, built, blocked}（blocked＝叶级挂起仍属实施；项目级 PAUSED 由交接卡独占） | IMPLEMENTING | ＝各活动 plan `context:` 清单**并集** ∪ 在工任务卡命中 |
-| 在工任务卡（非计划通道：spike／bounded／三行最小卡，照便携口径） | IMPLEMENTING | ＝便携口径主要路由行（代码规则/数据正确性/AI应用规则） |
+| 在工任务卡（非计划通道：spike／bounded／三行最小卡，照便携口径） | IMPLEMENTING | ＝便携口径主要路由行（开工范式「入口状态机」节 IMPLEMENTING 行所列） |
 | 存在 `status: done` 的 plan，且无活动 plan、无 draft plan、无未结 spec | DELIVERED | 防假通过 |
 | 无 spec-\*、无任何 plan、无在工任务卡 | AWAITING_REQUIREMENTS | 开工范式、裁剪指南 |
 
@@ -74,12 +74,12 @@
 ## 四、停机映射
 
 - 完成证据为共治座位（座位表）：BMAD 门（Matrix Test Audit／Verification 节／step-04 verify-before-verdict）＋vibe 格式——mark done 前置四元组核验（主张/证据/覆盖/未验证）＋环境四层，二者在该 plan 内写一次（Verification 节或完成记录行），step-05 摘要一句指向该处、不重写（人读输出规则的白话摘要照附）；mark done 落位（v1.24.0）与前述核验结果同一次提交完成，另含两件：plan `status` 置 `done`；本票缺口与延期项已显式归票（既有具名票，或经 bmad-ticket 立新票）并在该 plan 留其 ref，deferred-work.md 条目与 plan 内 defer 记录不替代具名票。置 `done` 的决定权在用户（较上游加严）：人工点票经用户确认，非人工点票依事先授予的门批准或段级授权并记 Plan Change Log；由 build 运行之外的当值会话经 `tickets.py mark` 执行（依据见兼容性契约-BMAD I6），脚本无法运行时（仅 repo store）直接置 plan frontmatter、留痕并报告缺口；bmad-build-auto 票不适用；三态口径叠加于 Verification 节；verify 取证的轮次按 docs/30-验收/防假通过.md③「验证分层与成本预算」——分层只改各层轮次，Matrix Test Audit 的审计面不变；本票各层轮次与外部依赖层的 INCONCLUSIVE 覆盖行写入 plan Verification 节留痕，收口门补证。
-- 停机类（不可 ruling 消化）：越权动工、未列影响面动工、未登记 mock、无四元组标完成＝停机类——反射是底线，不是可裁定事项。SP 契约四节的 SDD 四类停机（不可逆／安全敏感／worktree 外副作用／计划全坏）并入同一停机类口径。
+- 停机类（不可 ruling 消化）：越权动工、未列影响面动工、未登记 mock、无四元组标完成＝停机类——反射是底线，不是可裁定事项。不可逆／安全敏感／worktree 外副作用／计划全坏四类风险动作并入同一停机类口径。
 - BLOCKED 用 plan frontmatter `status: blocked` 表达（blocked＝叶级挂起仍属实施；项目级 PAUSED 由交接卡独占）。
-- ruling 记 Plan Change Log／Review Triage Log（BMad 自带机制，不引入 SDD 词汇）——SP 契约"ruling 全部记 SDD 台账"条款的 BMAD 去向。
+- ruling 记 Plan Change Log／Review Triage Log（BMad 自带机制，不引入 SDD 词汇）。
 - 关键依赖不可用→BLOCKED；关键验证无法完成→完成声明记 INCONCLUSIVE（不得标 PASS）。
-- SP 契约"SDD 不可用降级"条款的 BMAD 去向：bmad-build 无子代理时直接实现（SKILL 自带 fallback）。
-- SP 契约 SDD Finish 复核（"Rulings I made"交用户复核）的 BMAD 去向：由 mark done 四元组核验承接。
+- 降级（无子代理的 harness）：bmad-build 无子代理时直接实现（SKILL 自带 fallback）。
+- 收官 ruling 复核（"Rulings I made"交用户复核）：由 mark done 四元组核验承接。
 
 ### 冻结块批准权威（非人工点票）
 
