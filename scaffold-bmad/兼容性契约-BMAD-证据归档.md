@@ -2861,3 +2861,153 @@ A9：外层根在位时的解析列表原文如下——外层根的引用被锚
 
 **取证口径**：`python -I -X utf8 <沙箱>\scripts\smoke_t0.py <步> --round r1|r2`（步＝a1 a2 a4 a5 a6 a7 a8 a9）；每步全量落 `<沙箱>\logs\<轮>\<步>-<序号>.log`（命令行、cwd、退出码、stdout、stderr，不覆盖旧档）；改现场的步骤 try/finally 恢复并核 sha256；判分 `judge.py` 先比两轮 summary 逐字节、再逐键对预期，读数缺失即 INCONCLUSIVE。
 
+## BMAD v7.2.1 重跑记录（2026-12-07，沙箱）
+
+**缘起**：库主 2026-12-07 裁定「1、取 v7.2.1。」——重钉目标版本由 v7.2.0 改取 v7.2.1。上一节「未验证项」里的「v7.2.1 下未实跑」与附带观察③末句自此销账：按同一定义在新沙箱把 T0 重跑一遍，并与上一节读数比对。
+
+**环境与口径**：新沙箱 `C:\Users\jy238\AppData\Local\Temp\vibe-bmad-v721-smoke-20261207\`（记作 `<S2>`），与上一节沙箱互不接触；比对用快照取自 v7.2.1 源码包抽出的 `skills/` 目录（只读）。驱动脚本 `smoke_t0.py` 与上一节是同一份，只改快照目录一处；判分脚本 `judge.py` 只改标签与版本号取值。预期值与预测文件沿用上一节、未重订（预测文件两沙箱 sha256 相同：`cba6da3d0f0105a016a27f4a5f510146f61140b1b0d867485555de3d68ba2e2b`）。差异原文（`diff` 输出，逐字；左为上一节脚本，右为本节脚本）：
+
+```
+27c27,28
+< SNAP = Path(r'C:\Users\jy238\AppData\Local\Temp\vibe-bmad-v720-20261206\src-v720\skills')
+---
+> assert os.environ.get('SMOKE_SNAP'), 'SMOKE_SNAP (snapshot skills dir) required'
+> SNAP = Path(os.environ['SMOKE_SNAP'])
+```
+
+```
+125a126,127
+>     TAG = os.environ.get('SMOKE_TAG') or 'v7.2.0'
+>     VER = TAG.lstrip('v')
+135c137
+<         pinned_ok += int('Source: https://github.com/bmad-code-org/BMAD-METHOD.git @ v7.2.0 (skills/%s)' % m in t)
+---
+>         pinned_ok += int('Source: https://github.com/bmad-code-org/BMAD-METHOD.git @ %s (skills/%s)' % (TAG, m) in t)
+138c140
+<     out.append('J|S1|%s|install_rc_ok=%d/5 source_pinned_v720=%d/5 skills_total=%s|' % (s1_state, rc_ok, pinned_ok, srow.get('total', 'ABSENT')))
+---
+>     out.append('J|S1|%s|tag=%s install_rc_ok=%d/5 source_pinned=%d/5 skills_total=%s|' % (s1_state, TAG, rc_ok, pinned_ok, srow.get('total', 'ABSENT')))
+149c151
+<             mods5 = len([m for m in d.get('modules', []) if m.get('version') == '7.2.0'])
+---
+>             mods5 = len([m for m in d.get('modules', []) if m.get('version') == VER])
+154c156
+<     out.append('J|S2|%s|status_reads=%d setup_rc=%s first_status_bmad_exists=%s modules_720_in_last_status=%d|' % (
+---
+>     out.append('J|S2|%s|status_reads=%d setup_rc=%s first_status_bmad_exists=%s modules_tag_in_last_status=%d|' % (
+```
+
+四份脚本的 sha256（`sha256sum` 输出逐字；前两份属上一节沙箱，后两份属 `<S2>`）：
+
+```
+13f8ade688c6cdccd9fa80bf6201eec216de92fb354cd85d9d7b19d785e9fa9c */tmp/vibe-bmad-v720-smoke-20261207/scripts/smoke_t0.py
+9f98551a99c508f66cc5586a3e864f8fdbedaa2dfbbb93e44304fe05977cb9b8 */tmp/vibe-bmad-v721-smoke-20261207/scripts/smoke_t0.py
+60b30f4b6a189fbe7d0e6aabfd66872993e2e75f45d8f475e8c333150adc3106 */tmp/vibe-bmad-v720-smoke-20261207/scripts/judge.py
+d39fae7014a87c7088117c56234f372ac2bc57d1374782dc2b46bc72e21e0de7 */tmp/vibe-bmad-v721-smoke-20261207/scripts/judge.py
+```
+
+**环境轮读数**（环境准备脚本整体退出码 0——脚本内任一步非零即中止；以下逐字取自 `<S2>\logs\`：`X|V721-STATUS-*` 三行是脚本按上一节同式、从三份 status 输出生成的摘要行，安装五行是各模块日志的 START／RC／END／Source 行按模块拼接，其余为日志原行）：
+
+```
+ENV START 2026-12-07T12:53:19Z
+ENV END 2026-12-07T12:54:59Z rc=0
+S1|RC: 0 RC: 0 RC: 0 RC: 0 RC: 0
+START: 2026-12-07T12:53:19Z  RC: 0  END: 2026-12-07T12:53:35Z  Source: https://github.com/bmad-code-org/BMAD-METHOD.git @ v7.2.1 (skills/core-tools)
+START: 2026-12-07T12:53:42Z  RC: 0  END: 2026-12-07T12:53:59Z  Source: https://github.com/bmad-code-org/BMAD-METHOD.git @ v7.2.1 (skills/method)
+START: 2026-12-07T12:53:59Z  RC: 0  END: 2026-12-07T12:54:20Z  Source: https://github.com/bmad-code-org/BMAD-METHOD.git @ v7.2.1 (skills/toolsmith)
+START: 2026-12-07T12:54:20Z  RC: 0  END: 2026-12-07T12:54:34Z  Source: https://github.com/bmad-code-org/BMAD-METHOD.git @ v7.2.1 (skills/founder)
+START: 2026-12-07T12:54:34Z  RC: 0  END: 2026-12-07T12:54:49Z  Source: https://github.com/bmad-code-org/BMAD-METHOD.git @ v7.2.1 (skills/creative)
+X|RULES|ok=1 blocks_toml=1 bytes=577 sha256=1b9b3ae5927ce6bcdb9d60ce66666e7642507c7c22a485d329a03f81d12a8439 ids=vibe-constitution-workflow,vibe-constitution-agent
+P|SKILLS|total=31 with_customize=25 without_customize=6
+P|A1|warn_skills=10 names=bmad-creative-agent-director,bmad-founder-agent-advisor,bmad-agent-analyst,bmad-agent-architect,bmad-agent-dev,bmad-agent-pm,bmad-agent-po,bmad-agent-ux-designer,bmad-eval,bmad-toolsmith
+P|A8|with_ref=24 without_ref=7 names=bmad,bmad-customize,bmad-eval,bmad-shard-pro,bmod-core-tools,bmod-method,bmod-toolsmith
+S|SELFTEST|cases=17 pass=17 ok=1
+X|V721-STATUS-1|bmad_exists=False current=False next=bmad setup shared_scripts=missing pending_questions=1 modules=core-tools:7.2.1:current:None source_version=7.2.1
+X|V721-STATUS-2|bmad_exists=True current=False next=bmad setup shared_scripts=current pending_questions=4 modules=core-tools:7.2.1:current:None,creative:7.2.1:current:None,founder:7.2.1:current:None,method:7.2.1:current:None,toolsmith:7.2.1:current:None source_version=7.2.1
+X|V721-STATUS-3|bmad_exists=True current=True next=None shared_scripts=current pending_questions=0 modules=core-tools:7.2.1:current:None,creative:7.2.1:current:None,founder:7.2.1:current:None,method:7.2.1:current:None,toolsmith:7.2.1:current:None source_version=7.2.1
+S|STATUS|rc=0 bmad_dir_exists=0 config_exists=0 json_keys=bmad,bmad_exists,current,custom_gitignore,custom_not_renamed,custom_renames,custom_unused,duplicate_skills,install_offers,missing_module_records,mode,module,modules,next,pending_defaults,pending_questions,problems,retired_skills,scopes,shared_scripts,unmet_recommendations,unmet_requirements
+S|QUESTIONS|rc=0 questions=1 modules=core-tools=1 defaults_all_accepted=1
+S|SETUP|rc=0 answers_used=1 bmad_dir=1 config=1 scripts_dir=1 custom_dir=1 files=14
+S|PLACE|rules_sha_equal_draft=1 rules_sha=1b9b3ae5927c agents_sha=b9abcf746a7b
+S|PROBE|skills=12 with_customize=8 names=bmad,bmad-advanced-elicitation,bmad-brainstorming,bmad-customize,bmad-deep-recon,bmad-facilitate,bmad-forge-idea,bmad-ingest,bmad-party-mode,bmad-review,bmad-shard-pro,bmod-core-tools chk_rc=0 ok=1 error_kinds=[] warn_kinds=[] resolve_rc=0 resolve_ref=1
+S|SKILLS|total=31 with_customize=25 without=6 thin_shells=8 thin=bmad-agent-dev,bmad-agent-po,bmad-build,bmad-build-auto,bmad-code-review,bmad-qa-generate-e2e-tests,bmad-retrospective,bmad-walkthrough same_as_snapshot=56 crlf_only=56 differ=0 no_snapshot=0 redirected_dirs=0
+S|STATUS|rc=0 bmad_dir_exists=1 config_exists=1 json_keys=bmad,bmad_exists,current,custom_gitignore,custom_not_renamed,custom_renames,custom_unused,duplicate_skills,install_offers,missing_module_records,mode,module,modules,next,pending_defaults,pending_questions,problems,retired_skills,scopes,shared_scripts,unmet_recommendations,unmet_requirements
+S|QUESTIONS|rc=0 questions=4 modules=creative=2,founder=1,method=1 defaults_all_accepted=1
+S|SETUP|rc=0 answers_used=1 bmad_dir=1 config=1 scripts_dir=1 custom_dir=1 files=19
+S|STATUS|rc=0 bmad_dir_exists=1 config_exists=1 json_keys=bmad,bmad_exists,current,custom_gitignore,custom_not_renamed,custom_renames,custom_unused,duplicate_skills,install_offers,missing_module_records,mode,module,modules,next,pending_defaults,pending_questions,problems,retired_skills,scopes,shared_scripts,unmet_recommendations,unmet_requirements
+S|PLACE|rules_sha_equal_draft=1 rules_sha=1b9b3ae5927c agents_sha=b9abcf746a7b
+```
+
+**两轮读数**（同一驱动独立跑 r1、r2；判分脚本先比两轮汇总逐字节，再逐键对预期）：
+
+```
+driver_sha256_16=9f98551a99c508f6
+START 2026-12-07T12:55:26Z
+DONE r1 2026-12-07T12:57:12Z
+DONE r2 2026-12-07T12:58:58Z
+END 2026-12-07T12:58:58Z
+J|ROUNDS|equal=1 r1_steps=8 r2_steps=8
+J|A1|PASS|all 9 keys as expected|S|A1|checked=25 ok=25 not_ok=0 error_total=0 rc_nonzero=0 warn_kinds=unmatched-rule-key warn_skills=10 unmatched=10 unmatched_names=bmad-agent-analyst,bmad-agent-architect,bmad-agent-dev,bmad-agent-pm,bmad-agent-po,bmad-agent-ux-designer,bmad-creative-agent-director,bmad-eval,bmad-founder-agent-advisor,bmad-toolsmith
+J|A2|PASS|all 5 keys as expected|S|A2|thin=8 names=bmad-agent-dev,bmad-agent-po,bmad-build,bmad-build-auto,bmad-code-review,bmad-qa-generate-e2e-tests,bmad-retrospective,bmad-walkthrough rc_ok=8 halt=0 ref_counts=bmad-agent-dev=1,bmad-agent-po=1,bmad-build=1,bmad-build-auto=1,bmad-code-review=1,bmad-qa-generate-e2e-tests=1,bmad-retrospective=1,bmad-walkthrough=1 facilitate_rc=0 facilitate_ref=1
+J|A4|PASS|all 7 keys as expected|S|A4|missing_rc=1 missing_ok=0 missing_kinds=missing-file-ref missing_target=AGENTS.md restored_rc=0 restored_ok=1 restored_sha_equal=1
+J|A5|PASS|all 5 keys as expected|S|A5|check_rc=1 check_kinds=invalid-rules resolve_rc=1 resolve_err_has_unsupported_top_level=1 restored_sha_equal=1
+J|A6|PASS|all 15 keys as expected|S|A6|wt_has_bmad=0 wt_has_agents=1 rc1=0 ok1=1 main_rules_in_checked=1 rc2=1 ok2=0 kinds2=missing-file-ref rc3=1 ok3=0 kinds3=missing-file-ref wt_rules_in_checked=1 rc4=0 ok4=1 main_agents_sha_equal=1 cleaned=1
+J|A7|PASS|all 6 keys as expected|S|A7|files=26 with_resolve_ref=2 with_render_ref=2 with_rc=0,0,0 with_ok=1 with_error_kinds= with_warn_total=0 thin_rendered=8 thin_halt_with_old=0 thin_halt_names= removed_resolve_ref=1 removed_render_ref=1 removed_rc=0,0 dir_restored=1
+J|A8|PASS|all 8 keys as expected|S|A8|total=31 with_ref=24 without=7 without_names=bmad,bmad-customize,bmad-eval,bmad-shard-pro,bmod-core-tools,bmod-method,bmod-toolsmith rc_nonzero=6 rc_nonzero_names=bmad,bmad-customize,bmad-shard-pro,bmod-core-tools,bmod-method,bmod-toolsmith neg_with_ref=0 neg_rc_nonzero=6 restored_with_ref=24 restored_equal=1 restored_sha_equal=1
+J|A9|PASS|all 16 keys as expected|S|A9|pre_existing=0 rc1=0 entries1=2 literal1=1 outer_abs1=1 order_abs_first=1 rc2=0 entries2=1 literal2=1 rc3=1 ok3=0 kinds3=missing-file-ref file3_is_outer_rules=1 target3=AGENTS.md rc3b=0 ok3b=1 rc4=0 entries4=1 cleaned=1
+J|A3|NOT_RUN|by design: needs a live harness session (task card exception 2)|
+J|S1|PASS|tag=v7.2.1 install_rc_ok=5/5 source_pinned=5/5 skills_total=31|
+J|S2|PASS|status_reads=3 setup_rc=0,0 first_status_bmad_exists=0 modules_tag_in_last_status=5|
+J|TOTAL|pass=8 fail=0 inconclusive=0 rounds_equal=1 not_run=A3
+```
+
+**与 v7.2.0 那轮的比对**（脚本逐字节比对）：
+
+- 八条断言行（`S|A1`…`S|A9`）：v7.2.1 的 r1、r2 与 v7.2.0 的 r1、r2 四份汇总文件 sha256 相同（`b43bfc0f5ff8b5e97753283e6d3cc69edbb007ac7f7b12eb460dce4f40a00670`）。
+- 环境轮汇总行：两沙箱 `logs\s\summary.txt` 十一行逐字相同。预测文件、规则文件草案的 sha256 也相同（规则草案 `1b9b3ae5927ce6bcdb9d60ce66666e7642507c7c22a485d329a03f81d12a8439`）。
+- 除时间戳外，不同的只有三类：安装日志 Source 行的标签（`@ v7.2.1`）；`--status` 的读数（见下两条）；驱动与判分脚本的 sha256。
+- `--status` 的 `update.state`：v7.2.0 沙箱报 `pinned`、`pinned_ref=v7.2.0`；v7.2.1 沙箱五模块均报 `current`、`pinned_ref` 为空（首模块的 update 字段全文只有 state、source、source_version 三键）——读取时上游 main 与 v7.2.1 同版。〔推断〕上游 main 再前进后，同一安装会改报 `pinned`、`pinned_ref=v7.2.1`；未实测。
+- v7.2.1 这一轮 `--status` 三次读取五模块都有读数，未再出现上一节的 `could-not-check`（一次样本，上一节那次的原因仍未查）。
+
+**结论（三态）**：注入面方案（分析卡 §5.5）的运行结论对两个标签相同——A1、A2、A4–A9 两轮恰等全 PASS＝**PASS**，条件＝Windows＋上游标签 v7.2.0 或 v7.2.1＋五模块 31 件全装＋沙箱单机。A3（真实激活里宪法内容是否到达模型上下文）仍为 **NOT_RUN／INCONCLUSIVE**。
+
+**上游侧差异**（只读比对；数据取自 2026-12-07 的 GitHub compare 接口与标签源码包）：`v7.2.0...v7.2.1`＝14 个提交、105 个文件（其中删除件 3 个）；`skills/` 下 12 个——脚本 4 个（knowledge.py、migrate_v6.py、setup.py、tickets.py）、模块记录 5 个、说明页与迁移配置 3 个。注入面相关文件（config_utils.py、resolve_customization.py、render_skill.py、全部 customize.toml 与 SKILL.md）不在改动清单内。分析卡表 A 指向上游文件的锚点共 210 个，落在改动文件上的 37 个里：9 个行号不变、28 个移行、0 个失效。移行清单（路径为上游仓库内路径；`行→行`＝v7.2.0→v7.2.1）：
+
+```
+K17 CHANGELOG.md:9→25
+K18 CHANGELOG.md:60→76
+K24 .pre-commit-config.yaml:34→36
+K25 CHANGELOG.md:85→101
+K5 AGENTS.md:31→32
+K6 AGENTS.md:40→42
+K7 AGENTS.md:30→31
+K8 AGENTS.md:33→34
+M1 CHANGELOG.md:5→21
+M10 CHANGELOG.md:35→51
+M11 CHANGELOG.md:62→78
+M12 CHANGELOG.md:64→80
+M13 CHANGELOG.md:66→82
+M14 CHANGELOG.md:66→82
+M15 CHANGELOG.md:68→84
+M16 CHANGELOG.md:70→86
+M17 CHANGELOG.md:33→49
+M18 CHANGELOG.md:21→37
+M19 CHANGELOG.md:51→67
+M2 CHANGELOG.md:10→26
+M3 CHANGELOG.md:11→27
+M4 CHANGELOG.md:12→28
+M5 CHANGELOG.md:13→29
+M6 CHANGELOG.md:14→30
+M7 CHANGELOG.md:19→35
+M8 CHANGELOG.md:20→36
+M9 CHANGELOG.md:33→49
+S16 skills/method/bmod-method/scripts/tickets.py:2296→2317
+```
+
+行号不变：G14、N20、N43、N44、N49、N74、N82、N83、S9。分析卡锚点仍钉 v7.2.0 快照、本节未改；重钉批设计稿起草时改锚 v7.2.1。
+
+**偏差与例外**：① 沙箱执行沿用库主 2026-12-07 的授权（上一节①）。② 两个沙箱均暂不清理，清理座位＝重钉批收口（上一节⑧）。③ 落库面与上一节相同（T0 任务卡例外 8 所列），不另立例外。④ 本节读数除标〔推断〕的一句外，均为机检行或脚本比对结果；`--status` 状态字段的含义取自输出原文，未读上游源码核对。
+
+**未验证项**：A3；v7.2.1 改动过的 `setup.py`（原地更新 `_bmad/`）只走了全新安装的默认路径，升级路径未测（属实例迁移，分析卡 U 项）；其余同上一节。
+
+**取证口径**：同上一节；环境准备＝`run_env.sh`（顺序与 v7.2.0 那轮相同），两轮与判分命令同上一节，比对＝本节「与 v7.2.0 那轮的比对」所列脚本比对。
