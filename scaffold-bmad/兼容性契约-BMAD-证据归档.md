@@ -2728,3 +2728,136 @@ on_complete = ""
 - 冒烟纪律备忘（2026-10-18，完整链批补立）：①渲染级断言对象须先核形态——有 workflow.md 才可渲染，SKILL.md-native 件改走激活命令核 persistent_facts（先例＝本节完整链批偏差④；根因＝计划协议(a)对设计稿"激活产物核"措辞的过紧转写）；②证据三段式之来源路径一律以项目根为基准——本批 A 块项目根/输出子目录两基准混用系历史形态，证据已入库不追改，本条向后约束后续冒烟计划。
 
 来源：scaffold-bmad 骑乘层设计稿 v1.2（结构基线，库 superpowers/design/2026-10-15-scaffold-bmad-骑乘层设计稿.md）＋完整链设计稿 v1.3（v1.4.0 批，库 superpowers/design/2026-10-17-scaffold-bmad-完整链设计稿.md）
+
+## BMAD v7.2.0 重钉批 T0 冒烟记录（2026-12-07，沙箱）
+
+2026-12-07 T0 冒烟落档（重钉批切片 T0，先于设计稿；库主 2026-12-07 裁定立项并授权在新建临时目录内执行上游安装器与脚本做冒烟——决策卡「已决事项」重钉批段）。目的＝在真实运行下核分析卡 §5.5 注入面方案（`_bmad/custom/rules.toml` 两条 globbed `[[rules]]`，`match = "bmad-*"`，workflow／agent 两表面各把 `persistent_facts` 指向 `file:{project-root}/AGENTS.md`）的断言 A1–A9。预期值先于实跑钉定（任务卡/2026-12-07-BMAD-v720重钉批T0冒烟-任务卡.md「可观察 AC」；A1／A8 名单另由预注册预测脚本凭 v7.2.0 快照复刻上游语义算出，与卡逐名一致：带 customize.toml 25 件、告警 10 件、含引用 24 件）。证据＝机检汇总行逐字引用＋输出摘录，内联于此，不依赖沙箱现场。规则文件草案自分析卡 §5.5 代码块程序化提取（577 字节，sha256 前 12 位 `1b9b3ae5927c`）。
+
+**环境行**：Windows 11＋Git Bash；node v24.22.1；npm 11.19.1（源＝本机配置的 `https://registry.npmmirror.com` 镜像）；uv 0.7.21（Python 3.11.9）；git 2.56.1；skills CLI 1.10.1。沙箱＝库外临时目录 `%TEMP%\vibe-bmad-v720-smoke-20261207\`（`ws\repo`＝沙箱项目根，首提交仅含 AGENTS.md＝库根 AGENTS.md 逐字节拷贝，sha256 前 12 位 `b9abcf746a7b`；`wt\repo-wt`＝A6 用链接工作树）。安装＝逐模块标签钉版 `npx -y skills@1.10.1 add "bmad-code-org/BMAD-METHOD/skills/<模块>#v7.2.0" --skill '*' --agent claude-code -y`（模块＝core-tools／method／toolsmith／founder／creative），安装器回显 `Source: https://github.com/bmad-code-org/BMAD-METHOD.git @ v7.2.0 (skills/<模块>)` 五次一致；安装位＝`.claude/skills/` 实体复制（`copy → Claude Code`）。
+
+**安装与名册（S1）**：`S1|RC: 0 RC: 0 RC: 0 RC: 0 RC: 0`（五模块安装退出码）。
+```
+S|SKILLS|total=31 with_customize=25 without=6 thin_shells=8 thin=bmad-agent-dev,bmad-agent-po,bmad-build,bmad-build-auto,bmad-code-review,bmad-qa-generate-e2e-tests,bmad-retrospective,bmad-walkthrough same_as_snapshot=56 crlf_only=56 differ=0 no_snapshot=0 redirected_dirs=0
+```
+读数含义：31 件在位，25 件带 customize.toml、6 件不带；薄壳 8 件＝bmad-agent-dev、bmad-agent-po、bmad-build、bmad-build-auto、bmad-code-review、bmad-qa-generate-e2e-tests、bmad-retrospective、bmad-walkthrough；与 v7.2.0 快照逐文件比对 56 件（31 件 SKILL.md＋25 件 customize.toml）内容全等，差异仅行尾（抽核 bmad-build 的 customize.toml：装得 CRLF、快照 LF）。
+
+**setup（S2）**：命令形态 `uv run --no-cache <技能根>/bmad/scripts/setup.py --project-root <根> --skill <技能根>/bmad --root <技能根>`（技能根＝沙箱的 `.claude/skills`）。执行顺序＝`--status`→`--list-config-questions`→默认模式（首遍，此时只装了 core-tools）→装齐其余四模块→`--status`→`--list-config-questions`→默认模式（第二遍）→`--status`。三份 status JSON 的关键字段程序化提取如下；配置问题一律取默认值（沙箱执行者即该沙箱的用户）。
+```
+X|STATUS-1|bmad_exists=False current=False next=bmad setup shared_scripts=missing pending_questions=1 modules=core-tools:7.2.0:pinned:v7.2.0 source_version=7.2.1
+X|STATUS-2|bmad_exists=True current=False next=bmad setup shared_scripts=current pending_questions=4 modules=core-tools:7.2.0:pinned:v7.2.0,creative:7.2.0:could-not-check:None,founder:7.2.0:pinned:v7.2.0,method:7.2.0:pinned:v7.2.0,toolsmith:7.2.0:pinned:v7.2.0 source_version=7.2.1,None
+X|STATUS-3|bmad_exists=True current=True next=None shared_scripts=current pending_questions=0 modules=core-tools:7.2.0:pinned:v7.2.0,creative:7.2.0:pinned:v7.2.0,founder:7.2.0:pinned:v7.2.0,method:7.2.0:pinned:v7.2.0,toolsmith:7.2.0:pinned:v7.2.0 source_version=7.2.1
+S|SETUP|rc=0 answers_used=1 bmad_dir=1 config=1 scripts_dir=1 custom_dir=1 files=14
+S|SETUP|rc=0 answers_used=1 bmad_dir=1 config=1 scripts_dir=1 custom_dir=1 files=19
+S|QUESTIONS|rc=0 questions=1 modules=core-tools=1 defaults_all_accepted=1
+S|QUESTIONS|rc=0 questions=4 modules=creative=2,founder=1,method=1 defaults_all_accepted=1
+```
+答案文件原文（两份，以 ‖ 分隔）：
+
+```toml
+[modules."core-tools"]
+"design_system" = ""
+‖
+[modules."creative"]
+"record_folder" = "{project-root}/creative"
+"voice_guide" = ""
+[modules."founder"]
+"record_folder" = "{project-root}/company"
+[modules."method"]
+"repo_topology" = "monorepo"
+```
+
+setup 落位：团队作用域答案写入 `_bmad/config.toml`，用户作用域答案（`voice_guide`）写入 `_bmad/custom/config.user.toml`；两文件原文（以 ‖ 分隔）：
+
+```toml
+[core]
+project_name = "repo"
+output_folder = "{project-root}/_bmad-output"
+
+[modules.core-tools]
+design_system = ""
+
+[modules.creative]
+record_folder = "{project-root}/creative"
+
+[modules.founder]
+record_folder = "{project-root}/company"
+
+[modules.method]
+repo_topology = "monorepo"
+‖
+[modules.creative]
+voice_guide = ""
+```
+
+**最小探针（只装 core-tools 时）**：
+```
+S|PLACE|rules_sha_equal_draft=1 rules_sha=1b9b3ae5927c agents_sha=b9abcf746a7b
+S|PROBE|skills=12 with_customize=8 names=bmad,bmad-advanced-elicitation,bmad-brainstorming,bmad-customize,bmad-deep-recon,bmad-facilitate,bmad-forge-idea,bmad-ingest,bmad-party-mode,bmad-review,bmad-shard-pro,bmod-core-tools chk_rc=0 ok=1 error_kinds=[] warn_kinds=[] resolve_rc=0 resolve_ref=1
+```
+
+**断言读数（因果层两轮）**：同一版驱动脚本（sha256 前 16 位 `13f8ade688c6cdcc`）独立跑 r1、r2，两轮 summary 文件逐字节相同（sha256 前 20 位 `b43bfc0f5ff8b5e97753`）。下列为 r1 汇总行原文；检测器预演 `S|SELFTEST|cases=17 pass=17 ok=1`。
+```
+START 2026-12-07T12:10:53Z
+DONE r1 2026-12-07T12:12:38Z
+DONE r2 2026-12-07T12:14:25Z
+S|A1|checked=25 ok=25 not_ok=0 error_total=0 rc_nonzero=0 warn_kinds=unmatched-rule-key warn_skills=10 unmatched=10 unmatched_names=bmad-agent-analyst,bmad-agent-architect,bmad-agent-dev,bmad-agent-pm,bmad-agent-po,bmad-agent-ux-designer,bmad-creative-agent-director,bmad-eval,bmad-founder-agent-advisor,bmad-toolsmith
+S|A2|thin=8 names=bmad-agent-dev,bmad-agent-po,bmad-build,bmad-build-auto,bmad-code-review,bmad-qa-generate-e2e-tests,bmad-retrospective,bmad-walkthrough rc_ok=8 halt=0 ref_counts=bmad-agent-dev=1,bmad-agent-po=1,bmad-build=1,bmad-build-auto=1,bmad-code-review=1,bmad-qa-generate-e2e-tests=1,bmad-retrospective=1,bmad-walkthrough=1 facilitate_rc=0 facilitate_ref=1
+S|A4|missing_rc=1 missing_ok=0 missing_kinds=missing-file-ref missing_target=AGENTS.md restored_rc=0 restored_ok=1 restored_sha_equal=1
+S|A5|check_rc=1 check_kinds=invalid-rules resolve_rc=1 resolve_err_has_unsupported_top_level=1 restored_sha_equal=1
+S|A6|wt_has_bmad=0 wt_has_agents=1 rc1=0 ok1=1 main_rules_in_checked=1 rc2=1 ok2=0 kinds2=missing-file-ref rc3=1 ok3=0 kinds3=missing-file-ref wt_rules_in_checked=1 rc4=0 ok4=1 main_agents_sha_equal=1 cleaned=1
+S|A7|files=26 with_resolve_ref=2 with_render_ref=2 with_rc=0,0,0 with_ok=1 with_error_kinds= with_warn_total=0 thin_rendered=8 thin_halt_with_old=0 thin_halt_names= removed_resolve_ref=1 removed_render_ref=1 removed_rc=0,0 dir_restored=1
+S|A8|total=31 with_ref=24 without=7 without_names=bmad,bmad-customize,bmad-eval,bmad-shard-pro,bmod-core-tools,bmod-method,bmod-toolsmith rc_nonzero=6 rc_nonzero_names=bmad,bmad-customize,bmad-shard-pro,bmod-core-tools,bmod-method,bmod-toolsmith neg_with_ref=0 neg_rc_nonzero=6 restored_with_ref=24 restored_equal=1 restored_sha_equal=1
+S|A9|pre_existing=0 rc1=0 entries1=2 literal1=1 outer_abs1=1 order_abs_first=1 rc2=0 entries2=1 literal2=1 rc3=1 ok3=0 kinds3=missing-file-ref file3_is_outer_rules=1 target3=AGENTS.md rc3b=0 ok3b=1 rc4=0 entries4=1 cleaned=1
+```
+
+**判分行**（预期值抄自任务卡 AC、名单取预注册预测并核卡）：
+```
+J|ROUNDS|equal=1 r1_steps=8 r2_steps=8
+J|A1|PASS|all 9 keys as expected|S|A1|checked=25 ok=25 not_ok=0 error_total=0 rc_nonzero=0 warn_kinds=unmatched-rule-key warn_skills=10 unmatched=10 unmatched_names=bmad-agent-analyst,bmad-agent-architect,bmad-agent-dev,bmad-agent-pm,bmad-agent-po,bmad-agent-ux-designer,bmad-creative-agent-director,bmad-eval,bmad-founder-agent-advisor,bmad-toolsmith
+J|A2|PASS|all 5 keys as expected|S|A2|thin=8 names=bmad-agent-dev,bmad-agent-po,bmad-build,bmad-build-auto,bmad-code-review,bmad-qa-generate-e2e-tests,bmad-retrospective,bmad-walkthrough rc_ok=8 halt=0 ref_counts=bmad-agent-dev=1,bmad-agent-po=1,bmad-build=1,bmad-build-auto=1,bmad-code-review=1,bmad-qa-generate-e2e-tests=1,bmad-retrospective=1,bmad-walkthrough=1 facilitate_rc=0 facilitate_ref=1
+J|A4|PASS|all 7 keys as expected|S|A4|missing_rc=1 missing_ok=0 missing_kinds=missing-file-ref missing_target=AGENTS.md restored_rc=0 restored_ok=1 restored_sha_equal=1
+J|A5|PASS|all 5 keys as expected|S|A5|check_rc=1 check_kinds=invalid-rules resolve_rc=1 resolve_err_has_unsupported_top_level=1 restored_sha_equal=1
+J|A6|PASS|all 15 keys as expected|S|A6|wt_has_bmad=0 wt_has_agents=1 rc1=0 ok1=1 main_rules_in_checked=1 rc2=1 ok2=0 kinds2=missing-file-ref rc3=1 ok3=0 kinds3=missing-file-ref wt_rules_in_checked=1 rc4=0 ok4=1 main_agents_sha_equal=1 cleaned=1
+J|A7|PASS|all 6 keys as expected|S|A7|files=26 with_resolve_ref=2 with_render_ref=2 with_rc=0,0,0 with_ok=1 with_error_kinds= with_warn_total=0 thin_rendered=8 thin_halt_with_old=0 thin_halt_names= removed_resolve_ref=1 removed_render_ref=1 removed_rc=0,0 dir_restored=1
+J|A8|PASS|all 8 keys as expected|S|A8|total=31 with_ref=24 without=7 without_names=bmad,bmad-customize,bmad-eval,bmad-shard-pro,bmod-core-tools,bmod-method,bmod-toolsmith rc_nonzero=6 rc_nonzero_names=bmad,bmad-customize,bmad-shard-pro,bmod-core-tools,bmod-method,bmod-toolsmith neg_with_ref=0 neg_rc_nonzero=6 restored_with_ref=24 restored_equal=1 restored_sha_equal=1
+J|A9|PASS|all 16 keys as expected|S|A9|pre_existing=0 rc1=0 entries1=2 literal1=1 outer_abs1=1 order_abs_first=1 rc2=0 entries2=1 literal2=1 rc3=1 ok3=0 kinds3=missing-file-ref file3_is_outer_rules=1 target3=AGENTS.md rc3b=0 ok3b=1 rc4=0 entries4=1 cleaned=1
+J|A3|NOT_RUN|by design: needs a live harness session (task card exception 2)|
+J|S1|PASS|install_rc_ok=5/5 source_pinned_v720=5/5 skills_total=31|
+J|S2|PASS|status_reads=3 setup_rc=0,0 first_status_bmad_exists=0 modules_720_in_last_status=5|
+J|TOTAL|pass=8 fail=0 inconclusive=0 rounds_equal=1 not_run=A3
+```
+
+**输出摘录**（均取自 r1 全量日志）：
+- A1：十条告警原文形如 `WARN bmad-agent-dev unmatched-rule-key rule=vibe-constitution-workflow keys=workflow.persistent_facts`，十件同形——全部来自 workflow 表规则落在不带 `workflow.persistent_facts` 键的技能上；agent 表规则零告警。
+- A2：八个薄壳的渲染输出各恰含一行 `- file:{project-root}/AGENTS.md`（Persistent Facts 列表项），无 `HALT:`；bmad-facilitate 解析 `--key workflow` 的 JSON 含该引用一次。
+- A4：AGENTS.md 移走时 `CHK` 退出 1，errors 含 `missing-file-ref`、`target` 为 `AGENTS.md`；恢复后退出 0。
+- A5：顶层写法下 `CHK` 退出 1 且 errors 含 `invalid-rules`；解析退出 1，标准错误 `error: <路径>\_bmad\custom\…rules.toml: unsupported top-level keys in rules file: workflow`。
+- A6：链接工作树自身无 `_bmad/` 时，`--check --no-workspace` 的 checked_files 为主检出的 `_bmad/custom/rules.toml`（退出 0）；移走主检出 AGENTS.md 即报缺文件；工作树自建规则文件且无 AGENTS.md 时 checked_files 切为工作树那份并报缺文件；补上 AGENTS.md 退出 0。
+- A7：旧启动集 26 件与规则文件并存时，bmad-build 渲染输出第 49–50 行连续两行 `- file:{project-root}/AGENTS.md`（解析列表同为两项）；bmad-build 校验退出 0、无错无告警，八个薄壳渲染无一中止；移除后各回到一次。
+- A8：不带 customize.toml 的六件（bmad、bmad-customize、bmad-shard-pro、bmod-core-tools、bmod-method、bmod-toolsmith）解析退出 1，标准错误 `error: required TOML file not found: <路径>\customize.toml`；bmad-eval 退出 0 但不含引用。负向对照（移走规则文件）含引用 0 件。
+
+A9：外层根在位时的解析列表原文如下——外层根的引用被锚成绝对路径且排在前、内层保持字面量。移走外层 AGENTS.md 时 `CHK` 退出 1，报错条目的 `file` 指向外层根的 `_bmad/custom/rules.toml`、`target` 为 `AGENTS.md`。
+
+```json
+[
+  "file:C:/Users/jy238/AppData/Local/Temp/vibe-bmad-v720-smoke-20261207/ws/AGENTS.md",
+  "file:{project-root}/AGENTS.md"
+]
+```
+
+**结论（三态）**：注入面方案（分析卡 §5.5）＝**PASS**——A1、A2、A4–A9 两轮恰等且全部符合预期；条件＝Windows＋上游标签 v7.2.0＋五模块 31 件全装＋沙箱单机。A3（真实激活里宪法内容是否到达模型上下文）＝**NOT_RUN／INCONCLUSIVE**（须在宿主会话里真实激活技能才能观察）。分析卡 §8.2「重做融合方案可行性」据此回写：注入面一项由 INCONCLUSIVE 转 PASS，推导表重锚一项仍未验。分析卡 §8.1 回写：U2 → 已验（A3 除外）；U6 → 部分核实（八件渲染可达、各恰含一行引用，渲染产物全文未通读）；其余 U 项不属本冒烟，状态不变。
+
+**附带观察（设计稿须处理）**：
+① 标签钉版写法可用：Skills CLI 1.10.1 的 `add --help` 同样没有 ref 类旗标，但接受 `<仓库>/skills/<模块>#<标签>` 源串写法，与库 README「BMAD 完整链升级」清单第 4 步「skills CLI 无 ref 旗标，先克隆并检出再本地路径安装」的口径不符（该口径出自 2026-10-18 冒烟时 npx 10.9.3 的 `--help` 实测：无 `--ref` 旗标；本批未用旗标，改用源串后缀即生效）。
+② `setup.py --status` 会联网：它读取上游 main 上的模块清单并报 `update.state`（本批 `pinned`）、`pinned_ref`（`v7.2.0`）、`source_version`（本批 `7.2.1`）——钉版与漂移在 status 里可见，但该命令不是纯本地命令；第二次读取时 creative 模块读数为 `could-not-check`，原因未查。
+③ 上游已发布 v7.2.1：标签 `5b9138e610fb5f9d16e302b4be3f5f031f440864`（`git ls-remote` 实测，与当时 main HEAD 同值），发布于 2026-12-07T02:39:26Z。只读比对 `v7.2.0...v7.2.1`＝14 个提交、105 个文件；注入面相关文件（config_utils.py、resolve_customization.py、render_skill.py、全部 customize.toml 与 SKILL.md）不在改动清单内；安装面改动 12 个文件（脚本四件：setup.py 由整目录替换改为原地更新 setup 自有文件并原子写配置、knowledge.py、migrate_v6.py、tickets.py；五个模块记录的版本号；setup.md／migration-1.toml／ticketing-setup.md 各一行）。本记录全部读数取自 v7.2.0，v7.2.1 下未实跑。
+④ 旧启动集并存即重复注入（A7）：采用规则文件后，实例里的旧 26 件必须移除。
+⑤ 规则键不匹配只在 `--check` 里告警：渲染前的持久层校验只查 `<技能>.toml` 与 `<技能>.user.toml`（键未声明即中止），规则文件里的多余键在渲染路径被静默过滤。
+⑥ 团队层 `rules.toml` 没有工作树回退：只有个人层 `*.user.toml` 会回退到主检出；工作树自身无 `_bmad/` 时根发现落到主检出（A6）。
+
+**偏差与例外**（逐条留痕）：① 执行上游代码——库主 2026-12-07 授权，限新建临时目录（任务卡/2026-12-07-BMAD-v720重钉批T0冒烟-任务卡.md 例外 1）。② 配置问题取默认值（同卡例外 3）。③ A3 未执行，记 INCONCLUSIVE（同卡例外 2）。④ 驱动脚本缺陷一次：A6 第②步后漏一行解析，抛 NameError，该步 finally 已恢复现场；残缺首轮整体留档（`logs/r1-partial-driverbug/`），修复后两轮用同一版驱动整体重跑。判分脚本缺陷两处（名单按序比对、环境轮重复步）、预测脚本层级假设两处（快照为 `skills/<模块>/<技能>/` 两级）——均被断言拦下，未产生错误读数。⑤ 任务卡开工前勘误两处（探针目标技能改 bmad-facilitate、A9 报错条目字段），均在上游代码执行之前（时序仅有会话记录为证，见任务卡例外 7）。⑥ A6 第③步：AGENTS.md 受跟踪，随检出出现在工作树里，判别前先把它临时移走，事后核哈希。⑦ 安装位形态为实体复制，无 `.agents/skills/` 主拷贝与符号链接，与 2026-10 两批记录的形态不同（那两批未显式指定 `--agent`；成因未查）。⑧ 沙箱暂不清理：若库主裁定目标版本改取 v7.2.1，须在新沙箱重跑，驱动脚本与本轮日志留作对照；清理座位＝重钉批收口。
+
+**未验证项**：A3；v7.2.1 下未实跑；仅 Windows 单机单次环境（macOS／Linux、长路径、中文路径未测）；薄壳渲染产物只核了引用行；分析卡其余 U 项（推导表重锚、迁移对具体实例、正式重验等）不属本冒烟。
+
+**取证口径**：`python -I -X utf8 <沙箱>\scripts\smoke_t0.py <步> --round r1|r2`（步＝a1 a2 a4 a5 a6 a7 a8 a9）；每步全量落 `<沙箱>\logs\<轮>\<步>-<序号>.log`（命令行、cwd、退出码、stdout、stderr，不覆盖旧档）；改现场的步骤 try/finally 恢复并核 sha256；判分 `judge.py` 先比两轮 summary 逐字节、再逐键对预期，读数缺失即 INCONCLUSIVE。
+
