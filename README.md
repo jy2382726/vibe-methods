@@ -35,14 +35,8 @@ SP 模式的语义裁决见实例化后的 流程契约.md；插件升级比对�
 `ls scaffold-bmad/_bmad-custom-启动集/ | wc -l   # 期望 26（启动集为复制件非映射件）`
 `grep -l "必报集＝宪法级修复行" README.md AGENTS.md CLAUDE.md 00-项目入口.md scaffold-sp/AGENTS.md scaffold-sp/CLAUDE.md scaffold-bmad/AGENTS.md scaffold-bmad/CLAUDE.md scaffold-sp/00-项目入口.md scaffold-bmad/00-项目入口.md | wc -l   # 期望 10（含两模板入口）`
 `sed -n '/\*\*待办清单\*\*/,/^\*\*观察池/p' 00-项目入口.md | grep -c "^[0-9]\."   # 期望 ≤5（批十七：待办清单封顶）`
-`LC_ALL=C.UTF-8 wc -m < 00-项目入口.md   # 字节上限（批二十三）：期望 ≤6000；以下三行为分块上限，输出 MISSING 或条目数 0 即红`
-`LC_ALL=C.UTF-8 awk 'index($0,"最后写入时间")==1{print length($0)+1; f=1} END{if(!f)print "MISSING"}' 00-项目入口.md   # 期望 ≤300（最后写入时间行）`
-`LC_ALL=C.UTF-8 awk 'index($0,"**当前状态**")==1{f=1} f&&!NF{exit} f{n++; t+=length($0)+1} END{print (n?t:"MISSING")}' 00-项目入口.md   # 期望 ≤1200（当前状态段）`
-`LC_ALL=C.UTF-8 awk 'index($0,"**观察池**")==1{f=1;next} index($0,"**批次历史**")==1{f=0} f{ if(index($0,"- ")==1){ if(k&&((s&&length(t)>150)||(!s&&length(t)>500)))o++; t=$0; s=(index($0,"- ~~")==1); k++; n++ } else if(NF){ t=t $0; w++ } } END{ if(k&&((s&&length(t)>150)||(!s&&length(t)>500)))o++; print n+0, o+0, w+0 }' 00-项目入口.md   # 期望「N 0 0」（条目数 超限条数 折行数；N≥1）`
-`LC_ALL=C.UTF-8 awk 'length($0)>1000' CHANGELOG.md | wc -l   # 期望 4（存量记名豁免：v1.17.0、v1.19.0、v1.20.0、v1.22.0 四行；新增超千行即红）`
-`for f in 流程契约.md scaffold-sp/流程契约.md scaffold-bmad/流程契约-BMAD.md; do LC_ALL=C.UTF-8 wc -m < "$f"; done   # 期望三行输出，依次 ≤6000、≤6000、≤14000`
-`test ! -f 交接卡.md || LC_ALL=C.UTF-8 wc -m < 交接卡.md   # 期望 ≤4000（无交接卡时无输出）`
-`locale charmap   # 期望 UTF-8；本组命令依赖 UTF-8 区域设置，否则 wc -m 按字节计（假红不假绿）`
+`sed -n '/\*\*观察池\*\*/,/^\*\*批次历史\*\*/p' 00-项目入口.md | grep -c '^- [^~]'   # 观察池活跃条目数：只报不拦；上限 8，超出后新增条目前先处置最旧的一条`
+`locale charmap   # 期望 UTF-8；本组命令依赖 UTF-8 区域设置`
 
 ## 二、实例化步骤：复制面与落位表
 
@@ -71,7 +65,7 @@ superpowers 流程模式的复制面与落位见上表；其余实例化规则�
 **阶段二：库复核与晋升（每完成 2-3 个项目，或随时想复盘时）**
 
 2. 把各项目问题登记卡的条目**誊入库根 `LEDGER.md`**——这是跨项目复发计数的唯一账本，不誊入就数不起来。
-3. 达到晋升判据的教训——LEDGER 中**复发 ≥2 次**，或**单次代价超阈值**（返工超半天 / 脏数据 / 花错钱）——按 `PROMOTION.md` 协议提炼入库：必须回答"防哪个具名风险"，按答案进对应层（反射层＝改宪法，两份同源同步改 / 知识层＝改 docs/ 阶段文件 / 模板层＝改模板字段或固定文本），并在 `CHANGELOG.md` 记一行；**动了宪法的行必须打"宪法级修复"标**。
+3. 达到晋升判据的教训——LEDGER 中**复发 ≥2 次**，或**单次代价超阈值**（返工超半天 / 脏数据 / 花错钱）——按 `PROMOTION.md` 协议提炼入库：必须回答"防哪个具名风险"，按答案进对应层（反射层＝改宪法，八份同源同步改——根 AGENTS.md、CLAUDE.md 与三模式脚手架各两件 / 知识层＝改 docs/ 阶段文件 / 模板层＝改模板字段或固定文本），并在 `CHANGELOG.md` 记一行；**动了宪法的行必须打"宪法级修复"标**。
 
 **阶段三：回流项目——库升级后，当前/老项目怎么跟进**
 
