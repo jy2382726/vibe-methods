@@ -70,11 +70,11 @@ R4 超出当前授权或非目标的范围（新依赖、新数据源、扩大�
 project:
   name: vibe-methods 个人方法库（库自身维护，SP 模式）
   users_and_core_task: 用户与 AI 会话共同维护方法论库；核心任务＝宪法/知识层/模板/契约的演进与晋升治理
-  goals_and_acceptance: 库变更全程可追溯（CHANGELOG/LEDGER）；三模式模板与契约同源不漂移（五卡三处；SP 两模板两处；BMAD 映射制）；验收＝同源 diff 断言与指针对账全绿
+  goals_and_acceptance: 库变更全程可追溯（CHANGELOG/LEDGER）；五卡单一源于 scaffold/templates/、SP 两契约与两模板两处同源不漂移、BMAD 映射制；验收＝同源 diff 断言全绿
   non_goals: 不含运行时代码；不为单一工具改宪法；不内置跨 harness 自动化；不承诺对 superpowers 任意未来版本免疫
 engineering:
   stack_and_versions: Markdown＋git＋Git Bash；superpowers 7.0.2（流程引擎，基线见 兼容性契约.md）
-  contracts_and_invariants: 宪法块逐字节稳定（版本钉子 v1.34.0）；五卡三处同源；root↔scaffold-sp 契约与模板两处同源；BMAD 模式无模板副本、以映射表核对事件驱动承载；阶段判读以 流程契约.md 阶段识别简表为准（BMAD 实例以 流程契约-BMAD.md）；scaffold-bmad 完整链批（v1.4.0）起桥接接口面＝兼容性契约-BMAD 十四不变量（I1-I14，重钉批 v1.33.0 起）＋跨技能规则文件 1 件（rules.toml；此前为启动集 26 件）
+  contracts_and_invariants: 宪法块逐字节稳定（4 份 AGENTS.md，版本钉子 v1.34.0；CLAUDE.md 为 @AGENTS.md 薄指针）；五卡单一源于 scaffold/templates/；root↔scaffold-sp 契约与模板两处同源；BMAD 模式无模板副本、以映射表核对事件驱动承载；阶段判读以 流程契约.md 阶段识别简表为准（BMAD 实例以 流程契约-BMAD.md）；scaffold-bmad 完整链批（v1.4.0）起桥接接口面＝兼容性契约-BMAD 十四不变量（I1-I14，重钉批 v1.33.0 起）＋跨技能规则文件 1 件（rules.toml；此前为启动集 26 件）
   real_dependencies_and_allowed_stubs: 无外部依赖；无 mock 需求
 quality:
   input_sizes_and_growth: 文档库，单文件百行级（例外：兼容性契约-BMAD-证据归档.md 为证据归档文件，append-only）
@@ -104,5 +104,4 @@ delivery:
   finish 时由收尾任务追加于计划文件末尾，交接只更新入口指针、不追加完成记录行。
 - 有插件会话开工时比对当前插件版本与 兼容性契约.md 基线行，不一致先跑其 V1-V7 重验；
   无插件会话按基线行版本执行知识层并在入口标记待重验；开工比对库 CHANGELOG 时，
-  必报集＝宪法级修复行 ∪（影响面为共享或含 SP（本模式）的行），其余按需；必报谓词与
-  契约版本行 as-of 语义的唯一真相源＝PROMOTION.md（指针）。
+  升级必报集过滤规则与契约版本行 as-of 语义见库 PROMOTION.md / README 升级指南。

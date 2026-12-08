@@ -100,9 +100,9 @@ delivery:
   R2 触发的非局部修改钉 `route = "full"`。
 - 计划起草核对习惯：定稿前按 流程契约-BMAD.md 十节核对事实断言、全集与禁区边界、同域前票 BLOCKER/RISK；留习惯、不强制留痕与关键词机检，不覆盖上游 `oneshot` 删节规则。
 - 计划冻结：非人工点票的 frozen 块在 ready-for-dev 前可经硬性门修订、转 ready 后冻结，修订记 Plan Change Log；计划过长时先删冗余不删 I2 承重节，不得以「代行 Keep」替代门审。冻结块 renegotiate 解释权与 Never 验收现场突破三要件见 流程契约-BMAD.md 四节「冻结块批准权威」。
-- mark done 前置完成声明四元组核验（主张/证据/覆盖/未验证）＋环境四层；四元组与环境四层在 plan 内写一次（Verification 节或完成记录行），step-05 摘要一句指向该处、不重写（白话摘要照附）。mark done 落位＝四元组写一次、plan `status` 置 `done`、缺口与延期项落具名票，同一次提交完成；置 `done` 的决定权在用户，由 build 运行之外的当值会话经 `tickets.py mark` 执行（流程契约-BMAD 四节）。verify 取证的轮次按防假通过③「验证分层与成本预算」。
+- mark done 前置完成声明四元组核验（主张/证据/覆盖/未验证；多环境软件项目加环境四层），在 plan 内写一次（Verification 节或完成记录行），step-05 摘要一句指向该处、不重写（白话摘要照附）。mark done 落位＝四元组写一次、plan `status` 置 `done`、缺口与延期项落具名票，同一次提交完成；置 `done` 的决定权在用户，由 build 运行之外的当值会话经 `tickets.py mark` 执行（流程契约-BMAD 四节）。verify 取证的轮次按防假通过③「验证分层与成本预算」。
 - 软引用降级（通用）：任何技能引用未装件时禁静默跳过——报告缺口，补装先经用户批准，出路与留痕见 流程契约-BMAD.md 五节。
 - 会话开工比对＝`ls .claude/skills/` 清单对 兼容性契约-BMAD.md I1 名单核数＋项目根 `skills-lock.json` 的 `commit` 与 `ref` 对基线行（标签＋提交 SHA 双记、以 SHA 为准；`setup.py --status` 只是联网复核，不作判据）；不一致先跑 V1-V16 重验；无 BMad 技能面会话按基线行版本执行知识层并在入口标记待重验。
-- 开工比对库 CHANGELOG：必报集＝宪法级修复行 ∪（影响面为共享或含 BMAD（本模式）的行），其余按需（宪法块边界节与本偏好声明为比对条款载体）；契约级不一致先跑 V1-V16 重验，或按手工合并请示；必报谓词与契约版本行 as-of 语义的唯一真相源＝库 PROMOTION.md（指针）。
+- 开工比对库 CHANGELOG：升级必报集过滤规则与契约版本行 as-of 语义见库 PROMOTION.md / README 升级指南；契约级不一致先跑 V1-V16 重验，或按手工合并请示。
 - 方法层工件（卡片/契约/入口）保存后立即 git 提交（提交到当前分支）；代码与 BMad 工件的提交
   时机遵 plan Boundaries（两类规则各自适用、互不豁免）。

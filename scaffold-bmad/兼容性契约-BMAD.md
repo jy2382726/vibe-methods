@@ -21,7 +21,7 @@
 | I11 | 追溯：上游 ID 逐字保留、不复用不重编号〖S3〗；`tickets.py trace` 为确定性覆盖审计〖N29〗；`tickets.py` 退出语义——成功 0、树畸形 1、存储拒绝 2〖S9〗 | ID 不稳致追溯断 | V11 |
 | I12 | 吸收机制：容器票的 `sources:`（收编的探索产物，下游不读）／`companions:`（下游必读；只引用不改写，原技能拥有） | 吸收语义变化致规划产物与容器票脱钩 | V12 |
 | I13 | 退役名不复用：退役登记件 `retired.toml` 五件（`skills/core-tools/bmod-core-tools/`、`skills/method/bmod-method/`、`skills/toolsmith/bmod-toolsmith/`、`skills/founder/bmad-founder-agent-advisor/`、`skills/creative/bmad-creative-agent-director/` 各一；`renamed` 改名表的 `from` 与 `removed` 除名表〖S6〗，v7.2.1 并集 98 个名）；库内现行消费面不引用退役名 | 退役名被重新启用，或库内新旧名混用 | V13 |
-| I14 | 票据树布局：树＝`{output_folder}/{active_initiative}`〖N35〗；每个容器（program／initiative／epic）自带 `<type>-<slug>.md`〖N34〗，切片表在其 `tickets/` 下；预承诺的探索运行散落在 `{output_folder}/`〖N30〗，建容器时收编——推导表-BMAD 的输入形态保证 | 推导表读到错位的文件信号 | V14 |
+| I14 | 票据树布局：树＝`{output_folder}/{active_initiative}`〖N35〗；每个容器（program／initiative／epic）自带 `<type>-<slug>.md`〖N34〗，切片表在其 `tickets/` 下；预承诺的探索运行散落在 `{output_folder}/`〖N30〗，建容器时收编——阶段识别简表的输入形态保证 | 阶段识别读到错位的文件信号 | V14 |
 
 ## 基线行
 

@@ -15,40 +15,35 @@
 
 | 模式 | 复制面 | 适用 |
 |---|---|---|
-| 便携流程 | scaffold/ 全部（五卡）＋库 docs/ 整棵 | Pi 及其他未用 superpowers 的工具 |
-| superpowers 流程 | scaffold-sp/ 整目录（含七件模板与两契约）＋库 docs/ 整棵 | 以 superpowers 为流程引擎的会话 |
-| BMAD 骑乘流程 | scaffold-bmad/ 整目录（六根级文件＋五卡＋跨技能规则文件）＋库 docs/ 整棵 | BMad v7 规划与交付全程为流程基座 × vibe 宪法标准层（完整链批 v1.4.0） |
+| 便携流程 | scaffold/ 全部（含五卡 templates/）＋库 docs/ 整棵 | Pi 及其他未用 superpowers 的工具 |
+| superpowers 流程 | scaffold-sp/ 整目录（含两契约与 SP 两模板）＋scaffold/templates/（五卡并入项目 `templates/`）＋库 docs/ 整棵 | 以 superpowers 为流程引擎的会话 |
+| BMAD 骑乘流程 | scaffold-bmad/ 整目录（六根级文件＋跨技能规则文件）＋scaffold/templates/（五卡并入项目 `templates/`）＋库 docs/ 整棵 | BMad v7 规划与交付全程为流程基座 × vibe 宪法标准层（完整链批 v1.4.0） |
 
-三模式共享同一宪法（逐字节相同，版本钉子一致）与同一 docs/ 知识层；宪法与知识规则不因模式而异。
+三模式共享同一宪法（4 份 AGENTS.md 逐字节相同，版本钉子一致；各目录 CLAUDE.md 为 `@AGENTS.md` 薄指针）与同一 docs/ 知识层；宪法与知识规则不因模式而异。五张通用卡片模板以 `scaffold/templates/` 为唯一真相源，不在 SP/BMAD 脚手架内重复保存物理副本。
 BMAD 模式的语义裁决见实例化后的 流程契约-BMAD.md；BMad 版本升级比对见 兼容性契约-BMAD.md。
 SP 模式的语义裁决见实例化后的 流程契约.md；插件升级比对见 兼容性契约.md。
 契约版本行（as-of）语义与影响面列定义的唯一真相源＝库 `PROMOTION.md`。
 工程纪律：实例化即 git init＋全量首次提交；一切方法层落盘工件（设计稿/计划/卡片/台账/入口）保存后立即提交。
 
-维护（五卡同源纪律）：五张卡片在 scaffold/templates/、scaffold-sp/templates/ 与 scaffold-bmad/templates/ 三处逐字节相同，
-修改任一处必须同步其余两处。校验命令（库根执行）：
-`for f in 决策卡 任务卡 mock台账 交接卡 问题登记卡; do diff "scaffold/templates/$f.md" "scaffold-sp/templates/$f.md" && diff "scaffold/templates/$f.md" "scaffold-bmad/templates/$f.md" || exit 1; done`
-
 库自身以 SP 模式自实例化运行（根级三块 AGENTS.md、流程契约.md、兼容性契约.md 与 templates/ 两模板
 为 scaffold-sp/ 同源副本，宪法块真相源仍在根 AGENTS.md 前块）。同源与计数校验（库根执行）：
 `for f in 流程契约.md 兼容性契约.md; do diff "$f" "scaffold-sp/$f" || exit 1; done; for f in 计划模板.md 设计稿检查单.md; do diff "templates/$f" "scaffold-sp/templates/$f" || exit 1; done`
 `ls scaffold-bmad/_bmad-custom-启动集/ | wc -l   # 期望 1（rules.toml；启动集为复制件非映射件，v1.33.0 起一件）`
-`grep -l "必报集＝宪法级修复行" README.md AGENTS.md CLAUDE.md 00-项目入口.md scaffold-sp/AGENTS.md scaffold-sp/CLAUDE.md scaffold-bmad/AGENTS.md scaffold-bmad/CLAUDE.md scaffold-sp/00-项目入口.md scaffold-bmad/00-项目入口.md | wc -l   # 期望 10（含两模板入口）`
 `sed -n '/\*\*待办清单\*\*/,/^\*\*观察池/p' 00-项目入口.md | grep -c "^[0-9]\."   # 期望 ≤5（批十七：待办清单封顶）`
 `sed -n '/\*\*观察池\*\*/,/^\*\*批次历史\*\*/p' 00-项目入口.md | grep -c '^- [^~]'   # 观察池活跃条目数：只报不拦；上限 8，超出后新增条目前先处置最旧的一条`
 `locale charmap   # 期望 UTF-8；本组命令依赖 UTF-8 区域设置`
 
 ## 二、实例化步骤：复制面与落位表
 
-复制面 = scaffold/ 全部 + 库 docs/ 整棵平移进项目（保持 `docs/…` 相对路径在项目内可解析）。落位表：
+复制面 = 所选模式脚手架 + 五卡唯一源 `scaffold/templates/`（便携模式已内置）+ 库 docs/ 整棵平移进项目（保持 `docs/…` 相对路径在项目内可解析）。落位表：
 
-- scaffold/ 的 AGENTS.md 与 CLAUDE.md → 项目根；
+- 所选脚手架的 AGENTS.md 与 CLAUDE.md → 项目根；
 - 00-项目入口.md → 项目根；
-- templates/ → 项目根 `templates/` 原样保留；
+- `scaffold/templates/` 五卡 → 项目根 `templates/`（SP 模式再并入 `scaffold-sp/templates/` 两模板）；
 - mock台账.md 首次登记 mock 前由模板复制到项目根。
-- BMAD 骑乘模式：scaffold-bmad/ 整目录 → 项目根；启动集 → 项目 _bmad/custom/；其余实例化规则（钉版本、自包含、回流）三模式相同。
+- BMAD 骑乘模式：scaffold-bmad/ 整目录 → 项目根，再复制 `scaffold/templates/` 至项目 `templates/`；启动集 → 项目 _bmad/custom/；其余实例化规则（钉版本、自包含、回流）三模式相同。
 
-宪法全文复制进项目 AGENTS.md，并同源复制一份 CLAUDE.md（内容相同，覆盖不自动读 AGENTS.md 的工具）；宪法头部版本行即钉子。项目自包含、可归档；库升级不自动回流老项目——但宪法级修复例外，版本规则见库 CHANGELOG.md。
+宪法全文复制进项目 AGENTS.md，同目录放一份两行薄指针 `CLAUDE.md`（`@AGENTS.md`＋兜底读取提示，兼容 Claude Code 等读取 CLAUDE.md 的工具，免去双份全文同步）；宪法头部版本行即钉子。项目自包含、可归档；库升级不自动回流老项目——但宪法级修复例外，版本规则见库 CHANGELOG.md。
 
 **库根的 `PROMOTION.md`、`LEDGER.md`、`CHANGELOG.md` 三个文件不进项目**，它们是库级治理文件：LEDGER 是跨项目复发计数的唯一账本（复制进项目会分叉计数，判据失效）；CHANGELOG 是钉版本比对的另一半（项目内副本会冻结在实例化时刻，比对失效）；PROMOTION 是库治理协议。项目侧的经验载体是 `templates/问题登记卡.md`——完整的回流与项目升级流程见第三节。
 
@@ -65,7 +60,7 @@ superpowers 流程模式的复制面与落位见上表；其余实例化规则�
 **阶段二：库复核与晋升（每完成 2-3 个项目，或随时想复盘时）**
 
 2. 把各项目问题登记卡的条目**誊入库根 `LEDGER.md`**——这是跨项目复发计数的唯一账本，不誊入就数不起来。
-3. 达到晋升判据的教训——LEDGER 中**复发 ≥2 次**，或**单次代价超阈值**（返工超半天 / 脏数据 / 花错钱）——按 `PROMOTION.md` 协议提炼入库：必须回答"防哪个具名风险"，按答案进对应层（反射层＝改宪法，八份同源同步改——根 AGENTS.md、CLAUDE.md 与三模式脚手架各两件 / 知识层＝改 docs/ 阶段文件 / 模板层＝改模板字段或固定文本），并在 `CHANGELOG.md` 记一行；**动了宪法的行必须打"宪法级修复"标**。
+3. 达到晋升判据的教训——LEDGER 中**复发 ≥2 次**，或**单次代价超阈值**（返工超半天 / 脏数据 / 花错钱）——按 `PROMOTION.md` 协议提炼入库：必须回答"防哪个具名风险"，按答案进对应层（反射层＝改宪法，四份 `AGENTS.md` 同源同步改——根与三模式脚手架各一件，`CLAUDE.md` 为薄指针无需同步 / 知识层＝改 docs/ 阶段文件 / 模板层＝改模板字段或固定文本），并在 `CHANGELOG.md` 记一行；**动了宪法的行必须打"宪法级修复"标**。
 
 **阶段三：回流项目——库升级后，当前/老项目怎么跟进**
 
@@ -78,12 +73,12 @@ superpowers 流程模式的复制面与落位见上表；其余实例化规则�
 3. **SP 流程模式项目加查两契约副本**：比对项目 `流程契约.md`/`兼容性契约.md` 的"版本："行与库对应文件（as-of 语义见库 `PROMOTION.md`）——库侧值晚于项目侧即用库对应文件覆盖项目副本（项目侧契约内证据先并入，参照 BMAD 节做法），副本随库件取值；影响面列含 SP 的行按步骤 1 必报集处理。
 4. 把 `<方法库路径>` 换成本 README 所在目录，直接对项目 Agent 说：
 
-   > 方法库在 `<方法库路径>`。请读它的 AGENTS.md 与 CHANGELOG.md，与我项目宪法（本目录 AGENTS.md 头部版本行）比对：存在晚于我版本的条目时，逐条列出差异，按必报集谓词过滤（必报集＝宪法级修复行 ∪（影响面为共享或含本模式的行），其余按需，完整谓词见库 PROMOTION.md），列出必报集各行并请示我按哪种范围合并；合并完成后把我的宪法版本行更新为库的新版本，CLAUDE.md 同源同步。
+   > 方法库在 `<方法库路径>`。请读它的 AGENTS.md 与 CHANGELOG.md，与我项目宪法（本目录 AGENTS.md 头部版本行）比对：存在晚于我版本的条目时，逐条列出差异，按必报集谓词过滤（必报集＝宪法级修复行 ∪（影响面为共享或含本模式的行），其余按需，完整谓词见库 PROMOTION.md），列出必报集各行并请示我按哪种范围合并；合并完成后把我的宪法版本行更新为库的新版本（若项目 CLAUDE.md 为全文副本则一并同步或改为 `@AGENTS.md` 薄指针）。
 
 ### BMAD 完整链升级（v1.x BMAD 实例 → 当前库版本）
 > 版本无关口径：以两契约"版本："行与库 `CHANGELOG.md` 为准（as-of 语义见库 `PROMOTION.md`）；必报集＝宪法级修复行 ∪（影响面为共享或含 BMAD 的行），其余按需（完整谓词见库 `PROMOTION.md`）。
 1. 复制库 `scaffold-bmad/流程契约-BMAD.md`、`兼容性契约-BMAD.md`（规则页）、`兼容性契约-BMAD-证据归档.md`（无版本行，随规则页同步复制）覆盖项目同名文件——项目侧既有契约内的首验/冒烟证据段先并入归档文件再覆盖，防证据丢失；
-2. 更新 AGENTS.md：块2 参数卡计数行改 I1-I14、块3 偏好声明整块替换为库当前版（整块替换，不按任何契约版本行判定是否更新——块3 无独立版本行，每次执行本清单全量替换；标记内 bmad-project-context 块与项目自填字段保留）；CLAUDE.md 同步镜像；
+2. 更新 AGENTS.md：块2 参数卡计数行改 I1-I14、块3 偏好声明整块替换为库当前版（整块替换，不按任何契约版本行判定是否更新——块3 无独立版本行，每次执行本清单全量替换；标记内 bmad-project-context 块与项目自填字段保留）；项目 CLAUDE.md 可同步改为 `@AGENTS.md` 薄指针（若留全文副本则同步）；
 3. **注入面同批替换**：复制库 `scaffold-bmad/_bmad-custom-启动集/rules.toml` 至 `_bmad/custom/`，并在**同一次提交**移除旧启动集 26 件（含既有 bmad-build/bmad-build-auto 两件）——数组是追加语义，旧件与规则文件并存会让宪法注入出现两次（证据＝证据归档 T0 冒烟断言 A7）；
 4. 安装五模块 31 件（名单＝兼容性契约-BMAD.md I1 行）：**必须标签钉版安装**——逐模块执行 `npx -y skills@1.10.1 add "bmad-code-org/BMAD-METHOD/skills/<模块>#v7.2.1" --skill '*' --agent claude-code -y`（模块＝core-tools／method／toolsmith／founder／creative；命令形态与读数见 兼容性契约-BMAD-证据归档.md 冒烟记录节）；装后 `ls .claude/skills/` 对名单核数（平铺 31 个目录），项目根 `skills-lock.json` 入库跟踪。**不得**不带 `#<标签>` 直接 `npx -y skills add bmad-code-org/BMAD-METHOD --skill …`——装的是远端默认分支，上游 main 持续前进，装到即与块3、流程契约-BMAD、规则文件不匹配；
 5. 开工比对：`ls .claude/skills/` 对 I1 名单核数＋`skills-lock.json` 的 `commit`／`ref` 对基线行（`setup.py --status` 只作联网复核），不一致先跑 V1-V16 重验；
@@ -97,7 +92,7 @@ superpowers 流程模式的复制面与落位见上表；其余实例化规则�
 
 > 版本无关口径：以两契约"版本："行与库 `CHANGELOG.md` 为准（as-of 语义见库 `PROMOTION.md`）；必报集＝宪法级修复行 ∪（影响面为共享或含 SP 的行），其余按需（完整谓词见库 `PROMOTION.md`）。superpowers 自身版本以 `兼容性契约.md` 基线行为准。
 1. 复制库 `scaffold-sp/流程契约.md`、`兼容性契约.md`、`templates/计划模板.md`、`templates/设计稿检查单.md` 覆盖项目同名件——项目侧契约内的证据先留档再覆盖，防证据丢失；
-2. 更新 AGENTS.md：块3 流程偏好声明整块替换为库 `scaffold-sp/AGENTS.md` 当前版（块3 无独立版本行，每次全量替换；参数卡项目自填字段保留，其中 stack_and_versions 的 superpowers 版本号随基线行同步）；CLAUDE.md 同步镜像；
+2. 更新 AGENTS.md：块3 流程偏好声明整块替换为库 `scaffold-sp/AGENTS.md` 当前版（块3 无独立版本行，每次全量替换；参数卡项目自填字段保留，其中 stack_and_versions 的 superpowers 版本号随基线行同步）；项目 CLAUDE.md 可同步改为 `@AGENTS.md` 薄指针（若留全文副本则同步）；
 3. 技能对齐基线行：会话所用 superpowers 版本与基线行不一致时，对齐到基线行所载标签——项目级落盘做法＝逐件 `git cat-file blob <标签>:skills/<路径>` 取内容入 `.claude/skills/`（不用工作树磁盘态与 `git archive` 默认输出，二者随本机行尾配置带回车符），装后 `ls .claude/skills/` 核技能数与文件数、暂存后 `git ls-files -s` 对 `git ls-tree -r <标签> -- skills` 逐件核 blob 号、逐件核工作副本无回车符；用插件安装的会话改插件版本；
 4. 开工比对：版本仍与基线行不一致时先跑 `兼容性契约.md` 的 V1-V7 重验（两契约副本的比对见上文阶段三第 3 步）；
 5. ZCode 会话加查工作区接线：`.zcode/skills` 指向 `.claude/skills`、`.zcode/hooks/session-start` 头注所载版本与基线行一致（样例＝库根同名件）；
