@@ -77,7 +77,7 @@ project:
   non_goals: 不含运行时代码；不为单一工具改宪法；不内置跨 harness 自动化；不承诺对 superpowers 任意未来版本免疫
 engineering:
   stack_and_versions: Markdown＋git＋Git Bash；superpowers 7.0.2（流程引擎，基线见 兼容性契约.md）
-  contracts_and_invariants: 宪法块逐字节稳定（版本钉子 v1.31.0）；五卡三处同源；root↔scaffold-sp 契约与模板两处同源；BMAD 模式无模板副本、以映射表核对事件驱动承载；阶段推导以 流程契约.md 推导表为准（BMAD 实例以 流程契约-BMAD.md）；scaffold-bmad 完整链批（v1.4.0）起桥接接口面＝兼容性契约-BMAD 十二不变量（I1-I12）＋启动集 26 件（新增引用，本行原无 I 面计数）
+  contracts_and_invariants: 宪法块逐字节稳定（版本钉子 v1.31.0）；五卡三处同源；root↔scaffold-sp 契约与模板两处同源；BMAD 模式无模板副本、以映射表核对事件驱动承载；阶段推导以 流程契约.md 推导表为准（BMAD 实例以 流程契约-BMAD.md）；scaffold-bmad 完整链批（v1.4.0）起桥接接口面＝兼容性契约-BMAD 十四不变量（I1-I14，重钉批 v1.33.0 起）＋跨技能规则文件 1 件（rules.toml；此前为启动集 26 件）
   real_dependencies_and_allowed_stubs: 无外部依赖；无 mock 需求
 quality:
   input_sizes_and_growth: 文档库，单文件百行级（例外：兼容性契约-BMAD-证据归档.md 为证据归档文件，append-only）

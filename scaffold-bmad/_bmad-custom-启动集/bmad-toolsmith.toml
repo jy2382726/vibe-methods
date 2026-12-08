@@ -1,4 +1,0 @@
-# 复制到 <项目根>/_bmad/custom/<本文件名>（team 层；sparse 覆盖，只写改动字段）
-# 表头不可省——裸键解析不到＝注入静默失效（R3 形态，v1 教训）
-[agent]
-persistent_facts = ["file:{project-root}/AGENTS.md"]
