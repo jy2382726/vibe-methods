@@ -74,7 +74,7 @@ project:
   non_goals: UNKNOWN（实例化时填）
 engineering:
   stack_and_versions: Markdown＋git＋BMad v7（基线见 兼容性契约-BMAD.md 基线行；运行时依赖 uv＋Python ≥3.11，安装需 Node ≥22）
-  contracts_and_invariants: 宪法块逐字节稳定（版本钉子随库）；阶段推导以 流程契约-BMAD.md 推导表为准；桥接接口面以 兼容性契约-BMAD.md 十四不变量（I1-I14）为准
+  contracts_and_invariants: 宪法块逐字节稳定（版本钉子随库）；阶段判读以 流程契约-BMAD.md 阶段识别简表为准；桥接接口面以 兼容性契约-BMAD.md 十四不变量（I1-I14）为准
   real_dependencies_and_allowed_stubs: BMad 技能（安装位 .claude/skills/）＋_bmad/ render 层为真实依赖；mock 照 mock台账 登记
 quality:
   input_sizes_and_growth: UNKNOWN（实例化时填）
