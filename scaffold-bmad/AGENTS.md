@@ -81,13 +81,13 @@ quality:
   data_sensitivity_and_permission_boundaries: UNKNOWN（实例化时填）
   autonomous_cost_limits: UNKNOWN（实例化时填；BMad 安装与本地运行零付费，外部付费 API 须另报）
 delivery:
-  allowed_write_scope: UNKNOWN（实例化时填；默认＝项目根 vibe 文件面＋_bmad/custom/ 规则文件位（rules.toml）——vibe 在 _bmad/ 内唯一写入位）
-  prohibited_and_approval_boundaries: 宪法块改动须用户明示批准；不改 git 历史；BMad 技能源码不改（只经官方扩展点：AGENTS.md 标记外、plan context:、`_bmad/custom/` 定制与跨技能规则）
+  allowed_write_scope: UNKNOWN（实例化时填；默认＝项目根 vibe 文件面，_bmad/ 内不设 vibe 写入位；项目经批准的定制件在实例化时自填）
+  prohibited_and_approval_boundaries: 宪法块改动须用户明示批准；不改 git 历史；BMad 技能源码不改（只经官方扩展点：AGENTS.md 标记外、plan context:、`_bmad/custom/` 定制）
 ```
 
 ## BMAD 流程偏好声明（BMad v7 流程引擎适配）
-- 本项目以 BMad v7 为流程引擎：宪法管标准，技能管流程，冲突时宪法优先并报告（宪法经 AGENTS.md
-  `bmad:context` 标记外常驻＋跨技能规则 `_bmad/custom/rules.toml` 的 persistent_facts 双通道注入落实——规则按 `bmad-*` 匹配，声明注入键的技能 24 件全覆盖，其余 7 件不经规则文件注入、只有 AGENTS.md 单通道，名单与分口径见 兼容性契约-BMAD.md I10）。
+- 本项目以 BMad v7 为流程引擎：宪法管标准，技能管流程，冲突时宪法优先并报告（宪法块在 AGENTS.md
+  `bmad:context` 标记之外，由宿主原生加载——AGENTS.md 是代理指令的行业标准文件，主流 Agent 工具都会加载；v1.36.0 起不设第二注入通道）。
 - 完整流程归 BMad 规划与交付全程（角色代理经文档引擎出规划文档→Sofia 建容器票→切片→计划→实施→审查→验收→回顾）；
   vibe 补强层＝宪法四反射＋知识路由（docs/）＋项目级四卡＋降级通道；开工范式特性级工具为副轨
   （降级通道主件＋规划补强清单，见 流程契约-BMAD.md 二节主副轨化注记）。
@@ -102,7 +102,7 @@ delivery:
 - 计划冻结：非人工点票的 frozen 块在 ready-for-dev 前可经硬性门修订、转 ready 后冻结，修订记 Plan Change Log；计划过长时先删冗余不删 I2 承重节，不得以「代行 Keep」替代门审。冻结块 renegotiate 解释权与 Never 验收现场突破三要件见 流程契约-BMAD.md 四节「冻结块批准权威」。
 - mark done 前置完成声明四元组核验（主张/证据/覆盖/未验证；多环境软件项目加环境四层），在 plan 内写一次（Verification 节或完成记录行），step-05 摘要一句指向该处、不重写（白话摘要照附）。mark done 落位＝四元组写一次、plan `status` 置 `done`、缺口与延期项落具名票，同一次提交完成；置 `done` 的决定权在用户，由 build 运行之外的当值会话经 `tickets.py mark` 执行（流程契约-BMAD 四节）。verify 取证的轮次按防假通过③「验证分层与成本预算」。
 - 软引用降级（通用）：任何技能引用未装件时禁静默跳过——报告缺口，补装先经用户批准，出路与留痕见 流程契约-BMAD.md 五节。
-- 会话开工比对＝`ls .claude/skills/` 清单对 兼容性契约-BMAD.md I1 名单核数＋项目根 `skills-lock.json` 的 `commit` 与 `ref` 对基线行（标签＋提交 SHA 双记、以 SHA 为准；`setup.py --status` 只是联网复核，不作判据）；不一致先跑 V1-V16 重验；无 BMad 技能面会话按基线行版本执行知识层并在入口标记待重验。
-- 开工比对库 CHANGELOG：升级必报集过滤规则与契约版本行 as-of 语义见库 PROMOTION.md / README 升级指南；契约级不一致先跑 V1-V16 重验，或按手工合并请示。
+- 会话开工比对＝`ls .claude/skills/` 清单对 兼容性契约-BMAD.md I1 名单核数＋项目根 `skills-lock.json` 的 `commit` 与 `ref` 对基线行（标签＋提交 SHA 双记、以 SHA 为准；`setup.py --status` 只是联网复核，不作判据）；不一致＝技能面偏离钉版，按钉版命令重装回基线后复核（重验清单只在库侧重钉时跑，实例不跑）；无 BMad 技能面会话按基线行版本执行知识层并在入口标记待重验。
+- 开工比对库 CHANGELOG：升级必报集过滤规则与契约版本行 as-of 语义见库 PROMOTION.md / README 升级指南；契约级不一致按库 README「BMAD 完整链升级」清单同步，或按手工合并请示。
 - 方法层工件（卡片/契约/入口）保存后立即 git 提交（提交到当前分支）；代码与 BMad 工件的提交
   时机遵 plan Boundaries（两类规则各自适用、互不豁免）。

@@ -3041,3 +3041,33 @@ S16 skills/method/bmod-method/scripts/tickets.py:2296→2317
 - **B8 退役旧名扫描**：`SNAP=<SNAP>; W=<工作件>; LC_ALL=C find "$SNAP/skills" -name retired.toml | sort > "$W/retired-files.txt"; while read -r R; do sed -E 's/to = "[a-z0-9-]+"//g' "$R" | grep -oE '"[a-z0-9-]+"' | tr -d '"\r'; done < "$W/retired-files.txt" | LC_ALL=C sort -u > "$W/retired-names.txt"; wc -l < "$W/retired-names.txt"; grep -n -F -f "$W/retired-names.txt" scaffold-bmad/兼容性契约-BMAD.md scaffold-bmad/流程契约-BMAD.md scaffold-bmad/AGENTS.md scaffold-bmad/CLAUDE.md scaffold-bmad/00-项目入口.md README.md AGENTS.md CLAUDE.md 00-项目入口.md docs/*.md docs/*/*.md; echo B8-DONE` → 输出两行：`98` 与 `B8-DONE`（名册 98 等于解析读数 98、命中 0 行；开工基线 `bef6518` 为名册 98、命中 10 行／4 文件）。
 - **旧口径词扫描**：`LC_ALL=C grep -n -E 'I1-I12|V1-V12|十二不变量|期望 26|克隆并检出|仪式链' AGENTS.md CLAUDE.md README.md 00-项目入口.md scaffold-bmad/AGENTS.md scaffold-bmad/CLAUDE.md scaffold-bmad/00-项目入口.md scaffold-bmad/流程契约-BMAD.md scaffold-bmad/兼容性契约-BMAD.md docs/*.md docs/*/*.md; echo LEX-DONE` → 输出仅 `LEX-DONE`（0 命中；开工基线 `bef6518` 为 23 行）。
 
+## 注入面撤销记录（v1.36.0，2026-12-13）
+
+**裁定**：库主 2026-12-13 裁定 A3（宪法经跨技能规则注入到达模型）不再跟进、销账；AGENTS.md 是代理指令的行业标准文件，主流 Agent 工具都会加载，不为极少数不加载它的宿主做适配；实例重复首验属无效流程，撤销。原话转录与批准记录＝库 `决策卡.md`「web-strike 首战审计裁定」段；逐处现文／拟文＝库 `任务卡/2026-12-13-BMAD注入面撤销-条款稿.md`。
+
+**一次性验证的判定**：V10 核解析器把 `rules.toml` 解析出哪些注入项，V15 核八个薄壳技能渲染出的工作流全文是否完整、不以 `HALT:` 起；输入＝上游 v7.2.1 脚本＋库件 `rules.toml`，不随项目内容变化、无随机成分。输入不变则结果不变——重验只在库侧重钉时跑，实例不重复执行。实例侧脚本层（uv＋Python）跑不起来时由上游输出契约暴露（单行 `HALT: <reason>`、退出 1，见 I7），不静默，故不设实例首验。
+
+**读数三处**（同一组检查，三处读数相同）：
+
+| 时点 | 场合 | 读数 | 证据位 |
+|---|---|---|---|
+| 2026-12-07 | 库侧沙箱 T0 冒烟 v7.2.1 轮 | `checked=25 ok=25`、`with_ref=24 without=7`、`thin=8 rc_ok=8`，两轮恰等；A3 未执行 | 本文件「BMAD v7.2.1 重跑记录」节 |
+| 2026-12-08 | 库侧正式重验 V10、V15 | 引上一行、未重跑 | 本文件「v7.2.1 重验记录」节 |
+| 2026-12-11 | web-strike 首会话实例首验（真实安装位） | `VERDICT-TOTAL\|pass=10 fail=0 inconclusive=0`；三读数与库侧逐项同值 | web-strike `任务卡/2026-12-11-首会话-bmad-setup与实例首验.md` |
+
+实例首验的代价＝现写取证驱动三易其稿（23,197 B，sha256 `06c598a6a6482bee0b124e35e3721a255e03d33642c35681cbca00ded899a964`）、uv 调用 264 次、17 分 06 秒；新增信息为零。
+
+**A3 转录层读数**（2026-12-13 库侧只读审计；读数与取回口径＝库 `任务卡/2026-12-13-web-strike首战审计与BMAD优化实效回看-报告卡.md` 第四节、第十节）：需求、体验、架构、切片、实施五席的定制解析或渲染输出含 `file:{project-root}/AGENTS.md` 行；注入行出现后五席读取 `AGENTS.md` 均 0 次——该通道只送达路径指针，模型不跟随读取。宪法正文由宿主以合成消息在建会话 2–3 秒内注入上下文，七个席位本体与 17 个子代理均含。结论＝「宪法正文在模型上下文里」这一目标成立，达成通道是宿主原生加载，不是跨技能规则注入。
+
+**撤销面**：7 件规则与说明文件（`兼容性契约-BMAD.md` 的 I5、I10、基线行、比对法末句、重验清单引言、V5、V10、V15；`流程契约-BMAD.md` 的一节首条、座位表三行、八节末条；`scaffold-bmad/AGENTS.md` 的参数卡两字段与块 3 三处；`README.md` 的模式表、维护检查、落位表与升级清单第 3、4、5、9 步；`docs/00-术语表.md` 两条；`PROMOTION.md` 影响面枚举；库根 `AGENTS.md` 参数卡计数），另删库件 1 件（`scaffold-bmad/_bmad-custom-启动集/rules.toml`，原 577 B、sha256 `1b9b3ae5927ce6bcdb9d60ce66666e7642507c7c22a485d329a03f81d12a8439`），本文件追加本节与下一节，CHANGELOG 记一行。
+
+**实例迁移做法**：实例 `_bmad/custom/rules.toml` 与更早的旧启动集 26 件在下次同步时一次删除（README「BMAD 完整链升级」清单第 3 步）；宪法到达只认 `AGENTS.md` 宿主原生加载；开工比对①②不符时按钉版命令重装回基线，不自行跑重验清单。下游消费点清单见上述条款稿第三节。
+
+## 安装器安全扫描记录（2026-12-11，实例取证转录）
+
+转录自 agent-team `任务卡/2026-12-11-web-strike实例化.md` 未验证项②与其 `决策卡.md` 已决事项 9（实例侧取证件，非库内一手证据）。
+
+- **读数**：skills@1.10.1 内置 Snyk 扫描（扫描日 2026-12-04～08）对 8／31 件报 FAIL——CRITICAL 7＝bmad、bmad-facilitate、bmad-party-mode、bmad-agent-po、bmad-build、bmad-code-review、bmad-walkthrough；HIGH 1＝bmad-qa-generate-e2e-tests；另 WARN 23 件。八件 FAIL 的逐件要点见 agent-team `任务卡/2026-12-10-立项调研-业界产品与论文.md` 第四节（要点为其主会话逐页读取结果页所得；core-tools 首次安装日志未存盘，扫描段取自同源同标签重跑）。
+- **处置口径**（实例裁定，库只登记）：库主 2026-12-11 裁定接受、带三条防护继续用（原话「按你的建议裁定」）——①审查零发现合法、不许凑数；②审查只读、不自动打补丁；③任何写入必须回报。项目落点＝`_bmad/custom/bmad-build.toml`。
+- **库侧注记**：该裁定属 agent-team，新实例是否沿用由实例自定；技能面由提交钉定，扫描器规则会变，重钉时随 V1 名册对新入册技能复看。
+
