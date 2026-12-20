@@ -74,14 +74,14 @@ project:
   non_goals: UNKNOWN（实例化时填）
 engineering:
   stack_and_versions: Markdown＋git＋BMad v7（基线见 兼容性契约-BMAD.md 基线行；运行时依赖 uv＋Python ≥3.11，安装需 Node ≥22）
-  contracts_and_invariants: 宪法块逐字节稳定（版本钉子随库）；阶段判读以 流程契约-BMAD.md 阶段识别简表为准；桥接接口面以 兼容性契约-BMAD.md 十四不变量（I1-I14）为准
+  contracts_and_invariants: 宪法块逐字节稳定（版本钉子随库）；阶段判读以 流程契约-BMAD.md 阶段识别简表为准；桥接接口面以 兼容性契约-BMAD.md 十六不变量（I1-I16）为准
   real_dependencies_and_allowed_stubs: BMad 技能（安装位 .claude/skills/）＋_bmad/ render 层为真实依赖；mock 照 mock台账 登记
 quality:
   input_sizes_and_growth: UNKNOWN（实例化时填）
   data_sensitivity_and_permission_boundaries: UNKNOWN（实例化时填）
   autonomous_cost_limits: UNKNOWN（实例化时填；BMad 安装与本地运行零付费，外部付费 API 须另报）
 delivery:
-  allowed_write_scope: UNKNOWN（实例化时填；默认＝项目根 vibe 文件面，_bmad/ 内不设 vibe 写入位；项目经批准的定制件在实例化时自填）
+  allowed_write_scope: UNKNOWN（实例化时填；默认＝项目根 vibe 文件面，_bmad/ 内不设 vibe 写入位（库发防护定制三件除外，见 兼容性契约-BMAD.md I15）；项目经批准的定制件在实例化时自填）
   prohibited_and_approval_boundaries: 宪法块改动须用户明示批准；不改 git 历史；BMad 技能源码不改（只经官方扩展点：AGENTS.md 标记外、plan context:、`_bmad/custom/` 定制）
 ```
 
@@ -95,12 +95,12 @@ delivery:
 - 决策卡喂入约定：档位与 whole task 作为交给代理的首条输入首行的文字事实（不依赖档位枚举透传）；单向门决策作为输入文本交给对应代理，代理记不记进自己的 memlog 由上游惯例定、不算第二份记录。决定的家＝它被定下的地方——在决策卡上定的项目级定向（档位、whole task、范式与顶层范围、单向门选型）以决策卡为家，代理产出的架构与技术选型以其决策记录为家（改决定＝新记录取代旧记录），后者在决策卡只留一行＋指针；需求层与切片层裁定不进决策卡（落点见 流程契约-BMAD.md 二节座位表）；项目级定向的新决策由当值会话回写决策卡，代理技能不写 vibe 文件面。
 - 入口无状态字段：阶段判读见 流程契约-BMAD.md 阶段识别简表；入口写入时机＝容器票落盘／epic 收口／交接卡创建（ticket 级进度以 plan status 为准，不写入口）；探索期有未收编产物时经前门 `bmad` 续跑，不重开开工访谈。
 - 特性级需求归 BMad 票据树容器票（`<type>-<slug>.md`，派生行由 Sofia 单写）；vibe 语义契约五件套经容器票的 `companions:` 约定注入；非计划通道（spike/bounded/三行最小卡）走项目根任务卡，照便携口径；计划通道票
-  由 plan 承载三行最小卡三要素（oneshot 票照五节路由条退化承载），动工时另建执行记录卡承载执行期证据与执行期例外（三节；起草期例外记 Plan Change Log）。
+  由 plan 承载三行最小卡三要素（oneshot 票照五节路由条退化承载），动工时另建执行记录卡承载执行期证据与执行期例外（三节；起草期例外记 Plan Change Log；`bmad-build-auto` 票不建，见三节例外）。
 - 计划期把宪法阶段路由命中的 docs/ 文件清单写入 plan frontmatter `context:` 字段；
   R2 触发的非局部修改钉 `route = "full"`。
 - 计划起草核对习惯：定稿前按 流程契约-BMAD.md 十节核对事实断言、全集与禁区边界、同域前票 BLOCKER/RISK；留习惯、不强制留痕与关键词机检，不覆盖上游 `oneshot` 删节规则。
 - 计划冻结：非人工点票的 frozen 块在 ready-for-dev 前可经硬性门修订、转 ready 后冻结，修订记 Plan Change Log；计划过长时先删冗余不删 I2 承重节，不得以「代行 Keep」替代门审。冻结块 renegotiate 解释权与 Never 验收现场突破三要件见 流程契约-BMAD.md 四节「冻结块批准权威」。
-- mark done 前置完成声明四元组核验（主张/证据/覆盖/未验证；多环境软件项目加环境四层），在 plan 内写一次（Verification 节或完成记录行），step-05 摘要一句指向该处、不重写（白话摘要照附）。mark done 落位＝四元组写一次、plan `status` 置 `done`、缺口与延期项落具名票，同一次提交完成；置 `done` 的决定权在用户，由 build 运行之外的当值会话经 `tickets.py mark` 执行（流程契约-BMAD 四节）。verify 取证的轮次按防假通过③「验证分层与成本预算」。
+- mark done 前置完成声明四元组核验（主张/证据/覆盖/未验证；多环境软件项目加环境四层），在 plan 内写一次（Verification 节或完成记录行），step-05 摘要一句指向该处、不重写（白话摘要照附）。mark done 落位＝四元组写一次、plan `status` 置 `done`、缺口与延期项落具名票，同一次提交完成；置 `done` 的决定权在用户，由 build 运行之外的当值会话经 `tickets.py mark` 执行（流程契约-BMAD 四节；`bmad-build-auto` 票的意图批准权威与置 done 落位见该节「`bmad-build-auto` 票的治理」条）。verify 取证的轮次按防假通过③「验证分层与成本预算」。
 - 软引用降级（通用）：任何技能引用未装件时禁静默跳过——报告缺口，补装先经用户批准，出路与留痕见 流程契约-BMAD.md 五节。
 - 会话开工比对＝`ls .claude/skills/` 清单对 兼容性契约-BMAD.md I1 名单核数＋项目根 `skills-lock.json` 的 `commit` 与 `ref` 对基线行（标签＋提交 SHA 双记、以 SHA 为准；`setup.py --status` 只是联网复核，不作判据）；不一致＝技能面偏离钉版，按钉版命令重装回基线后复核（重验清单只在库侧重钉时跑，实例不跑）；无 BMad 技能面会话按基线行版本执行知识层并在入口标记待重验。
 - 开工比对库 CHANGELOG：升级必报集过滤规则与契约版本行 as-of 语义见库 PROMOTION.md / README 升级指南；契约级不一致按库 README「BMAD 完整链升级」清单同步，或按手工合并请示。

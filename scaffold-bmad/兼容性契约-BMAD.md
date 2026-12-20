@@ -2,7 +2,7 @@
 
 > 本文件列出桥接层依赖的全部 BMad 接口面不变量；会话开工版本比对与升级重验的规则在此。
 
-版本：v1.36.0
+版本：v1.38.0
 
 ## 依赖不变量清单
 
@@ -22,10 +22,12 @@
 | I12 | 吸收机制：容器票的 `sources:`（收编的探索产物，下游不读）／`companions:`（下游必读；只引用不改写，原技能拥有） | 吸收语义变化致规划产物与容器票脱钩 | V12 |
 | I13 | 退役名不复用：退役登记件 `retired.toml` 五件（`skills/core-tools/bmod-core-tools/`、`skills/method/bmod-method/`、`skills/toolsmith/bmod-toolsmith/`、`skills/founder/bmad-founder-agent-advisor/`、`skills/creative/bmad-creative-agent-director/` 各一；`renamed` 改名表的 `from` 与 `removed` 除名表〖S6〗，v7.2.1 并集 98 个名）；库内现行消费面不引用退役名 | 退役名被重新启用，或库内新旧名混用 | V13 |
 | I14 | 票据树布局：树＝`{output_folder}/{active_initiative}`〖N35〗；每个容器（program／initiative／epic）自带 `<type>-<slug>.md`〖N34〗，切片表在其 `tickets/` 下；预承诺的探索运行散落在 `{output_folder}/`〖N30〗，建容器时收编——阶段识别简表的输入形态保证 | 阶段识别读到错位的文件信号 | V14 |
+| I15 | 防护定制三件（库 `scaffold-bmad/_bmad/custom/` 随实例化落入项目 `_bmad/custom/`；审查零发现合法、不许凑数）的覆盖锚：`skills/method/bmad-build` 与 `skills/method/bmad-build-auto` 自带 `workflow.thorough_lenses` 的 `id = "blind-hunter"` 条目（按 id 整条替换）、`bmad-build-auto` 的 `workflow.review` 键、`skills/core-tools/bmad-review` 自带 `workflow.lenses` 的 `code = "adversarial"` 条目（按 code 整条替换，instruction 内联 `references/lens-adversarial.md` 全文）；被删的上游凑数句三种（发现下限句、`Find at least ten issues` 句、零发现重查句） | 覆盖键失配致替换变追加或静默无效；内联正文落后上游；凑数句回流而无人发现 | V17 |
+| I16 | `bmad-build-auto` 治理条款（流程契约-BMAD.md 四节「`bmad-build-auto` 票的治理」条）所依赖的上游座位：`skills/method/bmad-build-auto/plan-template.md` 的 `<intent-contract>` 块（建造运行内只读）、`## Verification` 节、`## Review Triage Log` 节与 frontmatter `deferred` 清单（step-04 `defer` 裁决的落位）；step-02 不设人工批准停点与 `Halt after planning.` 调用语（计划就绪处停下、状态 `ready-for-dev`）、重跑保留旧 `<intent-contract>`；`intent_gap` 旁存 patch 文件并阻塞；票行检查点 `plan_checkpoint`／`done_checkpoint` 只由无人值守运行的编排者执行 | 无人值守票的意图批准、四元组或延期项失去落位 | V18 |
 
 ## 基线行
 
-基线：上游 BMad v7.2.1（标签 `v7.2.1`＝提交 `5b9138e610fb5f9d16e302b4be3f5f031f440864`；标签与提交 SHA 双记、**以提交 SHA 为准**——上游 main 在 v7.1.0→v7.2.0 之间被改写过历史，标签可被移动而 SHA 不可）。取证日 2026-12-07。正式重验 V1–V16 的读数见 兼容性契约-BMAD-证据归档.md「v7.2.1 重验记录」节（其中 V10、V15 所验的注入面已于 v1.36.0 撤销，读数留作历史）；撤销依据与实例复验读数见该文件「注入面撤销记录」节。开工比对以本行为准。
+基线：上游 BMad v7.2.1（标签 `v7.2.1`＝提交 `5b9138e610fb5f9d16e302b4be3f5f031f440864`；标签与提交 SHA 双记、**以提交 SHA 为准**——上游 main 在 v7.1.0→v7.2.0 之间被改写过历史，标签可被移动而 SHA 不可）。取证日 2026-12-07。正式重验 V1–V16 的读数见 兼容性契约-BMAD-证据归档.md「v7.2.1 重验记录」节（其中 V10、V15 所验的注入面已于 v1.36.0 撤销，读数留作历史）；撤销依据与实例复验读数见该文件「注入面撤销记录」节；I15、I16 的首验读数见该文件「防护定制与 build-auto 治理入约记录」节。开工比对以本行为准。
 
 上一基线：master commit `8f0d50e1817fdd8fcf05a20c524218222d13cd8d`（2026-10-16 V1–V9 首验全绿，完整链批至重钉批期间有效；该提交只经旧线系可达；历史证据见证据归档「首验记录」节）。
 
@@ -52,6 +54,8 @@
 - V14 读 `tools/ticket-tree-rules.md`：树位置、容器自带文件、切片表在 `tickets/` 下、独立运行散落四句〖N35〗〖N34〗〖N30〗；
 - V15 薄壳渲染产物（库侧重钉时跑）：8 个薄壳各渲染一次（`uv run "{project-root}/_bmad/scripts/render_skill.py" --project-root "{project-root}" --skill "<技能根>/<技能>" --require-version 2`），产物不以 `HALT:` 起。实例侧不设首验：渲染失败由上游输出契约暴露（单行 `HALT: <reason>`、退出 1，见 I7），不会静默。
 - V16 工作树前提：读 `docs/start/install-bmad.md`（"A linked worktree needs no setup of its own"〖J3〗）与 `skills/core-tools/bmad/scripts/config_utils.py`（越出项目根的相对路径回退主检出〖C5〗）；核工作树内 `AGENTS.md` 存在且入库跟踪。
+- V17 防护定制三件（I15；库侧重钉时跑，对象＝库 `scaffold-bmad/_bmad/custom/` 三件对当前版上游）：①静态读——`skills/method/bmad-build/customize.toml` 与 `skills/method/bmad-build-auto/customize.toml` 的 `workflow.thorough_lenses` 仍含 `id = "blind-hunter"` 条目、后者仍有 `workflow.review` 键，`skills/core-tools/bmad-review/customize.toml` 的 `workflow.lenses` 仍含 `code = "adversarial"` 条目；三件 instruction 与上游当前版对应视角逐行对账（adversarial 对 `skills/core-tools/bmad-review/references/lens-adversarial.md`），差集只许是被删的凑数句与新增的 `Zero findings is a valid result` 一句，多出任何别的差即按上游改写三件；②动态跑——装了当前版上游的沙箱项目根内放三件，逐件跑 `uv run "{project-root}/_bmad/scripts/resolve_customization.py" --skill "<技能根>/<技能>" --project-root "{project-root}" --no-workspace --check`，报告 `ok` 为真、`errors` 与 `warnings` 为空；再不带 `--check`（两者不可同用）以 `--key workflow.thorough_lenses`（build、build-auto；build-auto 另加 `--key workflow.review`）或 `--key workflow.lenses`（review）解析，被替换条目恰一条、含上述新句、不含凑数句，条目总数与上游相同（替换未变成追加）；
+- V18 读 `skills/method/bmad-build-auto/` 与 `skills/method/bmad-agent-po/references/board.md`（I16）：`plan-template.md` 的 frontmatter `deferred` 字段、`<intent-contract>` 块、`## Review Triage Log` 节与 `## Verification` 节在位；`step-02-plan.md` 本步不问不等批准句（"No human interaction"）与计划后暂停句（"Halt after planning."）在；`step-03-implement.md` 契约块只读句在（"read-only. Do not modify"）；`step-04-review.md` 的 `defer` 写 frontmatter `deferred` 与 `intent_gap` 旁存 patch 文件两句在；`board.md` 检查点只由无人值守编排者执行句在（"Only an unattended run's orchestrator honors"）；
 
 ## 校准注记（v1.10.0）
 
@@ -61,7 +65,7 @@
 
 ### 2. 冻结块批准权威的 I2 映射口径
 
-I2 承重节清单不变：`frozen-after-approval` 块仍在，V2 核对对象不变。非人工点票的批准权威解释归 vibe 侧（`流程契约-BMAD.md` 四节“冻结块批准权威”子节）；人工点票的 `reason` 字面照 BMad 原文。V2 重验时除承重节存在性外，顺带核对 `reason` 字面仍为 `human-owned intent — do not modify unless human renegotiates`、语义未变；若 BMad 改为门批准语义，按断裂处置重新映射。V2 是漂移检测，不是对 vibe 覆盖的验证；`bmad-build-auto` 的 `intent-contract` 不在本节范围。
+I2 承重节清单不变：`frozen-after-approval` 块仍在，V2 核对对象不变。非人工点票的批准权威解释归 vibe 侧（`流程契约-BMAD.md` 四节“冻结块批准权威”子节）；人工点票的 `reason` 字面照 BMad 原文。V2 重验时除承重节存在性外，顺带核对 `reason` 字面仍为 `human-owned intent — do not modify unless human renegotiates`、语义未变；若 BMad 改为门批准语义，按断裂处置重新映射。V2 是漂移检测，不是对 vibe 覆盖的验证；`bmad-build-auto` 的 `intent-contract` 不在本节范围（其治理见 流程契约-BMAD.md 四节「`bmad-build-auto` 票的治理」条，上游座位见 I16）。
 
 ## 断裂处置
 
@@ -69,7 +73,7 @@ I2 承重节清单不变：`frozen-after-approval` 块仍在，V2 核对对象�
 
 ## 诚实边界
 
-承诺的是断裂可检测＋可定位＋可降级，不是对 v7 任意后续大改的免疫；v7 alpha 期重验频率高于 SP 契约属预期成本。
+承诺的是断裂可检测＋可定位＋可降级，不是对 v7 任意后续大改的免疫；上游迭代快于 superpowers，重验频率高于 SP 契约属预期成本。
 
 
 ## 证据归档拆分（v1.12.0）

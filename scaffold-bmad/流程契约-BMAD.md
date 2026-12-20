@@ -4,7 +4,7 @@
 > 宪法管标准，技能管流程，冲突时宪法优先并报告。本文件不放宽任何宪法义务；对宪法条文的 BMAD
 > 解释仅限第三节"替代执行条款"。实例化自方法库 scaffold-bmad/。
 
-版本：v1.37.0
+版本：v1.38.0
 
 ## 一、定位与优先级
 
@@ -23,7 +23,7 @@
 | 真相源 | 属主 | 载体 | 另一方消费方式 |
 |---|---|---|---|
 | 特性级需求/契约 | BMAD | 读位＝容器票（program／initiative／epic 各自的 `<type>-<slug>.md`：原子 EARS 需求、二值不变量、关键结果；下游 build 读票不读 sources）＋叶文件＋计划冻结块内的逐字追溯行。写位＝PRD（需求层裁定：不变量、需求、关键结果与量法的增改）与容器 memlog（切片层裁定）；写位到读位只有一条通道＝Sofia 的 SPEC 重渲染（I8 单写者） | 检查单语义经容器票的 `companions:` 引用注入（只引用不改写）；Spec Law 与可反驳需求互认。裁定流程＝裁定交写位属主落一次→对受影响的容器逐级跑 SPEC→replan 点名 covers 受影响的票→`tickets.py trace` 与 spec_lint 核；不手抄 PRD 措辞进票、不按措辞二次同步、不派纯抄写任务（记录三则见 开工范式「唯一事实源与入口规则」节） |
-| 任务定义 | BMAD | ticket entry＋plan | DoR 五问/影响面/验证计划经 AGENTS.md 常驻指令约束计划撰写（`context:` 载 docs 路由清单；Boundaries 通道 full 路由专属，见本契约五节路由条；计划通道票由 plan 承载三行最小卡、另建执行记录卡承载执行期证据（三节替代执行）；起草核对习惯见十节） |
+| 任务定义 | BMAD | ticket entry＋plan | DoR 五问/影响面/验证计划经 AGENTS.md 常驻指令约束计划撰写（`context:` 载 docs 路由清单；Boundaries 通道 full 路由专属，见本契约五节路由条；计划通道票由 plan 承载三行最小卡、另建执行记录卡承载执行期证据（三节替代执行；`bmad-build-auto` 票例外见三节）；起草核对习惯见十节） |
 | 任务级执行进度 | BMAD | plan frontmatter `status`（权威）；board 派生 | 阶段简表读 status 与切片表（`tickets/tickets.toml`，纯文件事实） |
 | 项目生命周期阶段 | 推导 | 阶段识别简表（下文） | 替代开工范式状态字段，仅作进度参考 |
 | 完成证据 | 共治 | BMAD 门（Matrix Test Audit／Verification 节／step-04 verify-before-verdict）＋vibe 格式 | mark done 前置四元组核验（主张/证据/覆盖/未验证；多环境软件项目加环境四层）；`mark` 只写 plan、不把关——库的四元组前置核验是唯一的事前门；mark done 落位见四节；三态口径叠加于 Verification |
@@ -48,7 +48,7 @@
 
 BMAD 项目入口不存状态字段，由票据树与 plan 文件信号判读当前阶段（仅作进度参考，不与宪法阶段路由冲突停机；开工范式「一次只产出一个文档」的节奏约束仍适用）。00-项目入口.md 为瘦入口：现行文档指针＋定长骨架（当前状态一段／待办清单≤5／观察池≤8／批次历史指引句）＋写入者约定。
 
-**任务卡的替代执行（v1.23.0；执行记录卡 v1.29.0）**：任务定义按通道分治（座位表“任务定义”行）。计划通道（有 plan 的票）：宪法边界节“动工前若无任务卡，先建三行最小卡（目标/影响面/验证方式）”由 plan 承载——目标＝Intent，影响面＝Boundaries & Constraints 与 Tasks & Acceptance，验证方式＝Verification；route＝oneshot 票照五节路由条退化承载（AGENTS.md 常驻指令＋Verification 节），即视同承载。承载不在位（full 票三节缺任一）仍须先补齐 plan，不得无承载动工。执行期证据落**执行记录卡**：计划通道票动工时建（项目根任务卡，一票一卡），承载验证轮次台账、verify 汇总行与失败片段、真实调用记录、实施期注记与执行期例外节；卡是其耐久载体，关键数字权威位按防假通过③落点唯一（首次落盘处），plan 的 Implementation Notes 只留一行指针；意图、冻结块、四元组与票级状态的权威位仍在 plan（四节），卡不参与阶段识别。例外四要素（规则／理由／风险／补偿）按偏离时期记：起草期与冻结块修订记该 plan 的 Plan Change Log，执行期记执行记录卡例外节；vibe 规则页凡称“任务卡例外节”处，计划通道票照此读。非计划通道（spike／bounded／三行最小卡）照旧走项目根任务卡，照便携口径。
+**任务卡的替代执行（v1.23.0；执行记录卡 v1.29.0）**：任务定义按通道分治（座位表“任务定义”行）。计划通道（有 plan 的票）：宪法边界节“动工前若无任务卡，先建三行最小卡（目标/影响面/验证方式）”由 plan 承载——目标＝Intent，影响面＝Boundaries & Constraints 与 Tasks & Acceptance，验证方式＝Verification；route＝oneshot 票照五节路由条退化承载（AGENTS.md 常驻指令＋Verification 节），即视同承载。承载不在位（full 票三节缺任一）仍须先补齐 plan，不得无承载动工。执行期证据落**执行记录卡**：计划通道票动工时建（项目根任务卡，一票一卡），承载验证轮次台账、verify 汇总行与失败片段、真实调用记录、实施期注记与执行期例外节；卡是其耐久载体，关键数字权威位按防假通过③落点唯一（首次落盘处），plan 的 Implementation Notes 只留一行指针；意图、冻结块、四元组与票级状态的权威位仍在 plan（四节），卡不参与阶段识别。`bmad-build-auto` 票例外（v1.38.0）：不建执行记录卡——建造运行一次跑完，执行期没有当值会话维护一张卡；本票的验证轮次与失败片段由 plan 的 Verification 节与 Review Triage Log 承载（上游座位见兼容性契约-BMAD I16），编排者台账逐票记一行补位。例外四要素——规则＝本段一票一卡；理由＝上述运行形态；风险＝库侧「一票一卡」读数在这类票上没有；补偿＝上游自带座位＋编排者台账行。例外四要素（规则／理由／风险／补偿）按偏离时期记：起草期与冻结块修订记该 plan 的 Plan Change Log，执行期记执行记录卡例外节；vibe 规则页凡称“任务卡例外节”处，计划通道票照此读。非计划通道（spike／bounded／三行最小卡）照旧走项目根任务卡，照便携口径。
 
 入口写入时机（v1.23.0；v1.33.0 重锚）：容器票落盘（`<type>-<slug>.md` 在其容器目录内出现）、epic 收口事件、交接卡创建，三项必写；项目自设段级授权批次的可在段边界加写。ticket 级的 plan 转 `ready-for-dev` 与 mark done 不写入口——票级进度权威＝plan frontmatter `status`，入口指针行只列容器级。唯一写入者＝当值会话（BMAD 无执行控制者概念），与 SP 模式先例同。
 
@@ -68,7 +68,7 @@ BMAD 项目入口不存状态字段，由票据树与 plan 文件信号判读当
 
 ## 四、停机映射
 
-- 完成证据为共治座位（座位表）：BMAD 门（Matrix Test Audit／Verification 节／step-04 verify-before-verdict）＋vibe 格式——mark done 前置四元组核验（主张/证据/覆盖/未验证；多环境软件项目加环境四层），在该 plan 内写一次（Verification 节或完成记录行），step-05 摘要一句指向该处、不重写（人读输出规则的白话摘要照附）；mark done 落位（v1.24.0）与前述核验结果同一次提交完成，另含两件：plan `status` 置 `done`；本票缺口与延期项已显式归票（既有具名票，或经 Sofia（bmad-agent-po）立新票）并在该 plan 留其 ref，deferred-work.md 条目与 plan 内 defer 记录不替代具名票。置 `done` 的决定权在用户（较上游加严）：人工点票经用户确认，非人工点票依事先授予的门批准或段级授权并记 Plan Change Log；由 build 运行之外的当值会话经 `tickets.py mark` 执行（依据见兼容性契约-BMAD I6），脚本无法运行时（仅 repo store）直接置 plan frontmatter、留痕并报告缺口；bmad-build-auto 票不适用；三态口径叠加于 Verification 节；verify 取证的轮次按 docs/30-验收/防假通过.md③「验证分层与成本预算」——分层只改各层轮次，Matrix Test Audit 的审计面不变；本票各层轮次台账落执行记录卡（三节）；外部依赖层的 INCONCLUSIVE 覆盖行写入 plan Verification 节留痕，收口门补证。
+- 完成证据为共治座位（座位表）：BMAD 门（Matrix Test Audit／Verification 节／step-04 verify-before-verdict）＋vibe 格式——mark done 前置四元组核验（主张/证据/覆盖/未验证；多环境软件项目加环境四层），在该 plan 内写一次（Verification 节或完成记录行），step-05 摘要一句指向该处、不重写（人读输出规则的白话摘要照附）；mark done 落位（v1.24.0）与前述核验结果同一次提交完成，另含两件：plan `status` 置 `done`；本票缺口与延期项已显式归票（既有具名票，或经 Sofia（bmad-agent-po）立新票）并在该 plan 留其 ref，deferred-work.md 条目与 plan 内 defer 记录不替代具名票。置 `done` 的决定权在用户（较上游加严）：人工点票经用户确认，非人工点票依事先授予的门批准或段级授权并记 Plan Change Log；由 build 运行之外的当值会话经 `tickets.py mark` 执行（依据见兼容性契约-BMAD I6），脚本无法运行时（仅 repo store）直接置 plan frontmatter、留痕并报告缺口；`bmad-build-auto` 票的落位见本节「`bmad-build-auto` 票的治理」条；三态口径叠加于 Verification 节；verify 取证的轮次按 docs/30-验收/防假通过.md③「验证分层与成本预算」——分层只改各层轮次，Matrix Test Audit 的审计面不变；本票各层轮次台账落执行记录卡（三节；`bmad-build-auto` 票落 Verification 节）；外部依赖层的 INCONCLUSIVE 覆盖行写入 plan Verification 节留痕，收口门补证。
 - 停机类（不可 ruling 消化）：越权动工、未列影响面动工、未登记 mock、无四元组标完成＝停机类——反射是底线，不是可裁定事项。不可逆／安全敏感／worktree 外副作用／计划全坏四类风险动作并入同一停机类口径。
 - BLOCKED 用 plan frontmatter `status: blocked` 表达（blocked＝叶级挂起仍属实施；项目级 PAUSED 由交接卡独占）。
 - ruling 记 Plan Change Log／Review Triage Log（BMad 自带机制，不引入 SDD 词汇）。
@@ -82,7 +82,7 @@ plan 的 `frozen-after-approval` 块锁定的是“意图与其批准状态”�
 
 - **标准 `bmad-build`**：step-02 的计划批准停点在（"HALT and give the user a choice"）→ **人工点票**（与兼容性契约 I7 的渲染失败停机 `HALT: <reason>` 是两回事）。
 - **项目 customization 以硬性门替代 step-02 HALT** → **非人工点票**；Plan Change Log 首行引用 customization 路径/commit、门判据与放行结论。
-- **`bmad-build-auto`**：使用 `<intent-contract>`，**不适用本节**；如需治理另批。
+- **`bmad-build-auto`**：使用 `<intent-contract>`，**不适用本节**；意图批准权威与置 done 落位见本节末「`bmad-build-auto` 票的治理」条。
 
 **人工点票**：`ready-for-dev` 之前按用户输入起草；转 `ready-for-dev` 之后只有用户重谈（renegotiate）可改；会话、子代理与任何门不得代改。
 
@@ -97,6 +97,11 @@ plan 的 `frozen-after-approval` 块锁定的是“意图与其批准状态”�
 **冻结块 renegotiate 解释权（实施期/起草后）**：段授权（非人工点票）语境下，renegotiate 允许当值行使，三要件缺一即停——Plan Change Log 留痕＋改动理由（同源授权/意图零变）＋收官呈报（收官摘要向用户呈报当值改动）。本条固化 A1.6/A1.8 实践（2026-11-17 两例由本条款追认合规）。
 
 **Never/冻结条款验收现场突破三要件（验收时点）**：验收现场突破 Never 或冻结条款须经用户明示授权，三要件缺一即违规——用户明示授权留痕＋改动清单入 Plan Change Log＋重验档补全（verify 全绿＋用户复测）。与上条场景互斥：验收现场突破≠实施期当值行使，两场景不得混同适用（LEDGER 行 29＋行 44 并案）。
+
+**`bmad-build-auto` 票的治理（v1.38.0）**：无人值守建造的 step-02 不设人工批准停点（上游规定本步不问不等），意图批准与置 done 改按下列两条；所依赖的上游座位见兼容性契约-BMAD I16：
+
+- **意图批准权威**：票据树经用户批准即意图批准——`<intent-contract>` 在建造运行内只读。被用户点名（或切片时标 `plan_checkpoint`）的地基票另在计划就绪处呈用户一次：编排者以 `Halt after planning.` 调用，建造在计划就绪处停下（状态 `ready-for-dev`），用户看过后再续建。
+- **置 done 落位三步**（三步齐备才可置 done）：①**写**——建造方会话（运行 `bmad-build-auto` 的会话）把完成声明四元组写进本票 plan 的 Verification 节并提交；②**核**——置 done 前编排者核验该节四元组与命令证据在位、frontmatter `deferred` 里仍成立的项与票面缺口已归具名票并在 plan 留 ref、三态口径已写入 Verification 节（归票与三态由点票收尾会话补齐，无具名票时经 Sofia（bmad-agent-po）立新票；点票收尾会话＝建造运行之外、负责收尾的会话）；③**置**——用户验收通过后，由该点票收尾会话经 `tickets.py mark` 置 done（脚本无法运行时照上文处置）。本票各层轮次台账落 Verification 节，执行记录卡例外见三节。
 
 ## 五、裁剪与例外
 
@@ -114,7 +119,7 @@ plan 的 `frozen-after-approval` 块锁定的是“意图与其批准状态”�
 - 评审工具分界（v1.23.0 勘误；v1.33.0 对上游 v7.2.1 复核：step-04 对 bmad-code-review 零提及）：实施内嵌审查＝bmad-build step-04 自带的 lens 与 triage（I9；step-04 不调用 bmad-code-review）；bmad-code-review＝用户点名时对既有代码变更跑的独立审查技能；diff／PR／工件独立评审＝bmad-review——防工具误指与用法分叉。
 - 异源加座为按条件启用项：档位＝企业级或涉单向门变更，终审跨 harness 独立跑一遍，用下方
   自备提示词；无法安排时在任务卡例外节记录"异源不可得"。
-- 宪法 lens 属 v2（v7 alpha 期不加 customize lens；届时每项覆盖先进不变量清单再落）。
+- 宪法 lens 属 v2；对上游既有审查视角的覆盖件，先入兼容性契约-BMAD 不变量清单（现有三件见 I15）再落。
 - 审查建议采纳前反向三验：事实可验／与既有约束一致／代价评估。
 
 自备异源审查提示词（发起方复制给异厂 CLI，材料由发起方填充）：
@@ -159,4 +164,4 @@ plan 的 `frozen-after-approval` 块锁定的是“意图与其批准状态”�
 
 **计划模板映射增补（v1.33.0；上游 v7.2.x 计划模板增量，骨架未变）**：①Intent 节新增逐字追溯行——把叶票的需求、不变量、关键结果编号原样抄入；②边界矩阵每行须追溯到需求、不变量或关键结果编号；③验证节默认跑覆盖改动文件的最窄测试、全量只在项目指令要求时跑——Verification 节写明本票因果层命令与是否触发收口门；④`context:` 由实现者与评审者共同加载，计划期写入 docs/ 路由清单的义务不变。
 
-来源：完整链设计稿 v1.3（superpowers/design/2026-10-17-scaffold-bmad-完整链设计稿.md）；十节来源＝superpowers/design/2026-11-07-晋升批二-计划起草亲核纪律-设计稿.md；界面先行注记与断言核改写＝superpowers/design/2026-11-24-批二十二-界面先行与验证分层批-设计稿.md（beacon 证据见该稿与 LEDGER 行10）；任务卡的替代执行、入口写入时机、四元组单一载体与体量修剪＝superpowers/design/2026-11-25-批二十三-治理与修剪批-设计稿.md；执行记录卡＝superpowers/design/2026-12-04-批二十八-承批核验条款批-设计稿.md；v1.33.0 重钉＝superpowers/design/2026-12-07-BMAD-v721重钉批-设计稿.md
+来源：完整链设计稿 v1.3（superpowers/design/2026-10-17-scaffold-bmad-完整链设计稿.md）；十节来源＝superpowers/design/2026-11-07-晋升批二-计划起草亲核纪律-设计稿.md；界面先行注记与断言核改写＝superpowers/design/2026-11-24-批二十二-界面先行与验证分层批-设计稿.md（beacon 证据见该稿与 LEDGER 行10）；任务卡的替代执行、入口写入时机、四元组单一载体与体量修剪＝superpowers/design/2026-11-25-批二十三-治理与修剪批-设计稿.md；执行记录卡＝superpowers/design/2026-12-04-批二十八-承批核验条款批-设计稿.md；v1.33.0 重钉＝superpowers/design/2026-12-07-BMAD-v721重钉批-设计稿.md；v1.38.0 防护定制入约与 `bmad-build-auto` 票治理＝任务卡/2026-12-20-BMAD防护定制与build-auto两句半-条款稿.md

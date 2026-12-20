@@ -3071,3 +3071,34 @@ S16 skills/method/bmod-method/scripts/tickets.py:2296→2317
 - **处置口径**（实例裁定，库只登记）：库主 2026-12-11 裁定接受、带三条防护继续用（原话「按你的建议裁定」）——①审查零发现合法、不许凑数；②审查只读、不自动打补丁；③任何写入必须回报。项目落点＝`_bmad/custom/bmad-build.toml`。
 - **库侧注记**：该裁定属 agent-team，新实例是否沿用由实例自定；技能面由提交钉定，扫描器规则会变，重钉时随 V1 名册对新入册技能复看。
 
+## 防护定制与 build-auto 治理入约记录（v1.38.0，2026-12-20）
+
+**裁定与出处**：库主 2026-12-20 立批、九项待拍板按会话建议裁定、批准条款稿——原话与要点转录＝库 `决策卡.md`「BMAD 防护定制入库与 build-auto 两句半批」段与「批准（2026-12-20…）」段；逐处现文／拟文与落地读数＝库 `任务卡/2026-12-20-BMAD防护定制与build-auto两句半-条款稿.md`；一手实效证据的指针＝agent-team `任务卡/2026-12-20-防护定制与build-auto两句半-回流材料.md` 批件一与其设计稿「三条防护在 BMAD 无人值守下的落点」「库治理缺口的处置」两节（仓外取证件，非库内一手证据）。
+
+**翻案注记（2026-12-20）**：本文件「安装器安全扫描记录」节「处置口径」与「库侧注记」两条所记“实例裁定，库只登记”“新实例是否沿用由实例自定”的口径，自 v1.38.0 起翻案——防护①的定制件改由库发范本（`scaffold-bmad/_bmad/custom/` 三件，随实例化落入项目 `_bmad/custom/`，见 兼容性契约-BMAD.md I15）；「注入面撤销记录」节「实例迁移做法」一句所记“旧启动集 26 件…一次删除”的口径，自 v1.38.0 起加三件保护与同名件判别（README「BMAD 完整链升级」清单第 3 步）。两处原文不改（append-only），以本段为准。
+
+**范本登记**：三件正文段（自首个 `[` 行起的原字节）与抄录源 agent-team `团队/BMAD定制/` 同名件逐字节一致；字节数与 sha256 三值的权威位＝上述条款稿 A 组，落库后复核全等。
+
+**V17 首验读数**（2026-12-20；对象＝落库后的库件三件。上游＝task-jar 已装件，`skills-lock.json` 31 条 `commit` 全等基线行 SHA、`ref` 全等 `v7.2.1`。调用＝系统 Python 3.11 直跑已装 `_bmad/scripts/resolve_customization.py`，参数同 V17 条②、未用 `uv run`（免在实例仓内触发环境同步；脚本自禁写字节码）。项目根两种取法：沙箱壳（三件副本，与库件逐字节相同）与原位（直接指库内 `scaffold-bmad/`）。因果层两轮恰等。全量输出为非耐久工作件，关键行逐字抄录于此）：
+
+| 步 | 命令要点 | 关键读数（机检汇总行逐字抄录） | 三态 |
+|---|---|---|---|
+| V17① 静态 | 三件 instruction 与上游对应视角逐行比非空行 | `V17\|static\|bmad-build.blind-hunter\|upstream_lines=9\|override_lines=8\|common=7\|only_upstream=2\|only_override=1\|only_upstream_all_padding=True\|only_override_is_new_sentence=True`；`V17\|static\|bmad-build-auto.blind-hunter\|upstream_lines=9\|override_lines=8\|common=7\|only_upstream=2\|only_override=1\|only_upstream_all_padding=True\|only_override_is_new_sentence=True`；`V17\|static\|bmad-review.adversarial\|upstream_lines=14\|override_lines=13\|common=12\|only_upstream=2\|only_override=1\|only_upstream_all_padding=True\|only_override_is_new_sentence=True`。仅上游行＝发现下限句、`Find at least ten issues` 句与零发现重查句，仅范本行＝Zero findings 一句（三处逐行读过） | PASS |
+| V17① 覆盖锚 | 读上游三份 `customize.toml` | `V17\|anchor\|bmad-build\|upstream_ids=blind-hunter,edge-case-hunter,verification-gap,intent-alignment\|name_equal=True\|upstream_review='quick'\|override_review=None`；`V17\|anchor\|bmad-build-auto\|upstream_ids=blind-hunter,edge-case-hunter,verification-gap,intent-alignment\|name_equal=True\|upstream_review='quick'\|override_review='thorough'`；`V17\|anchor\|bmad-review\|upstream_codes=adversarial,edge-case-hunter,verification-gap,structure,prose\|fields_equal=[True, True, True, True]`（该行末的 instruction 字段从略） | PASS |
+| V17② `--check` ×3 | `--project-root <壳> --no-workspace --check` | `V17\|check\|bmad-build-auto\|ok=True\|errors=0\|warnings=0\|checked_files=1\|is_own_file=True`；`V17\|check\|bmad-build\|ok=True\|errors=0\|warnings=0\|checked_files=1\|is_own_file=True`；`V17\|check\|bmad-review\|ok=True\|errors=0\|warnings=0\|checked_files=1\|is_own_file=True` | PASS |
+| V17② `--key` ×3 | 不带 `--check`；`--key workflow.thorough_lenses`（build-auto 另加 `--key workflow.review`）／`--key workflow.lenses` | `V17\|key\|bmad-build-auto\|workflow.thorough_lenses\|entries=4\|replaced=1\|new_sentence=True\|padding_hits=0\|names=blind-hunter,edge-case-hunter,verification-gap,intent-alignment\|review=thorough`；`V17\|key\|bmad-build\|workflow.thorough_lenses\|entries=4\|replaced=1\|new_sentence=True\|padding_hits=0\|names=blind-hunter,edge-case-hunter,verification-gap,intent-alignment`；`V17\|key\|bmad-review\|workflow.lenses\|entries=5\|replaced=1\|new_sentence=True\|padding_hits=0\|names=adversarial,edge-case-hunter,verification-gap,structure,prose` | PASS |
+| 两轮恰等 | 同一组命令跑 A、B 两轮后 `diff -r` | `DIFF-AB rc=0 行数=0`；A 轮六次调用退出码均 0 | PASS |
+| 原位复核 | `--project-root` 直接指库内 `scaffold-bmad`，三件各跑 `--check` | `INPLACE\|check\|bmad-build-auto\|ok=True\|errors=0\|warnings=0\|checked_files=['E:/AIProject/vibe-methods/scaffold-bmad/_bmad/custom/bmad-build-auto.toml']`；`INPLACE\|check\|bmad-build\|ok=True\|errors=0\|warnings=0\|checked_files=['E:/AIProject/vibe-methods/scaffold-bmad/_bmad/custom/bmad-build.toml']`；`INPLACE\|check\|bmad-review\|ok=True\|errors=0\|warnings=0\|checked_files=['E:/AIProject/vibe-methods/scaffold-bmad/_bmad/custom/bmad-review.toml']` | PASS |
+
+**V18 首验读数**（同一上游对象；命中行摘录，行号仅供定位）：
+
+| 文件 | 命中原句（前段） | 三态 |
+|---|---|---|
+| `bmad-build-auto/plan-template.md` | `deferred: [] # append-only machine-readable deferred review findings`；`<intent-contract>`；`## Review Triage Log`；`## Verification` | PASS |
+| `bmad-build-auto/step-02-plan.md` | `No human interaction: do not ask questions or wait for approval in this step.`；`Draft resume check. If {plan_file} exists with status: draft, read it and capture the verbatim <intent-contract>`；`If the invocation prompt directs a halt after planning (standard phrasing: Halt after planning.` | PASS |
+| `bmad-build-auto/step-03-implement.md` | `Content inside <intent-contract> in {plan_file} is read-only. Do not modify.` | PASS |
+| `bmad-build-auto/step-04-review.md` | `intent_gap — Root cause is inside <intent-contract>. Save the attempted change as a patch file beside {plan_file}`；`defer — Update the single deferred list in {plan_file} frontmatter.` | PASS |
+| `bmad-agent-po/references/board.md` | `Only an unattended run's orchestrator honors the row's plan_checkpoint and done_checkpoint.` | PASS |
+
+**实效层证据指针（不入库复制）**：agent-team 回流材料卡批件一所列四条——解析层 `--check` 三件、建造审查六票裁定累计与补丁组全修、回顾三镜发现数、B10 deny 硬拦实测；读数真伪未回实例仓复核。
+

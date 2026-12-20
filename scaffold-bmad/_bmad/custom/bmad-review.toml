@@ -1,0 +1,36 @@
+# vibe-methods 防护定制①「审查零发现合法，不许凑数」延伸到 bmad-review 的 adversarial 视角
+# （回顾技能 bmad-retrospective 第二阶段会间接调用 bmad-review；库 v1.38.0 入库）。
+# 生效位置＝目标项目 _bmad/custom/：随 scaffold-bmad 实例化落入，BMad 只从该目录读定制。
+# 做法：按 code 整条替换 bmad-review 自带的 adversarial 视角（安装件
+# .claude/skills/bmad-review/customize.toml）。上游这一条的 instruction 只写
+# 「Load references/lens-adversarial.md ...」，凑数句在那个参考文件里；所以这里把该文件全文
+# 内联进来，删去「Find at least ten issues ...」与「If you have zero findings, re-check ...」
+# 两句，换成 Zero findings 一句，其余逐字保留。
+# 上游改了那份参考文件时，本件要跟着重写——覆盖锚与重验见 兼容性契约-BMAD.md I15、V17。
+# 裁定出处＝库主 2026-12-11 裁定（agent-team 决策卡「已决事项」23）。
+
+[[workflow.lenses]]
+code = "adversarial"
+name = "Adversarial"
+applies_to = "any"
+when = "always"
+instruction = """
+# Adversarial Lens
+
+Conduct a review of the provided content.
+Look for what's missing, not only what's wrong.
+Zero findings is a valid result: never invent or pad findings; list what you checked instead.
+If `also_consider` areas were provided, weigh them alongside the normal analysis.
+If the content is empty, stop and say so.
+
+## Findings shape
+
+Emit each finding with the canonical fields:
+
+- `location` — where in the content (file:line for code, section or heading for documents, "general" when it spans the whole artifact)
+- `trigger_condition` — the problem, in one line
+- `guard_snippet` — the concrete fix or improvement
+- `potential_consequence` — what goes wrong if it ships unaddressed
+
+No severity, priority, or ranking.
+"""
