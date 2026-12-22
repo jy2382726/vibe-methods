@@ -95,7 +95,7 @@ superpowers 流程模式的复制面与落位见上表；其余实例化规则�
 3. 技能对齐基线行：会话所用 superpowers 版本与基线行不一致时，对齐到基线行所载标签——项目级落盘做法＝逐件 `git cat-file blob <标签>:skills/<路径>` 取内容入 `.claude/skills/`（不用工作树磁盘态与 `git archive` 默认输出，二者随本机行尾配置带回车符），装后 `ls .claude/skills/` 核技能数与文件数、暂存后 `git ls-files -s` 对 `git ls-tree -r <标签> -- skills` 逐件核 blob 号、逐件核工作副本无回车符；用插件安装的会话改插件版本；
 4. 开工比对：版本仍与基线行不一致时先跑 `兼容性契约.md` 的 V1-V7 重验（两契约副本的比对见上文阶段三第 3 步）；
 5. ZCode 会话加查工作区接线：`.zcode/skills` 指向 `.claude/skills`、`.zcode/hooks/session-start` 头注所载版本与基线行一致（样例＝库根同名件）；
-6. 项目 `00-项目入口.md` 的「superpowers 版本」行同步；入口骨架判活迁移同上节第 8 步。
+6. 项目 `00-项目入口.md` 的「superpowers 版本」行同步；入口页脚规则句（自「> 更新本文件前必须重读全文」起至文末）替换为库 `scaffold-sp/00-项目入口.md` 同段当前版，项目侧内容不动；入口骨架判活迁移同上节第 8 步。
 
 ## 四、出处与边界
 
